@@ -157,7 +157,7 @@ const SCAN_STYLE = {
   height: 1,
   background: LIME,
   boxShadow: "0 0 18px 2px rgba(219, 239, 156, 0.75)",
-  transformOrigin: "0% 50%",
+  transformOrigin: "50% 50%",
   zIndex: 6,
   pointerEvents: "none",
   opacity: 0,
@@ -175,13 +175,19 @@ const GLOW_STYLE = {
 };
 
 /* =========================================================
-   WEBGL "LIGHT REVEAL" SHADER
-   - poora hero dark/dull rehta hai
-   - cursor ke peeche ek comet-trail banta hai (29 points)
-   - trail ka field ek "height map" ki tarah treat hota hai, uske normals se
-     diffuse + specular shading nikalti hai, isliye light flat nahi, 3D bump/orb jaisi lagti hai
+   WEBGL "REAL LIGHT" REVEAL
+   Pehle wala effect "kata hua gol hole + glowing outline" jaisa tha, isliye fake lagta tha.
+   Ab koi hard edge / rim outline nahi hai. Light physically-plausible tarah behave karti hai:
+   - falloff Lorentzian-style hai (lamba soft tail), isliye roshni dheere-dheere andhere mein ghulti hai
+   - hero dim hai (poora kaala nahi): video ki halki jhalak dikhti hai, jaise raat ke scene pe torch
+   - lit area mein halka bloom, aur aas-paas fog mein atmospheric halo
+   - cursor ke peeche chhota "afterglow" (phosphor jaisa) jo jaldi bujh jaata hai
+   - fog mein slow smoke + film grain
    ========================================================= */
-const TRAIL_N = 28; // + 1 head point
+const NP = 32; // trail points
+const HEAL = 4.2; // bada number = afterglow jaldi bujhta hai
+const STEP = 0.02; // trail points ke beech ki doori (hero height = 1)
+const DIM = "0.90"; // 1.0 = bilkul kaala, kam = baaki video zyada dikhega
 const VERT = `
 void main() {
   gl_Position = vec4(position.xy, 0.0, 1.0);
@@ -191,42 +197,83 @@ const FRAG = `
 precision highp float;
 uniform vec2  uRes;
 uniform float uDark;
+uniform float uTime;
 uniform float uR;
-uniform vec3  uPts[${TRAIL_N + 1}];
+uniform int   uCount;
+uniform vec4  uPts[${NP}];
+
+float hash(vec2 p) {
+  p = fract(p * vec2(123.34, 456.21));
+  p += dot(p, p + 45.32);
+  return fract(p.x * p.y);
+}
+float vnoise(vec2 p) {
+  vec2 i = floor(p);
+  vec2 f = fract(p);
+  f = f * f * (3.0 - 2.0 * f);
+  float a = hash(i);
+  float b = hash(i + vec2(1.0, 0.0));
+  float c = hash(i + vec2(0.0, 1.0));
+  float d = hash(i + vec2(1.0, 1.0));
+  return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+}
+float fbm(vec2 p) {
+  float v = 0.0;
+  float a = 0.5;
+  for (int i = 0; i < 3; i++) {
+    v += a * vnoise(p);
+    p *= 2.03;
+    a *= 0.5;
+  }
+  return v;
+}
 
 void main() {
   vec2 p = gl_FragCoord.xy / uRes.y;
 
-  // metaball-style field
-  float F = 0.0;
-  for (int i = 0; i < ${TRAIL_N + 1}; i++) {
-    vec3 q = uPts[i];
-    if (q.z < 0.003) continue;
-    float r = uR * (0.5 + 0.5 * q.z);   // purane points chhote hote jaate hain
-    vec2 d = p - q.xy;
-    F += q.z * exp(-dot(d, d) / (r * r));
+  // bahut halka organic irregularity (perfect gol na lage)
+  vec2 pw = p + (vec2(vnoise(p * 3.0 + uTime * 0.25),
+                      vnoise(p * 3.0 + 19.7 - uTime * 0.22)) - 0.5) * 0.018;
+
+  float breathe = 1.0 + 0.03 * sin(uTime * 1.7);
+
+  float R = 1.0; // kitna andhera bacha
+  float H = 0.0; // wide atmospheric halo
+  for (int i = 0; i < ${NP - 1}; i++) {
+    if (i + 1 >= uCount) break;
+    vec4 a = uPts[i];
+    vec4 b = uPts[i + 1];
+    vec2 pa = pw - a.xy;
+    vec2 ba = b.xy - a.xy;
+    float h = clamp(dot(pa, ba) / max(dot(ba, ba), 1e-6), 0.0, 1.0);
+    vec2 dv = pa - ba * h;
+    float d2 = dot(dv, dv);
+    float s = mix(a.z, b.z, h);
+    float w = mix(a.w, b.w, h);
+    float r = uR * (0.3 + 0.7 * s) * w * breathe;
+    float k = clamp(s * 1.4, 0.0, 1.0);
+    float q = d2 / (r * r);
+    R *= 1.0 - k * pow(1.0 / (1.0 + q), 1.6);          // light falloff (lamba soft tail)
+    H = max(H, k * pow(1.0 / (1.0 + q * 0.18), 1.2));   // wide halo
   }
-  float f = 1.0 - exp(-F * 1.3);
+  float f = 1.0 - R;
+  float lit = smoothstep(0.02, 0.9, f);
 
-  // field ko height map maan ke normal nikaalo
-  vec2 g = vec2(dFdx(f), dFdy(f)) * uRes.y;
-  vec3 n = normalize(vec3(-g * 0.22, 1.0));
+  // roshni ka rang: halka warm-lime white (brand ke saath match)
+  vec3 warm = vec3(0.90, 0.96, 0.72);
 
-  vec3 L = normalize(vec3(-0.45, 0.55, 0.7));
-  float diff = max(dot(n, L), 0.0);
-  float spec = pow(max(dot(reflect(-L, n), vec3(0.0, 0.0, 1.0)), 0.0), 32.0);
-  float lit  = smoothstep(0.02, 0.85, f);
+  // lit area mein bloom + fog mein halo
+  vec3 glow = warm * (0.10 * pow(f, 3.0) + 0.04 * f)
+            + warm * 0.09 * H * (1.0 - lit);
 
-  vec3 lime = vec3(0.859, 0.937, 0.612);
-  vec3 glow = lime * (0.40 * f + 0.45 * diff * lit)
-            + vec3(1.0, 1.0, 0.88) * spec * lit * 0.55;
+  // fog: slow smoke + film grain
+  float smoke = fbm(p * 2.4 + vec2(uTime * 0.03, -uTime * 0.02));
+  float grain = hash(gl_FragCoord.xy + fract(uTime) * 91.7) - 0.5;
+  vec3 fogCol = max(vec3(0.039, 0.118, 0.102) * (0.75 + 0.9 * smoke) + grain * 0.03, 0.0);
+  float a = uDark * (${DIM} + (smoke - 0.5) * 0.05) * (1.0 - lit);
 
-  // dull dark layer: jahan light hai wahan hat jaati hai
-  float a = uDark * 0.72 * (1.0 - smoothstep(0.0, 0.75, f));
-  vec3 darkCol = vec3(0.039, 0.118, 0.102);
-
-  // premultiplied alpha: dark layer + additive glow
-  gl_FragColor = vec4(darkCol * a + glow * uDark, a);
+  // premultiplied alpha: fog + additive glow
+  gl_FragColor = vec4(fogCol * a + glow * uDark, a);
 }
 `;
 
@@ -251,6 +298,7 @@ const HeroSection = function ({
 }) {
   const root = useRef(null);
   const dark = useRef({ v: 0 }); // intro mein 0 -> 1 hota hai (dark layer fade-in)
+  const ghost = useRef({ u: -1 }); // intro mein ek ghost light sweep (0 -> 1), -1 = band
   const headingLines = stat
     ? Array.isArray(stat.heading)
       ? stat.heading
@@ -269,13 +317,14 @@ const HeroSection = function ({
       gsap.set(q('[data-anim="arrowIn"]'), { xPercent: -100, yPercent: 100 });
 
       /* =====================================================
-         A. INTRO (sirf appearance animations)
-            1. Lime scan-line beech mein left -> right draw hoti hai
-            2. Video usi line se "shutter" ki tarah upar-neeche khulta hai
-            3. Dark layer dheere se aati hai (isi ke baad cursor light kaam karti hai)
-            4. Headline characters 3D flip + blur ke saath kinaaron se aate hain
-            5. Lime line ke letters scramble hote hain, phir settle + ignite
-            6. Eyebrow / subtitle wipe, CTA dot se pill
+         A. INTRO (sirf appearance animations), ek hi choreography:
+            0.0s  Lime scan-line beech se dono taraf draw hoti hai
+            0.55s Video usi line se "shutter" ki tarah khulta hai (halka zoom-out settle)
+            0.9s  Dark fog shutter ke saath hi aati hai (baad mein achanak dim nahi hota)
+            1.5s  Eyebrow wipe; headline letters left -> right rise hote hain
+                  aur ek ghost light unke saath-saath guzarti hai (hover wale layer se)
+            1.95s Lime line: letters random glyph se settle hote hain + white -> lime ignite
+            1.9s+ Subtitle wipe, CTA dot -> pill, explore, aur stat card (odometer)
          ===================================================== */
       mm.add("(prefers-reduced-motion: no-preference)", function () {
         const chars1 = q('[data-anim="line"] [data-anim="char"]');
@@ -284,16 +333,11 @@ const HeroSection = function ({
 
         gsap.set(q('[data-anim="curtain"]'), { display: "none" });
 
-        gsap.set(q('[data-anim="media"]'), { clipPath: SLIT, scale: 1.12 });
+        gsap.set(q('[data-anim="media"]'), { clipPath: SLIT, scale: 1.18 });
         gsap.set(q('[data-anim="video"]'), { scale: 1.06 }); // pointer parallax ke liye margin
         gsap.set(q('[data-anim="line"], [data-anim="linelime"]'), { opacity: 1 });
-        gsap.set(chars1.concat(chars2), {
-          yPercent: 115,
-          rotationX: -75,
-          transformPerspective: 700,
-          transformOrigin: "50% 100%",
-          filter: "blur(10px)",
-        });
+        // characters mask ke neeche parked (blur/3D flip hata diya: mask mein clip hota tha aur heavy tha)
+        gsap.set(chars1.concat(chars2), { yPercent: 110, rotate: 7, transformOrigin: "0% 100%" });
         gsap.set(chars2, { color: "#ffffff" });
         gsap.set(scan, { scaleX: 0, opacity: 1 });
         dark.current.v = 0;
@@ -312,24 +356,40 @@ const HeroSection = function ({
 
         const tl = gsap.timeline({ defaults: { ease: "power4.out" } });
 
-        // 1. scan-line draw hoti hai, phir fade
+        // 1. scan-line beech se dono taraf draw hoti hai, shutter khulte hi fade
         tl.to(scan, { scaleX: 1, duration: 0.9, ease: "power3.inOut" }, 0).to(
           scan,
-          { opacity: 0, duration: 0.7, ease: "power2.out" },
-          1.1
+          { opacity: 0, duration: 0.6, ease: "power2.out" },
+          0.95
         );
 
-        // 2. shutter: slit se poori screen tak
+        // 2. shutter: slit se poori screen tak + halka dolly (zoom-out settle)
         tl.to(
           q('[data-anim="media"]'),
-          { clipPath: WIN_SHOWN, scale: 1, duration: 1.9, ease: "power4.inOut", clearProps: "clipPath" },
-          0.7
+          { clipPath: WIN_SHOWN, scale: 1, duration: 1.7, ease: "power4.inOut", clearProps: "clipPath" },
+          0.55
         );
 
-        // 3. dark layer fade-in (WebGL shader isse uDark leta hai)
-        tl.to(dark.current, { v: 1, duration: 2, ease: "power2.inOut" }, 1.4);
+        // 3. fog shutter ke saath hi aati hai (video "khulte hue" hi dark mein settle hota hai, baad mein dim nahi hota)
+        tl.to(dark.current, { v: 1, duration: 1.8, ease: "power2.inOut" }, 0.9);
 
-        // 4. eyebrow
+        // 4. ghost light headline ke saath-saath left -> right guzarti hai (mouse wale devices pe)
+        tl.fromTo(
+          ghost.current,
+          { u: 0 },
+          {
+            u: 1,
+            duration: 1.6,
+            ease: "power1.inOut",
+            immediateRender: false,
+            onComplete: function () {
+              ghost.current.u = -1;
+            },
+          },
+          1.55
+        );
+
+        // 5. eyebrow: left se right wipe
         if (has('[data-anim="eyebrow"]')) {
           tl.to(
             q('[data-anim="eyebrow"]'),
@@ -345,52 +405,39 @@ const HeroSection = function ({
           );
         }
 
-        // 5. headline: 3D flip + blur clear, edges -> center
+        // 6. headline line 1: left -> right, roshni ke peeche-peeche
         tl.to(
           chars1,
           {
             yPercent: 0,
-            rotationX: 0,
-            filter: "blur(0px)",
-            duration: 1.3,
-            stagger: { amount: 0.8, from: "edges" },
-            clearProps: "transform,filter",
+            rotate: 0,
+            duration: 1.0,
+            ease: "power4.out",
+            stagger: { amount: 0.7, from: "start" },
+            clearProps: "transform",
           },
           1.6
-        ).to(
-          chars2,
-          {
-            yPercent: 0,
-            rotationX: 0,
-            filter: "blur(0px)",
-            duration: 1.3,
-            stagger: { amount: 0.8, from: "edges" },
-            clearProps: "transform,filter",
-          },
-          1.8
         );
 
-        // 6. lime line: scramble -> settle (+ white se lime ignite)
-        tl.to(
-          chars2,
-          {
-            color: LIME,
-            duration: 0.7,
-            ease: "power2.out",
-            stagger: { amount: 0.7 },
-            clearProps: "color",
-          },
-          3.0
-        );
+        // 7. headline line 2 (lime): har letter random glyph se shuru hoke rise ke dauraan settle hota hai,
+        //    aur settle hote hi white -> lime ignite
+        const n2 = chars2.length;
         chars2.forEach(function (el, i) {
+          const t = 1.95 + (n2 > 1 ? (i * 0.7) / (n2 - 1) : 0);
           const finalChar = el.getAttribute("data-char");
           const o = { p: 0 };
           let lastStep = -1;
+
+          tl.to(
+            el,
+            { yPercent: 0, rotate: 0, duration: 1.0, ease: "power4.out", clearProps: "transform" },
+            t
+          );
           tl.to(
             o,
             {
               p: 1,
-              duration: 0.75,
+              duration: 0.9,
               ease: "none",
               onStart: function () {
                 // width lock: glyph badalne par layout na hile
@@ -398,7 +445,7 @@ const HeroSection = function ({
                 el.style.textAlign = "center";
               },
               onUpdate: function () {
-                const step = Math.floor(o.p * 9);
+                const step = Math.floor(o.p * 8);
                 if (step === lastStep) return;
                 lastStep = step;
                 el.textContent =
@@ -410,11 +457,12 @@ const HeroSection = function ({
                 el.style.textAlign = "";
               },
             },
-            2.95 + i * 0.05
+            t
           );
+          tl.to(el, { color: LIME, duration: 0.45, ease: "power2.out", clearProps: "color" }, t + 0.5);
         });
 
-        // 7. subtitle: wipe
+        // 8. subtitle: wipe
         if (has('[data-anim="sub"]')) {
           tl.to(
             q('[data-anim="sub"]'),
@@ -422,32 +470,32 @@ const HeroSection = function ({
               opacity: 1,
               x: 0,
               clipPath: WIPE_SHOWN,
-              duration: 1.3,
+              duration: 1.2,
               ease: "power3.inOut",
               clearProps: "transform,clipPath",
             },
-            2.4
+            1.9
           );
         }
 
-        // 8. CTA: dot -> pill, phir label aur arrow
+        // 9. CTA: dot -> pill, phir label aur arrow
         if (has('[data-anim="ctabtn"]')) {
-          tl.to(q('[data-anim="cta"]'), { opacity: 1, duration: 0.01 }, 2.6)
+          tl.to(q('[data-anim="cta"]'), { opacity: 1, duration: 0.01 }, 2.2)
             .to(
               q('[data-anim="ctabtn"]'),
-              { clipPath: PILL_SHOWN, duration: 1.1, ease: "power4.inOut", clearProps: "clipPath" },
-              2.6
+              { clipPath: PILL_SHOWN, duration: 1.0, ease: "power4.inOut", clearProps: "clipPath" },
+              2.2
             )
             .to(
               q('[data-anim="ctachild"]'),
               { opacity: 1, duration: 0.5, stagger: 0.08, ease: "power2.out" },
-              3.15
+              2.7
             );
         }
 
-        // 9. explore + arrow bob
+        // 10. explore + arrow bob
         if (has('[data-anim="explore"]')) {
-          tl.to(q('[data-anim="explore"]'), { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 3.4);
+          tl.to(q('[data-anim="explore"]'), { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 3.0);
 
           gsap.to(q('[data-anim="exploreArrow"]'), {
             y: 4,
@@ -455,11 +503,12 @@ const HeroSection = function ({
             ease: "sine.inOut",
             repeat: -1,
             yoyo: true,
-            delay: 4.2,
+            delay: 3.8,
           });
         }
 
         return function () {
+          ghost.current.u = -1;
           chars2.forEach(function (el) {
             el.textContent = el.getAttribute("data-char");
             el.style.width = "";
@@ -522,7 +571,7 @@ const HeroSection = function ({
           const statEl = root.current.querySelector('[data-anim="stat"]');
           if (!statEl) return;
           gsap.set(statEl, { clipPath: CARD_HIDDEN });
-          const tl = gsap.timeline({ delay: 2.6 });
+          const tl = gsap.timeline({ delay: 2.3 });
           addStat(tl, statEl, 0);
         }
       );
@@ -539,7 +588,7 @@ const HeroSection = function ({
           const tl = gsap.timeline({
             scrollTrigger: { trigger: statEl, start: "top 90%", once: true },
           });
-          addStat(tl, statEl, inView ? 2.6 : 0.2);
+          addStat(tl, statEl, inView ? 2.3 : 0.2);
         }
       );
 
@@ -570,7 +619,7 @@ const HeroSection = function ({
 
       /* =====================================================
          D. HOVER (sirf mouse wale devices)
-            1. NAYA: Three.js/WebGL light reveal (dark hero, cursor jahan jaaye wahan 3D light)
+            1. NAYA: Three.js/WebGL real-light reveal (soft falloff, no outline)
             2. pointer parallax (original)
             3. CTA magnetic + arrow swap (original)
          ===================================================== */
@@ -579,7 +628,7 @@ const HeroSection = function ({
         function () {
           const cleanups = [];
 
-          /* ----- 1. WebGL light reveal ----- */
+          /* ----- 1. WebGL liquid light reveal ----- */
           const canvas = root.current.querySelector('[data-anim="glow"]');
           if (canvas) {
             const renderer = new THREE.WebGLRenderer({
@@ -590,13 +639,13 @@ const HeroSection = function ({
               powerPreference: "low-power",
             });
             renderer.setClearColor(0x000000, 0);
-            // light soft hai, isliye kam resolution kaafi hai (performance bachti hai)
-            renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5) * 0.7);
+            // fog soft hai, edge fwidth se anti-alias hota hai: kam resolution = zyada FPS
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1) * 0.75);
 
             const scene = new THREE.Scene();
             const camera = new THREE.Camera();
-            const pts = Array.from({ length: TRAIL_N + 1 }, function () {
-              return new THREE.Vector3(0, 0, 0);
+            const U = Array.from({ length: NP }, function () {
+              return new THREE.Vector4();
             });
             const uRes = new THREE.Vector2(1, 1);
             const mat = new THREE.ShaderMaterial({
@@ -605,14 +654,15 @@ const HeroSection = function ({
               uniforms: {
                 uRes: { value: uRes },
                 uDark: { value: 0 },
-                uR: { value: 0.17 },
-                uPts: { value: pts },
+                uTime: { value: 0 },
+                uR: { value: 0.15 },
+                uCount: { value: 0 },
+                uPts: { value: U },
               },
               transparent: true,
               depthTest: false,
               depthWrite: false,
               blending: THREE.NoBlending,
-              extensions: { derivatives: true },
             });
             const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat);
             quad.frustumCulled = false;
@@ -620,9 +670,7 @@ const HeroSection = function ({
 
             let dirty = true;
             const resize = function () {
-              const w = root.current.clientWidth;
-              const h = root.current.clientHeight;
-              renderer.setSize(w, h, false);
+              renderer.setSize(root.current.clientWidth, root.current.clientHeight, false);
               renderer.getDrawingBufferSize(uRes);
               dirty = true;
             };
@@ -637,27 +685,30 @@ const HeroSection = function ({
             });
             io.observe(root.current);
 
-            // pointer state (units: hero ki height = 1, aspect ke saath x badhta hai)
+            // pointer state (units: hero ki height = 1, x aspect ke saath badhta hai)
             const target = new THREE.Vector2();
             const cur = new THREE.Vector2();
-            const lastPush = new THREE.Vector2();
+            const anchor = new THREE.Vector2(1e5, 1e5);
+            const trail = []; // newest pehle: { x, y, s (strength), w (width scale) }
             let inside = false;
+            let wasDriving = false;
             let headS = 0;
-            let ri = 1; // ring buffer index (pts[0] head hai)
+            let spd = 0;
+            let wS = 1;
             let lastDark = -1;
+            let idle = 0;
             let last = performance.now();
 
-            const toUnits = function (e) {
+            // intro mein ek "ghost" light left -> right sweep karti hai (jab tak user mouse na hilaaye)
+            const ghostPos = function (u) {
+              const asp = uRes.x / uRes.y;
+              target.set(asp * (0.06 + 0.94 * u), 0.53 + 0.04 * Math.sin(u * Math.PI * 2));
+            };
+
+            const onMove = function (e) {
               const r = canvas.getBoundingClientRect();
               target.set((e.clientX - r.left) / r.height, (r.bottom - e.clientY) / r.height);
-            };
-            const onMove = function (e) {
-              toUnits(e);
-              if (!inside) {
-                inside = true;
-                cur.copy(target);
-                lastPush.copy(target);
-              }
+              inside = true;
             };
             const onLeave = function () {
               inside = false;
@@ -671,42 +722,64 @@ const HeroSection = function ({
               last = now;
               if (!visible) return;
 
-              // head cursor ko smooth follow karta hai
-              const k = 1 - Math.exp(-dt * 14);
+              let driving = inside;
+              if (!inside && ghost.current.u >= 0) {
+                ghostPos(ghost.current.u);
+                driving = true;
+              }
+              if (driving && !wasDriving) {
+                cur.copy(target);
+                anchor.set(1e5, 1e5);
+              }
+              wasDriving = driving;
+
+              // smooth follow + speed se ribbon ki width
+              const px = cur.x;
+              const py = cur.y;
+              const k = 1 - Math.exp(-dt * 18);
               cur.x += (target.x - cur.x) * k;
               cur.y += (target.y - cur.y) * k;
-              headS += ((inside ? 1 : 0) - headS) * (1 - Math.exp(-dt * 5));
-              if (!inside && headS < 0.004 && headS > 0) {
-                headS = 0;
-                dirty = true;
-              }
+              const sp = Math.hypot(cur.x - px, cur.y - py) / Math.max(dt, 0.001);
+              spd += (sp - spd) * (1 - Math.exp(-dt * 8));
+              wS = Math.min(1 + spd * 0.22, 1.35);
+              headS += ((driving ? 1 : 0) - headS) * (1 - Math.exp(-dt * 7));
 
-              // chalte waqt trail points chhodta hai
-              if (inside && Math.hypot(cur.x - lastPush.x, cur.y - lastPush.y) > 0.03) {
-                pts[ri].set(cur.x, cur.y, 1);
-                ri = ri >= TRAIL_N ? 1 : ri + 1;
-                lastPush.copy(cur);
-              }
+              // trail heal
+              const dec = Math.exp(-dt * HEAL);
+              for (let i = driving ? 1 : 0; i < trail.length; i++) trail[i].s *= dec;
 
-              // trail decay
-              let active = headS > 0.004;
-              const decay = Math.exp(-dt * 2.4);
-              for (let i = 1; i <= TRAIL_N; i++) {
-                const z = pts[i].z;
-                if (z === 0) continue;
-                const nz = z * decay;
-                if (nz < 0.004) {
-                  pts[i].z = 0;
-                  dirty = true;
-                } else {
-                  pts[i].z = nz;
-                  active = true;
+              if (driving) {
+                if (Math.hypot(cur.x - anchor.x, cur.y - anchor.y) > STEP) {
+                  trail.unshift({ x: cur.x, y: cur.y, s: headS, w: wS });
+                  anchor.copy(cur);
+                } else if (trail.length) {
+                  const hd = trail[0];
+                  hd.x = cur.x;
+                  hd.y = cur.y;
+                  hd.s = headS;
+                  hd.w = wS;
                 }
               }
-              pts[0].set(cur.x, cur.y, headS);
+              if (trail.length > NP) trail.length = NP;
+              while (trail.length && trail[trail.length - 1].s < 0.04) trail.pop();
 
-              if (active || dirty || dark.current.v !== lastDark) {
+              const n = trail.length;
+              for (let i = 0; i < NP; i++) {
+                if (!n) break;
+                const t = trail[Math.min(i, n - 1)];
+                U[i].set(t.x, t.y, t.s, t.w);
+              }
+              const count = n === 0 ? 0 : Math.max(n, 2);
+
+              // dark layer abhi tak aayi hi nahi: kuch render karne ki zaroorat nahi
+              if (dark.current.v === 0 && lastDark === 0 && !dirty) return;
+
+              const needs =
+                n > 0 || dirty || dark.current.v !== lastDark || ++idle % 3 === 0; // idle mein ~20fps (fog drift)
+              if (needs) {
                 mat.uniforms.uDark.value = dark.current.v;
+                mat.uniforms.uTime.value = now / 1000;
+                mat.uniforms.uCount.value = count;
                 lastDark = dark.current.v;
                 dirty = false;
                 renderer.render(scene, camera);
