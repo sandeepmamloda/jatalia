@@ -1,0 +1,426 @@
+.hero {
+    position: relative;
+    width: 100%;
+    min-height: 100svh;
+    overflow: hidden;
+    color: #fff;
+    isolation: isolate;
+}
+
+/* ---------- Background ---------- */
+.bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+}
+.overlay {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+        linear-gradient(90deg, rgba(10, 30, 26, 0.55) 0%, rgba(10, 30, 26, 0.15) 60%, rgba(10, 30, 26, 0.1) 100%),
+        linear-gradient(180deg, rgba(10, 30, 26, 0.25) 0%, rgba(10, 30, 26, 0.45) 100%);
+}
+
+/* ---------- Layout ---------- */
+.inner {
+    min-height: 100svh;
+    width: 100%;
+    max-width: 110rem;
+    margin-inline: auto;
+    padding: 0 clamp(1.25rem, 4vw, 4rem) 2.5rem;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ---------- Content ---------- */
+.content {
+    margin-top: clamp(6rem, 20vh, 16rem);
+    padding-left: 1.5rem;
+    position:relative;
+}
+.eyebrow {
+    position: absolute;
+    display: block;
+    padding-left: 1.4rem;
+    font-size: 0.75rem;
+    font-weight: 400;
+    line-height: 140%;
+    letter-spacing: 0.1rem;
+    text-transform: uppercase;
+    color: rgba(219, 239, 156, 1);
+    font-family:"interregular";
+    left:0;
+    top:0;
+}
+.eyebrow::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 0.3rem;
+    height: 1.05rem;
+    background-color: rgba(219, 239, 156, 1);
+}
+
+.title {
+    margin-top: clamp(1rem, 10vh, 10rem);
+    margin-left: -0.3rem;
+    font-weight: 500;
+    font-size: clamp(3.25rem, 8.875vw, 8.875rem);
+    line-height: 102%;
+    font-family:"intermedium";
+}
+.title span {
+    display: block;
+    letter-spacing: -0.3rem;
+}
+.white {
+    color: rgba(255, 255, 255, 1);
+}
+.lime {
+    color: rgba(219, 239, 156, 1);
+}
+
+.subtitle {
+    max-width: 53rem;
+    font-size: clamp(1rem, 0.8rem + 0.55vw, 1.4375rem);
+    font-weight: 400;
+    line-height: 145%;
+    color: #fff;
+    font-family:"interregular";
+}
+
+.cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: clamp(1.5rem, 4vw, 4rem);
+    padding: 1rem 1.5rem;
+    border-radius: 1.875rem;
+    background-color: rgba(219, 239, 156, 1);
+    color: rgba(16, 47, 40, 1);
+    font-size: 0.95rem;
+    font-weight: 500;
+    line-height: 100%;
+    text-decoration: none;
+    transition: transform 0.2s;
+    font-family:"intersemibold";
+}
+.cta:hover {
+    transform: translateY(-2px);
+}
+
+/* ---------- Bottom row ---------- */
+.bottom {
+    /* margin-top: auto; */
+    padding-top: 4rem;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+.left {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-left: 1.5rem;
+}
+.explore {
+    margin-top: clamp(2rem, 5vw, 5rem);
+    margin-bottom: 0.75rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    color: #fff;
+    text-decoration: none;
+    font-family:"intermedium";
+}
+
+.explore span{
+    letter-spacing: 0.05rem;
+}
+.stat {
+    width: 33.125rem;
+    max-width: 100%;
+    min-height: 12.125rem;
+    padding: 2rem 2rem;
+    border-radius: 1rem;
+    background-color: rgba(219, 239, 156, 1);
+    color: rgba(16, 47, 40, 1);
+    display: flex;
+    align-items: flex-start;
+    gap: clamp(2rem, 5vw, 5.125rem);
+}
+.statNumber {
+    font-size: clamp(3.5rem, 2.5rem + 3vw, 5.375rem);
+    font-weight: 500;
+    line-height: 110%;
+    font-family:"intermedium";
+}
+.statText {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    font-family:"intermedium";
+}
+.statText span{
+    letter-spacing: 0.02rem;
+}
+.statLabel {
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 125%;
+    text-transform: uppercase;
+    font-family:"intermedium";
+}
+.statLabel span{
+    letter-spacing: 0.04rem;
+}
+.statHeading {
+    font-size: clamp(1.2rem, 1rem + 0.5vw, 1.6875rem);
+    font-weight: 500;
+    line-height: 125%;
+    letter-spacing: 0.02rem;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+    .content,
+    .left {
+        padding-left: 0;
+    }
+}
+@media (max-width: 560px) {
+    .stat {
+        gap: 1.25rem;
+        padding: 1.25rem;
+    }
+    .bottom {
+        align-items: flex-start;
+    }
+}
+
+
+/* =========================================================
+   RESPONSIVE BREAKPOINTS
+   Purane dono @media (900px aur 560px) hata ke ye poora block
+   Hero.module.css ke bilkul neeche paste karo.
+   Base CSS ko touch karne ki zaroorat nahi hai.
+   ========================================================= */
+
+/* ---------- Small laptop: 1280px tak ---------- */
+@media (max-width: 1280px) {
+    .stat {
+        width: clamp(26rem, 34vw, 33.125rem);
+        min-height: 11rem;
+        padding: 1.75rem;
+    }
+    .subtitle {
+        max-width: 44rem;
+    }
+}
+
+/* ---------- Tablet landscape: 1100px tak ---------- */
+@media (max-width: 1100px) {
+    .content {
+        margin-top: clamp(5rem, 14svh, 9rem);
+    }
+    /* 561px se 1100px tak title smooth scale hota hai (72px -> 98px) */
+    .title {
+        font-size: calc(2.85rem + 4.75vw);
+    }
+    /* left column aur card ab ek ke neeche ek */
+    .bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 3rem;
+        padding-top: 3rem;
+    }
+    .stat {
+        width: 100%;
+        max-width: 33.125rem;
+    }
+}
+
+/* ---------- Tablet portrait: 900px tak ---------- */
+@media (max-width: 900px) {
+    .content,
+    .left {
+        padding-left: 0;
+    }
+}
+
+/* ---------- Tablet portrait chhota: 768px tak ---------- */
+@media (max-width: 768px) {
+    .inner {
+        padding-bottom: 2rem;
+    }
+    .subtitle {
+        max-width: 38rem;
+    }
+    .explore {
+        margin-top: 3rem;
+    }
+}
+
+/* ---------- Mobile: 560px tak ---------- */
+@media (max-width: 560px) {
+    .content {
+        margin-top: clamp(5rem, 12svh, 7rem);
+    }
+    /* eyebrow absolute hai, isliye title ka margin-top itna rakho ki eyebrow ki 2 lines bhi aa jayein */
+    .eyebrow {
+        font-size: 0.7rem;
+        line-height: 150%;
+        letter-spacing: 0.08rem;
+    }
+    .title {
+        margin-top: 2.75rem;
+        font-size: clamp(2.5rem, 13.5vw, 4.5rem);
+        line-height: 105%;
+    }
+    /* -0.3rem chhote font pe zyada tight lagta hai, isliye em mein */
+    .title span {
+        letter-spacing: -0.03em;
+    }
+    .bottom {
+        gap: 2.5rem;
+        padding-top: 2rem;
+    }
+    .subtitle {
+        font-size: 1rem;
+        line-height: 150%;
+    }
+    /* mobile pe forced line break nahi, text apne aap wrap hoga */
+    .subtitle br {
+        display: none;
+    }
+    .cta {
+        margin-top: 1.75rem;
+        padding: 1.1rem 1.5rem;
+        font-size: 1rem;
+    }
+    .explore {
+        margin-top: 2.5rem;
+    }
+    .stat {
+        min-height: auto;
+        padding: 1.25rem;
+        gap: 1.25rem;
+    }
+    .statNumber {
+        font-size: 3.5rem;
+    }
+    .statText {
+        gap: 1rem;
+    }
+    .statHeading {
+        font-size: 1.2rem;
+    }
+}
+
+/* ---------- Small mobile: 400px tak ---------- */
+@media (max-width: 400px) {
+    .title {
+        margin-top: 3rem;
+        font-size: clamp(2.25rem, 13vw, 3.25rem);
+    }
+    .stat {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+}
+
+/* ---------- Landscape phone / kam height wali screen ---------- */
+@media (max-height: 600px) and (orientation: landscape) {
+    .content {
+        margin-top: 4rem;
+    }
+    .title {
+        margin-top: 2rem;
+        font-size: clamp(2.5rem, 20svh, 5rem);
+    }
+    .bottom {
+        flex-direction: row;
+        align-items: flex-end;
+        padding-top: 2rem;
+    }
+    .cta {
+        margin-top: 1.5rem;
+    }
+    .explore {
+        margin-top: 2rem;
+    }
+    .stat {
+        width: 28rem;
+        min-height: auto;
+    }
+}
+
+
+/* =========================================================
+   ANIMATION ke liye naya CSS
+   Ye poora block Hero.module.css ke bilkul NEECHE paste karo
+   ========================================================= */
+
+/* video ka wrapper (intro mein scale hota hai) */
+.media {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    transform-origin: center;
+}
+
+/* intro curtain: sirf motion allowed hone par dikhta hai */
+.curtain {
+    display: none;
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    background: rgba(10, 30, 26, 1);
+    pointer-events: none;
+}
+
+/* headline mask: g, p jaise descenders cut na ho isliye padding + negative margin */
+.line {
+    overflow: hidden;
+    padding: 0.05em 0 0.14em;
+    margin: -0.05em 0 -0.14em;
+}
+.lineInner {
+    transform-origin: left bottom;
+}
+
+/* CTA wrapper: magnetic area bada, layout wahi */
+.ctaWrap {
+    display: inline-block;
+    padding: 1.25rem;
+    margin: -1.25rem;
+}
+
+.exploreArrow {
+    display: inline-flex;
+}
+
+/* ---------- Initial hidden states: SIRF jab motion allowed ho ---------- */
+@media (prefers-reduced-motion: no-preference) {
+    .curtain {
+        display: block;
+    }
+    .eyebrow,
+    .lineInner,
+    .subtitle,
+    .ctaWrap,
+    .stat,
+    .explore {
+        opacity: 0;
+    }
+}

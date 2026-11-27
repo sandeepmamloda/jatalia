@@ -1,0 +1,78 @@
+.ticker {
+    width: 100%;
+    padding-block: clamp(1.75rem, 2.5vw, 2.5rem);
+    background-color: rgba(26, 62, 51, 1);
+    background-image: url("/images/home/Sector_ticker_background.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: rgba(255, 255, 255, 1);
+}
+
+/* hero ke .inner jaisa hi container, taaki left/right edges hero se align rahein */
+.inner {
+    width: 100%;
+    max-width: 110rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 4rem);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+}
+
+/* ---------- Tagline ---------- */
+.tagline {
+    padding-left: 1.5rem;
+    font-family: "intermedium";
+    font-weight: 500;
+    font-size: 0.75rem;
+    line-height: 145%;
+    letter-spacing: 0;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 1);
+}
+
+/* ---------- Sectors (4 barabar columns) ---------- */
+.list {
+    list-style: none;
+    flex: 1 1 0;
+    max-width: 64rem;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.item {
+    font-family: "intermedium";
+    font-weight: 500;
+    font-size: 1rem;
+    line-height: 125%;
+    letter-spacing: 0;
+    color: rgba(255, 255, 255, 1);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1024px) {
+    /* tagline upar, sectors uske neeche */
+    .inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.5rem;
+    }
+    .list {
+        flex: none;
+        width: 100%;
+        max-width: none;
+    }
+}
+@media (max-width: 900px) {
+    .tagline {
+        padding-left: 0;
+    }
+}
+@media (max-width: 560px) {
+    /* phone pe 2 x 2 grid */
+    .list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.25rem 1rem;
+    }
+}
