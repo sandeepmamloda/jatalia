@@ -8,7 +8,7 @@
 
 @font-face {
   font-family: "interthin";
-  src: url("/inter/static/Inter_18pt-Thin.ttf") format("truetype");
+  src: url("/Inter/static/Inter_18pt-Thin.ttf") format("truetype");
   font-weight: 100;
   font-style: normal;
   font-display: swap;
@@ -16,7 +16,7 @@
 
 @font-face {
   font-family: "interthinitalic";
-  src: url("/inter/static/Inter_18pt-ThinItalic.ttf") format("truetype");
+  src: url("/Inter/static/Inter_18pt-ThinItalic.ttf") format("truetype");
   font-weight: 100;
   font-style: italic;
   font-display: swap;
@@ -24,14 +24,14 @@
 
 @font-face {
   font-family: "interextralight";
-  src: url("/inter/static/Inter_18pt-ExtraLight.ttf") format("truetype");
+  src: url("/Inter/static/Inter_18pt-ExtraLight.ttf") format("truetype");
   font-weight: 200;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "interextralightitalic";
+  font-family: "Interextralightitalic";
   src: url("/inter/static/Inter_18pt-ExtraLightItalic.ttf") format("truetype");
   font-weight: 200;
   font-style: italic;
@@ -40,7 +40,7 @@
 
 @font-face {
   font-family: "interlight";
-  src: url("/inter/static/Inter_18pt-Light.ttf") format("truetype");
+  src: url("/Inter/static/Inter_18pt-Light.ttf") format("truetype");
   font-weight: 300;
   font-style: normal;
   font-display: swap;
@@ -48,7 +48,7 @@
 
 @font-face {
   font-family: "interlightitalic";
-  src: url("/inter/static/Inter_18pt-LightItalic.ttf") format("truetype");
+  src: url("/Inter/static/Inter_18pt-LightItalic.ttf") format("truetype");
   font-weight: 300;
   font-style: italic;
   font-display: swap;
@@ -56,7 +56,7 @@
 
 @font-face {
   font-family: "interregular";
-  src: url("/inter/static/Inter_18pt-Regular.ttf") format("truetype");
+  src: url("/Inter/static/Inter_18pt-Regular.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -64,7 +64,7 @@
 
 @font-face {
   font-family: "interitalic";
-  src: url("/inter/static/Inter_18pt-Italic.ttf") format("truetype");
+  src: url("/Inter/static/Inter_18pt-Italic.ttf") format("truetype");
   font-weight: 400;
   font-style: italic;
   font-display: swap;
@@ -72,7 +72,7 @@
 
 @font-face {
   font-family: "intermedium";
-  src: url("/inter/static/Inter_18pt-Medium.ttf") format("truetype");
+  src: url("/Inter/static/Inter_18pt-Medium.ttf") format("truetype");
   font-weight: 500;
   font-style: normal;
   font-display: swap;
@@ -80,7 +80,7 @@
 
 @font-face {
   font-family: "intermediumitalic";
-  src: url("/inter/static/Inter_18pt-MediumItalic.ttf") format("truetype");
+  src: url("/Inter/static/Inter_18pt-MediumItalic.ttf") format("truetype");
   font-weight: 500;
   font-style: italic;
   font-display: swap;
@@ -88,7 +88,7 @@
 
 @font-face {
   font-family: "intersemibold";
-  src: url("/inter/static/Inter_18pt-SemiBold.ttf") format("truetype");
+  src: url("/Inter/static/Inter_18pt-SemiBold.ttf") format("truetype");
   font-weight: 600;
   font-style: normal;
   font-display: swap;
@@ -96,7 +96,7 @@
 
 @font-face {
   font-family: "intersemibolditalic";
-  src: url("/inter/static/Inter_18pt-SemiBoldItalic.ttf") format("truetype");
+  src: url("/Inter/static/Inter_18pt-SemiBoldItalic.ttf") format("truetype");
   font-weight: 600;
   font-style: italic;
   font-display: swap;
@@ -104,7 +104,7 @@
 
 @font-face {
   font-family: "interbold";
-  src: url("/inter/static/Inter_18pt-Bold.ttf") format("truetype");
+  src: url("/Inter/static/Inter_18pt-Bold.ttf") format("truetype");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -112,7 +112,7 @@
 
 @font-face {
   font-family: "interbolditalic";
-  src: url("/inter/static/Inter_18pt-BoldItalic.ttf") format("truetype");
+  src: url("/Inter/static/Inter_18pt-BoldItalic.ttf") format("truetype");
   font-weight: 700;
   font-style: italic;
   font-display: swap;
@@ -120,7 +120,7 @@
 
 @font-face {
   font-family: "interextrabold";
-  src: url("/inter/static/Inter_18pt-ExtraBold.ttf") format("truetype");
+  src: url("/Inter/static/Inter_18pt-ExtraBold.ttf") format("truetype");
   font-weight: 800;
   font-style: normal;
   font-display: swap;
@@ -128,7 +128,7 @@
 
 @font-face {
   font-family: "interextrabolditalic";
-  src: url("/inter/static/Inter_18pt-ExtraBoldItalic.ttf") format("truetype");
+  src: url("/Inter/static/Inter_18pt-ExtraBoldItalic.ttf") format("truetype");
   font-weight: 800;
   font-style: italic;
   font-display: swap;
@@ -136,7 +136,7 @@
 
 @font-face {
   font-family: "interblack";
-  src: url("/inter/static/Inter_18pt-Black.ttf") format("truetype");
+  src: url("/Inter/static/Inter_18pt-Black.ttf") format("truetype");
   font-weight: 900;
   font-style: normal;
   font-display: swap;
@@ -144,7 +144,7 @@
 
 @font-face {
   font-family: "interblackitalic";
-  src: url("/inter/static/Inter_18pt-BlackItalic.ttf") format("truetype");
+  src: url("/Inter/static/Inter_18pt-BlackItalic.ttf") format("truetype");
   font-weight: 900;
   font-style: italic;
   font-display: swap;
