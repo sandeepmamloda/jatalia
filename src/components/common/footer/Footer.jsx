@@ -111,22 +111,26 @@ const FooterWordmark = ({ className }) => (
   </svg>
 );
 
-const TITLE_WORDS = ["Let’s", "build", "what’s", "next."];
+const TITLE_WORDS = ["Let’s", "stay", "connected."];
 
 const EXPLORE_LINKS = [
-  { label: "About us", href: "/about" },
-  { label: "Our portfolio", href: "/portfolio" },
-  { label: "Our approach", href: "/approach" },
-  { label: "Stewardship", href: "/commitment" },
+  { label: "About us", href: "/about-us" },
+  { label: "Teams", href: "/teams" },
+  { label: "CIRP", href: "/cirp" },
+  { label: "Annual reports", href: "/annual-reports" },
 ];
 
+/* mailto: aur tel: normal <a> se chalte hain, internal pages ke liye next/link */
 const CONNECT_LINKS = [
-  { label: "Perspectives", href: "/perspectives" },
-  { label: "Contact", href: "/contact" },
+  { label: "Contact us", href: "/contact-us" },
   {
-    label: "LinkedIn",
-    href: "https://www.linkedin.com/",
-    external: true,
+    label: "info@jatalia.in",
+    href: "mailto:info@jatalia.in",
+    arrow: true,
+  },
+  {
+    label: "9911149069",
+    href: "tel:9911149069",
   },
 ];
 
@@ -214,25 +218,31 @@ const Footer = function () {
             <div className={styles.column} style={{ "--i": 1 }}>
               <p className={styles.columnTitle}>Connect</p>
               <ul className={styles.list}>
-                {CONNECT_LINKS.map((item) => (
-                  <li key={item.label}>
-                    {item.external ? (
-                      <a
-                        href={item.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={styles.link}
-                      >
-                        <span>{item.label}</span>
-                        <ArrowUpRight />
-                      </a>
-                    ) : (
-                      <Link href={item.href} className={styles.link}>
-                        {item.label}
-                      </Link>
-                    )}
-                  </li>
-                ))}
+                {CONNECT_LINKS.map((item) => {
+                  const isNative = /^(mailto:|tel:|https?:)/i.test(item.href);
+                  const isExternal = /^https?:/i.test(item.href);
+
+                  return (
+                    <li key={item.label}>
+                      {isNative ? (
+                        <a
+                          href={item.href}
+                          className={styles.link}
+                          {...(isExternal
+                            ? { target: "_blank", rel: "noopener noreferrer" }
+                            : {})}
+                        >
+                          <span>{item.label}</span>
+                          {(item.arrow || isExternal) && <ArrowUpRight />}
+                        </a>
+                      ) : (
+                        <Link href={item.href} className={styles.link}>
+                          {item.label}
+                        </Link>
+                      )}
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           </nav>
