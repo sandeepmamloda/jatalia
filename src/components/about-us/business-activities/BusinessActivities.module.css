@@ -1,0 +1,227 @@
+.section {
+    width: 100%;
+    background-color: rgba(255, 255, 255, 1);
+    color: rgba(16, 47, 40, 1);
+}
+
+/* 84px side padding (1728px canvas pe), max-width hero jaisi */
+.inner {
+    width: 100%;
+    max-width: 110rem;
+    margin-inline: auto;
+    padding: clamp(3rem, 4.63vw, 5rem) clamp(1.25rem, 5vw, 5.25rem)
+        clamp(3rem, 4.9vw, 5.3125rem); /* top 80, bottom 85 */
+}
+
+/* ---------- Eyebrow ---------- */
+.eyebrow {
+    font-family: "intermedium";
+    font-weight: 500;
+    font-size: 0.875rem; /* 14px */
+    line-height: 145%;
+    letter-spacing: 0;
+    text-transform: uppercase;
+    color: rgba(16, 47, 40, 1);
+}
+
+/* ---------- Top: title left + paragraph right ---------- */
+.top {
+    margin-top: clamp(1.25rem, 2.4vw, 2.625rem); /* eyebrow se title tak 42px */
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 31.25rem); /* paragraph 500px */
+    column-gap: clamp(1.5rem, 2.3vw, 2.5rem);
+    align-items: start;
+}
+
+.title {
+    margin-left: -0.08em; /* figma left 77px vs 84px */
+    font-family: "interregular";
+    font-weight: 400;
+    font-size: clamp(2.5rem, 4.572vw, 4.9375rem); /* 79px */
+    line-height: 105%;
+    letter-spacing: -0.05em;
+    color: rgba(16, 47, 40, 1);
+}
+.title span {
+    display: block;
+}
+
+.intro {
+    margin-top: clamp(0rem, 1.74vw, 1.875rem); /* paragraph top 172 vs title top 142 */
+    margin-right: clamp(0rem, 1.4vw, 1.5rem); /* figma: 1120 + 500 = 1620 */
+    font-family: "interregular";
+    font-weight: 400;
+    font-size: clamp(1.0625rem, 0.7rem + 0.75vw, 1.5rem); /* 24px */
+    line-height: 145%;
+    letter-spacing: 0;
+    color: rgba(16, 47, 40, 1);
+}
+
+/* ---------- Cards ---------- */
+.list {
+    list-style: none;
+    margin: clamp(2.5rem, 6.5vw, 7.3125rem) 0 0; /* title bottom 308 -> cards 425 */
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1rem, 1.74vw, 1.875rem); /* 30px */
+}
+
+.card {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    min-height: clamp(19rem, 19.68vw, 21.25rem); /* 340px */
+    padding: clamp(1.25rem, 1.45vw, 1.5625rem) clamp(1.25rem, 1.74vw, 1.875rem); /* top 25, left 30 */
+    border-radius: 2rem; /* radius/2xl */
+    background-color: rgba(249, 250, 251, 1);
+    color: rgba(16, 47, 40, 1);
+    display: flex;
+    flex-direction: column;
+    outline: none;
+    /* `translate` alag property hai, GSAP ke transform se conflict nahi */
+    translate: 0 0;
+    transition: translate 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* lime fill: neeche se upar wipe */
+.fill {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-color: rgba(219, 239, 156, 1);
+    clip-path: inset(100% 0 0 0);
+    transition: clip-path 0.8s cubic-bezier(0.77, 0, 0.18, 1);
+    pointer-events: none;
+}
+.cardActive .fill {
+    clip-path: inset(0 0 0 0);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .card:hover {
+        translate: 0 -0.375rem;
+    }
+}
+.card:focus-visible {
+    box-shadow: 0 0 0 2px rgba(16, 47, 40, 1);
+}
+
+/* text fill ke upar rahe */
+.number,
+.cardTitle,
+.cardText {
+    position: relative;
+    z-index: 1;
+}
+
+/* mask: andar ka text neeche se uthta hai */
+.mask {
+    display: block;
+    overflow: hidden;
+    padding: 0.05em 0 0.16em;
+    margin: -0.05em 0 -0.16em;
+}
+.maskInner {
+    display: block;
+}
+
+.number {
+    font-family: "intermedium";
+    font-weight: 500;
+    font-size: clamp(2.5rem, 3.009vw, 3.25rem); /* 52px */
+    line-height: 145%;
+    letter-spacing: 0;
+    color: rgba(16, 47, 40, 1);
+}
+
+.cardTitle {
+    margin-top: clamp(1.25rem, 1.5vw, 1.625rem); /* number bottom 100 -> title 126 */
+    font-family: "interregular";
+    font-weight: 400;
+    font-size: clamp(1.5rem, 1.678vw, 1.8125rem); /* 29px */
+    line-height: 145%;
+    letter-spacing: 0;
+    color: rgba(16, 47, 40, 1);
+}
+
+.cardText {
+    margin-top: clamp(1rem, 1.27vw, 1.375rem); /* title bottom 168 -> text 190 */
+    max-width: 26.875rem; /* 430px */
+    font-family: "interregular";
+    font-weight: 400;
+    font-size: clamp(1rem, 1.157vw, 1.25rem); /* 20px */
+    line-height: 145%;
+    letter-spacing: 0;
+    color: rgba(16, 47, 40, 1);
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+/* ---------- Small laptop: 1280px tak ---------- */
+@media (max-width: 1280px) {
+    .top {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+    }
+    .card {
+        border-radius: 1.5rem;
+    }
+}
+
+/* ---------- Tablet landscape: 1100px tak ---------- */
+@media (max-width: 1100px) {
+    /* paragraph title ke neeche aa jata hai */
+    .top {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 1.5rem;
+    }
+    .intro {
+        margin-top: 0;
+        margin-right: 0;
+        max-width: 36rem;
+    }
+    .card {
+        border-radius: 2rem;
+    }
+}
+
+/* ---------- Tablet portrait: 900px tak ---------- */
+@media (max-width: 900px) {
+    /* cards ek ke neeche ek */
+    .list {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .card {
+        min-height: 16rem;
+    }
+}
+
+/* ---------- Mobile: 560px tak ---------- */
+@media (max-width: 560px) {
+    .title {
+        font-size: clamp(2.25rem, 11vw, 3rem);
+        line-height: 105%;
+    }
+    .number {
+        font-size: 2.75rem;
+    }
+    .cardTitle {
+        font-size: 1.5rem;
+    }
+    .card {
+        min-height: 15rem;
+    }
+}
+
+/* ---------- Reduced motion: sab seedha visible ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .card {
+        translate: none;
+    }
+    .card,
+    .fill {
+        transition: none;
+    }
+}

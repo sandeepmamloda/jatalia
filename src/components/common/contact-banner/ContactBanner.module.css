@@ -1,0 +1,232 @@
+.section {
+    width: 100%;
+    background-color: rgba(16, 47, 40, 1);
+    color: rgba(255, 255, 255, 1);
+}
+
+/* 84px side padding (1728px canvas pe), max-width hero jaisi */
+.inner {
+    width: 100%;
+    max-width: 110rem;
+    margin-inline: auto;
+    padding: clamp(3rem, 4.63vw, 5rem) clamp(1.25rem, 5vw, 5.25rem)
+        clamp(3rem, 6.3vw, 6.8rem); /* top 80, bottom ~109 */
+}
+
+/* ---------- Eyebrow ---------- */
+.eyebrow {
+    margin: 0;
+    font-family: "intermedium";
+    font-weight: 500;
+    font-size: 0.875rem; /* 14px */
+    line-height: 145%;
+    letter-spacing: 0;
+    text-transform: uppercase;
+    color: rgba(219, 239, 156, 1);
+}
+
+/* ---------- Top: title left + paragraph right ---------- */
+.top {
+    margin-top: clamp(1.25rem, 2.4vw, 2.625rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 31.25rem); /* paragraph 500px */
+    column-gap: clamp(1.5rem, 2.3vw, 2.5rem);
+    align-items: start;
+}
+
+/* Baaki dark sections jaisa thin + bada. Spec wala original chahiye to:
+   font-family: "interregular"; font-weight: 400; font-size: clamp(2.5rem, 4.572vw, 4.9375rem); */
+.title {
+    margin: 0 0 0 -0.08em; /* figma left 77px vs 84px */
+    font-family: "interregular";
+    font-weight: 300;
+    font-size: clamp(2.75rem, 5.09vw, 5.5rem); /* 88px */
+    line-height: 105%;
+    color: rgba(255, 255, 255, 1);
+}
+.title span {
+    display: block;
+    letter-spacing: -0.05em;
+}
+
+.intro {
+    margin: clamp(0rem, 0.93vw, 1rem) 0 0; /* paragraph top 168 vs title top 152 */
+    font-family: "interregular";
+    font-weight: 400;
+    font-size: clamp(1.0625rem, 0.7rem + 0.75vw, 1.5rem); /* 24px */
+    line-height: 145%;
+    letter-spacing: 0;
+    color: rgba(255, 255, 255, 1);
+}
+.introLine {
+    display: block;
+}
+
+/* =========================================================
+   Contact items
+   Pehle 2 items title aur paragraph wale columns ke neeche align hote hain
+   (left 84px aur 1120px). 3+ items ho to barabar columns me baant jate hain.
+   ========================================================= */
+.items {
+    list-style: none;
+    margin: clamp(2rem, 4.3vw, 4.6rem) 0 0; /* title bottom -> label */
+    padding: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 31.25rem);
+    column-gap: clamp(1.5rem, 2.3vw, 2.5rem);
+    row-gap: 2rem;
+    align-items: start;
+}
+/* 3 ya usse zyada items: barabar columns */
+.items[style*="--cols: 3"],
+.items[style*="--cols: 4"] {
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+}
+
+.item {
+    min-width: 0;
+}
+
+.label {
+    margin: 0;
+    font-family: "intermedium";
+    font-weight: 500;
+    font-size: 0.875rem; /* 14px */
+    line-height: 145%;
+    letter-spacing: 0;
+    text-transform: uppercase;
+    color: rgba(219, 239, 156, 1);
+}
+
+.value {
+    margin: clamp(0.5rem, 1vw, 1.125rem) 0 0; /* label -> value */
+    display: inline-flex;
+    align-items: center;
+    gap: clamp(0.875rem, 1.74vw, 1.875rem); /* text aur arrow ke beech ~30px */
+    font-family: "interregular";
+    font-weight: 400;
+    font-size: clamp(1.625rem, 2.43vw, 2.625rem); /* 42px */
+    line-height: 145%;
+    letter-spacing: 0;
+    color: rgba(255, 255, 255, 1);
+    text-decoration: none;
+    word-break: break-word;
+}
+.value:focus-visible {
+    outline: 2px solid rgba(219, 239, 156, 1);
+    outline-offset: 6px;
+    border-radius: 0.25rem;
+}
+
+/* hover pe neeche underline left se draw hoti hai (sirf links pe) */
+a.value .valueText {
+    background-image: linear-gradient(rgba(219, 239, 156, 1), rgba(219, 239, 156, 1));
+    background-repeat: no-repeat;
+    background-position: left 100%;
+    background-size: 0% 1px;
+    transition: background-size 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+a.value:hover .valueText,
+a.value:focus-visible .valueText {
+    background-size: 100% 1px;
+}
+
+/* arrow swap: purana bahar, naya andar */
+.arrow {
+    position: relative;
+    flex-shrink: 0;
+    width: clamp(1.125rem, 1.45vw, 1.5rem); /* ~24px */
+    height: clamp(1.125rem, 1.45vw, 1.5rem);
+    display: grid;
+    overflow: hidden;
+    color: rgba(255, 255, 255, 1);
+    transition: color 0.4s ease;
+}
+.arrowOut,
+.arrowIn {
+    grid-area: 1 / 1;
+    display: flex;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.arrowIn {
+    transform: translate(-130%, 130%);
+}
+a.value:hover .arrow,
+a.value:focus-visible .arrow {
+    color: rgba(219, 239, 156, 1);
+}
+a.value:hover .arrowOut,
+a.value:focus-visible .arrowOut {
+    transform: translate(130%, -130%);
+}
+a.value:hover .arrowIn,
+a.value:focus-visible .arrowIn {
+    transform: translate(0, 0);
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+/* ---------- Small laptop: 1280px tak ---------- */
+@media (max-width: 1280px) {
+    .top,
+    .items {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+    }
+    .items[style*="--cols: 3"],
+    .items[style*="--cols: 4"] {
+        grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+    }
+}
+
+/* ---------- Tablet landscape: 1100px tak ---------- */
+@media (max-width: 1100px) {
+    /* paragraph title ke neeche aa jata hai */
+    .top {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 1.5rem;
+    }
+    .intro {
+        margin-top: 0;
+        max-width: 36rem;
+    }
+    /* items barabar 2 columns me */
+    .items {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .items[style*="--cols: 3"],
+    .items[style*="--cols: 4"] {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* ---------- Mobile: 700px tak, items ek ke neeche ek ---------- */
+@media (max-width: 700px) {
+    .items,
+    .items[style*="--cols: 3"],
+    .items[style*="--cols: 4"] {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* ---------- Small mobile: 560px tak ---------- */
+@media (max-width: 560px) {
+    .title {
+        font-size: clamp(2.25rem, 11vw, 3rem);
+        line-height: 105%;
+    }
+    .value {
+        font-size: 1.5rem;
+    }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+    a.value .valueText,
+    .arrow,
+    .arrowOut,
+    .arrowIn {
+        transition: none;
+    }
+}

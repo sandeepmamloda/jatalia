@@ -1,0 +1,290 @@
+.section {
+    width: 100%;
+    background-color: rgba(255, 255, 255, 1);
+    color: rgba(16, 47, 40, 1);
+}
+
+/* 84px side padding (1728px canvas pe), max-width hero jaisi.
+   Top padding 0 hai kyunki upar PolicyOverview ka bottom padding gap de deta hai */
+.inner {
+    width: 100%;
+    max-width: 110rem;
+    margin-inline: auto;
+    padding: 0 clamp(1.25rem, 5vw, 5.25rem) clamp(3rem, 6vw, 6.5rem);
+}
+
+/* ---------- Grid: sidebar 355px + content ---------- */
+.grid {
+    display: grid;
+    grid-template-columns: minmax(0, clamp(16rem, 20.5vw, 22.1875rem)) minmax(0, 1fr);
+    column-gap: clamp(2rem, 5.7vw, 6.2rem); /* ~99px */
+    align-items: start;
+}
+
+/* =========================================================
+   Sidebar
+   ========================================================= */
+.aside {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1.5rem, 2.3vw, 2.5rem); /* 40px */
+}
+
+/* lambi screens par hi sticky (dono cards milke ~1065px lete hain) */
+@media (min-width: 1101px) and (min-height: 1100px) {
+    .aside {
+        position: sticky;
+        top: 7.5rem; /* fixed navbar ke neeche */
+    }
+}
+
+/* ---------- TOC card ---------- */
+.toc {
+    padding: clamp(1.25rem, 1.6vw, 1.75rem) clamp(1.25rem, 1.5vw, 1.625rem)
+        clamp(2.5rem, 4.4vw, 4.75rem);
+    border-radius: 1.5rem;
+    background-color: rgba(249, 250, 251, 1);
+    color: rgba(16, 47, 40, 1);
+}
+
+.tocLabel {
+    margin: 0;
+    font-family: "intermedium";
+    font-weight: 500;
+    font-size: 0.75rem; /* 12px */
+    line-height: 145%;
+    letter-spacing: 0;
+    text-transform: uppercase;
+    color: rgba(16, 47, 40, 1);
+}
+
+.tocList {
+    list-style: none;
+    margin: clamp(0.75rem, 1.4vw, 1.5rem) 0 0;
+    padding: 0;
+}
+
+.tocLink {
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    align-items: baseline;
+    /* active highlight ke liye side padding, negative margin se text ki position wahi rehti hai */
+    margin-inline: -0.625rem;
+    padding: clamp(0.625rem, 1.1vw, 1.1875rem) 0.625rem;
+    border-radius: 0.75rem;
+    font-family: "interregular";
+    font-weight: 400;
+    font-size: clamp(0.9375rem, 1.04vw, 1.125rem); /* 18px */
+    line-height: 145%;
+    letter-spacing: 0;
+    color: rgba(16, 47, 40, 1);
+    text-decoration: none;
+    transition: background-color 0.4s ease;
+}
+.tocLink:hover {
+    background-color: rgba(16, 47, 40, 0.06);
+}
+.tocActive,
+.tocActive:hover {
+    background-color: rgba(219, 239, 156, 1);
+}
+.tocLink:focus-visible {
+    outline: 2px solid rgba(16, 47, 40, 1);
+    outline-offset: 1px;
+}
+
+.status {
+    margin: clamp(2rem, 4.2vw, 4.5rem) 0 0;
+    font-family: "intermedium";
+    font-weight: 500;
+    font-size: 0.6875rem; /* 11px */
+    line-height: 145%;
+    letter-spacing: 0;
+    text-transform: uppercase;
+    color: rgba(16, 47, 40, 1);
+}
+
+/* ---------- Lime help card ---------- */
+.help {
+    padding: clamp(1.25rem, 1.6vw, 1.75rem) clamp(1.25rem, 1.5vw, 1.625rem)
+        clamp(1.5rem, 2.3vw, 2.5rem);
+    border-radius: 1.5rem;
+    background-color: rgba(219, 239, 156, 1);
+    color: rgba(16, 47, 40, 1);
+}
+
+.helpLabel {
+    margin: 0;
+    font-family: "intermedium";
+    font-weight: 500;
+    font-size: 0.75rem; /* 12px */
+    line-height: 145%;
+    letter-spacing: 0;
+    text-transform: uppercase;
+    color: rgba(16, 47, 40, 1);
+}
+
+.helpValue {
+    margin-top: clamp(1.25rem, 2.2vw, 2.375rem);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.875rem;
+    font-family: "interregular";
+    font-weight: 400;
+    font-size: clamp(1.125rem, 1.27vw, 1.375rem); /* 22px */
+    line-height: 145%;
+    letter-spacing: 0;
+    color: rgba(16, 47, 40, 1);
+    text-decoration: none;
+    word-break: break-word;
+}
+.helpValue:focus-visible {
+    outline: 2px solid rgba(16, 47, 40, 1);
+    outline-offset: 4px;
+    border-radius: 0.25rem;
+}
+/* hover pe underline left se draw hoti hai */
+.helpValueText {
+    background-image: linear-gradient(rgba(16, 47, 40, 1), rgba(16, 47, 40, 1));
+    background-repeat: no-repeat;
+    background-position: left 100%;
+    background-size: 0% 1px;
+    transition: background-size 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.helpValue:hover .helpValueText,
+.helpValue:focus-visible .helpValueText {
+    background-size: 100% 1px;
+}
+
+/* arrow swap: purana bahar, naya andar */
+.arrow {
+    position: relative;
+    flex-shrink: 0;
+    width: 0.875rem;
+    height: 0.875rem;
+    display: grid;
+    overflow: hidden;
+}
+.arrowOut,
+.arrowIn {
+    grid-area: 1 / 1;
+    display: flex;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.arrowIn {
+    transform: translate(-130%, 130%);
+}
+.helpValue:hover .arrowOut,
+.helpValue:focus-visible .arrowOut {
+    transform: translate(130%, -130%);
+}
+.helpValue:hover .arrowIn,
+.helpValue:focus-visible .arrowIn {
+    transform: translate(0, 0);
+}
+
+.helpText {
+    margin: clamp(1rem, 2.1vw, 2.3rem) 0 0;
+    font-family: "interregular";
+    font-weight: 400;
+    font-size: clamp(0.9375rem, 1.04vw, 1.125rem); /* 18px */
+    line-height: 145%;
+    letter-spacing: 0;
+    color: rgba(16, 47, 40, 1);
+}
+.helpLine {
+    display: block;
+}
+
+/* =========================================================
+   Content sections
+   ========================================================= */
+.content {
+    min-width: 0;
+}
+
+.sec {
+    /* fixed navbar ke neeche chhupe nahi, anchor click pe */
+    scroll-margin-top: 8rem;
+}
+.sec + .sec {
+    padding-top: clamp(2rem, 2.8vw, 3rem);
+}
+
+.secTitle {
+    margin: 0;
+    font-family: "interregular";
+    font-weight: 400;
+    font-size: clamp(1.5rem, 1.85vw, 2rem); /* 32px */
+    line-height: 145%;
+    letter-spacing: 0;
+    color: rgba(16, 47, 40, 1);
+}
+
+.secText {
+    margin: clamp(0.75rem, 1.16vw, 1.25rem) 0 0; /* title -> paragraph */
+    font-family: "interregular";
+    font-weight: 400;
+    font-size: clamp(1.0625rem, 0.7rem + 0.75vw, 1.5rem); /* 24px */
+    line-height: 145%;
+    letter-spacing: 0;
+    color: rgba(0, 0, 0, 1);
+}
+
+/* divider: left se right draw hoti hai */
+.rule {
+    display: block;
+    height: 1px;
+    margin-top: clamp(1.5rem, 2.3vw, 2.5rem); /* paragraph -> divider */
+    background-color: rgba(16, 47, 40, 0.1);
+    transform-origin: left center;
+}
+@media (prefers-reduced-motion: no-preference) {
+    .rule {
+        transform: scaleX(0);
+    }
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+/* ---------- Tablet landscape: 1100px tak, sidebar content ke upar ---------- */
+@media (max-width: 1100px) {
+    .grid {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 3rem;
+    }
+    .aside {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: stretch;
+    }
+    .toc,
+    .help {
+        flex: 1 1 18rem;
+    }
+    .status {
+        margin-top: 2rem;
+    }
+}
+
+/* ---------- Mobile: 700px tak, cards ek ke neeche ek ---------- */
+@media (max-width: 700px) {
+    .aside {
+        flex-direction: column;
+    }
+    .toc {
+        padding-bottom: 2rem;
+    }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .tocLink,
+    .helpValueText,
+    .arrowOut,
+    .arrowIn {
+        transition: none;
+    }
+}

@@ -3,6 +3,8 @@ import SectorTicker from "@/components/common/sector-ticker/SectorTicker";
 import WhoWeAre from "@/components/home/who-we-are/WhoWeAre";
 import OurPortfolio from "@/components/home/our-portfolio/OurPortfolio";
 import OurApproach from "@/components/home/our-approach/OurApproach";
+import Stewardship from "@/components/home/stewardship/Stewardship";
+import Perspectives from "@/components/home/perspective/Perspective";
 
 export default function Home() {
   return (
@@ -45,6 +47,8 @@ export default function Home() {
         <WhoWeAre/>
         <OurPortfolio/>
         <OurApproach/>
+        <Stewardship/>
+        <Perspectives/>
       </main>
     </>
   );

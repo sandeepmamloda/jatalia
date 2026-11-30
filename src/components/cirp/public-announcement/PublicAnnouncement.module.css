@@ -1,0 +1,254 @@
+.section {
+    width: 100%;
+    background-color: rgba(16, 47, 40, 1);
+    color: rgba(255, 255, 255, 1);
+}
+
+/* 84px side padding (1728px canvas pe), max-width hero jaisi */
+.inner {
+    width: 100%;
+    max-width: 110rem;
+    margin-inline: auto;
+    padding: clamp(3rem, 4.63vw, 5rem) clamp(1.25rem, 5vw, 5.25rem)
+        clamp(2.5rem, 2.9vw, 3.125rem); /* top 80, bottom 50 */
+}
+
+/* ---------- Eyebrow ---------- */
+.eyebrow {
+    font-family: "intermedium";
+    font-weight: 500;
+    font-size: 0.875rem; /* 14px */
+    line-height: 145%;
+    letter-spacing: 0;
+    text-transform: uppercase;
+    color: rgba(219, 239, 156, 1);
+}
+
+/* ---------- Top: title left + paragraph right ---------- */
+.top {
+    margin-top: clamp(1.25rem, 2.4vw, 2.625rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 29.625rem); /* paragraph 474px, right edge se */
+    column-gap: clamp(1.5rem, 2.3vw, 2.5rem);
+    align-items: start;
+}
+
+/* Orders jaisa thin + bada. Spec wala original chahiye to:
+   font-family: "interregular"; font-weight: 400; font-size: clamp(2.5rem, 4.572vw, 4.9375rem); */
+.title {
+    margin-left: -0.08em; /* figma left 77px vs 84px */
+    font-family: "interlight";
+    font-weight: 300;
+    font-size: clamp(2.75rem, 5.09vw, 5.5rem); /* 88px */
+    line-height: 105%;
+    letter-spacing: -0.05em;
+    color: rgba(255, 255, 255, 1);
+}
+.title span {
+    display: block;
+}
+
+.intro {
+    margin-top: clamp(0rem, 2.1vw, 2.25rem); /* paragraph top 178 vs title top 142 */
+    font-family: "interregular";
+    font-weight: 400;
+    font-size: clamp(1.0625rem, 0.7rem + 0.7vw, 1.4375rem); /* 23px */
+    line-height: 145%;
+    letter-spacing: 0;
+    color: rgba(255, 255, 255, 1);
+}
+.introLine {
+    display: block;
+}
+
+/* ---------- Rows ---------- */
+.list {
+    list-style: none;
+    margin: clamp(2rem, 2.4vw, 2.625rem) 0 0; /* title bottom -> first row */
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(0.5rem, 0.46vw, 0.5rem); /* 8px */
+}
+
+.item {
+    display: block;
+}
+
+.row {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    min-height: clamp(5rem, 5.79vw, 6.25rem); /* 100px */
+    padding: 1rem clamp(1.25rem, 5.2vw, 5.625rem) 1rem clamp(1.25rem, 1.74vw, 1.875rem); /* left 30, right ~90 */
+    border-radius: 2rem; /* radius/2xl */
+    background-color: rgba(26, 61, 52, 1);
+    color: rgba(255, 255, 255, 1);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    text-decoration: none;
+    /* `translate` alag property hai, GSAP ke transform se conflict nahi */
+    translate: 0 0;
+    transition: translate 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* lime fill: neeche se upar wipe */
+.fill {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-color: rgba(219, 239, 156, 1);
+    clip-path: inset(100% 0 0 0);
+    transition: clip-path 0.8s cubic-bezier(0.77, 0, 0.18, 1);
+    pointer-events: none;
+}
+.row:hover .fill,
+.row:focus-visible .fill {
+    clip-path: inset(0 0 0 0);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .row:hover {
+        translate: 0 -0.1875rem;
+    }
+}
+.row:focus-visible {
+    outline: 2px solid rgba(219, 239, 156, 1);
+    outline-offset: 3px;
+}
+
+/* text fill ke upar rahe */
+.rowTitle,
+.pdf {
+    position: relative;
+    z-index: 1;
+}
+
+.rowTitle {
+    font-family: "interregular";
+    font-weight: 400;
+    font-size: clamp(1.125rem, 1.505vw, 1.625rem); /* 26px */
+    line-height: 145%;
+    letter-spacing: 0;
+    color: rgba(255, 255, 255, 1);
+    transition: color 0.5s ease;
+}
+
+.pdf {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-shrink: 0;
+    font-family: "intermedium";
+    font-weight: 500;
+    font-size: clamp(1rem, 1.215vw, 1.3125rem); /* 21px */
+    line-height: 145%;
+    letter-spacing: 0;
+    color: rgba(219, 239, 156, 1);
+    transition: color 0.5s ease;
+}
+
+/* hover pe lime fill ke upar text dark green */
+.row:hover .rowTitle,
+.row:focus-visible .rowTitle,
+.row:hover .pdf,
+.row:focus-visible .pdf {
+    color: rgba(16, 47, 40, 1);
+}
+
+/* arrow swap: purana bahar, naya andar */
+.arrow {
+    position: relative;
+    width: 0.75rem;
+    height: 0.75rem;
+    display: grid;
+    overflow: hidden;
+}
+.arrowOut,
+.arrowIn {
+    grid-area: 1 / 1;
+    display: flex;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.arrowIn {
+    transform: translate(-130%, 130%);
+}
+.row:hover .arrowOut,
+.row:focus-visible .arrowOut {
+    transform: translate(130%, -130%);
+}
+.row:hover .arrowIn,
+.row:focus-visible .arrowIn {
+    transform: translate(0, 0);
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+/* ---------- Small laptop: 1280px tak ---------- */
+@media (max-width: 1280px) {
+    .top {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+    }
+    .row {
+        border-radius: 1.5rem;
+    }
+}
+
+/* ---------- Tablet landscape: 1100px tak ---------- */
+@media (max-width: 1100px) {
+    /* paragraph title ke neeche aa jata hai */
+    .top {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 1.5rem;
+    }
+    .intro {
+        margin-top: 0;
+        max-width: 32rem;
+    }
+    .list {
+        margin-top: 2.5rem;
+    }
+    .row {
+        border-radius: 2rem;
+    }
+}
+
+/* ---------- Mobile: 560px tak ---------- */
+@media (max-width: 560px) {
+    .title {
+        font-size: clamp(2.25rem, 11vw, 3rem);
+        line-height: 105%;
+    }
+    .list {
+        gap: 0.625rem;
+    }
+    .row {
+        padding: 1.25rem;
+        gap: 1rem;
+    }
+    .rowTitle {
+        font-size: 1.125rem;
+    }
+    .pdf {
+        font-size: 1rem;
+    }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .row {
+        translate: none;
+    }
+    .row,
+    .fill,
+    .rowTitle,
+    .pdf,
+    .arrowOut,
+    .arrowIn {
+        transition: none;
+    }
+}

@@ -1,0 +1,328 @@
+.section {
+    width: 100%;
+    background-color: rgba(255, 255, 255, 1);
+    color: rgba(16, 47, 40, 1);
+}
+
+/* 84px side padding (1728px canvas pe), max-width hero jaisi.
+   Top padding bada hai kyunki fixed navbar upar hai (agar section ke upar kuch aur ho to 5.5rem kar do) */
+.inner {
+    width: 100%;
+    max-width: 110rem;
+    margin-inline: auto;
+    padding: clamp(7rem, 10.2vw, 11rem) clamp(1.25rem, 5vw, 5.25rem)
+        clamp(3rem, 5.8vw, 6.25rem); /* bottom 100 */
+}
+
+/* ---------- Eyebrow ---------- */
+.eyebrow {
+    font-family: "intermedium";
+    font-weight: 500;
+    font-size: 0.875rem; /* 14px */
+    line-height: 145%;
+    letter-spacing: 0;
+    text-transform: uppercase;
+    color: rgba(16, 47, 40, 1);
+}
+
+/* ---------- Top: title left + paragraph right ---------- */
+.top {
+    margin-top: clamp(1.25rem, 2.4vw, 2.625rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 31.25rem); /* paragraph 500px */
+    column-gap: clamp(1.5rem, 2.3vw, 2.5rem);
+    align-items: start;
+}
+
+/* Orders jaisa thin + bada. Spec wala original chahiye to:
+   font-family: "interregular"; font-weight: 400; font-size: clamp(2.5rem, 4.745vw, 5.125rem); */
+.title {
+    margin-left: -0.08em; /* figma left 77px vs 84px */
+    font-family: "interregular";
+    font-weight: 500;
+    font-size: clamp(2.75rem, 5.09vw, 5.5rem); /* 88px */
+    line-height: 105%;
+    color: rgba(16, 47, 40, 1);
+}
+.title span {
+    display: block;
+    letter-spacing: -0.05rem;
+}
+
+.intro {
+    margin-top: clamp(0rem, 2.9vw, 3.125rem); /* paragraph top 197 */
+    font-family: "interregular";
+    font-weight: 400;
+    font-size: clamp(1.0625rem, 0.7rem + 0.75vw, 1.5rem); /* 24px */
+    line-height: 145%;
+    letter-spacing: 0;
+    color: rgba(16, 47, 40, 1);
+}
+.introLine {
+    display: block;
+}
+
+/* =========================================================
+   Report card: lime panel (left) + details (right)
+   ========================================================= */
+.card {
+    margin-top: clamp(2.5rem, 6vw, 6.5rem); /* title bottom -> card top 425 */
+    padding: clamp(1.25rem, 1.85vw, 2rem); /* 32px */
+    border-radius: 1.5rem; /* radius/2xl */
+    background-color: rgba(249, 250, 251, 1);
+    display: grid;
+    grid-template-columns: minmax(0, 29rem) minmax(0, 1fr); /* panel 464px */
+    column-gap: clamp(1.5rem, 3.7vw, 4rem); /* 64px */
+    align-items: stretch;
+}
+
+/* ---------- Lime panel ---------- */
+.panel {
+    min-height: clamp(22rem, 23.8vw, 25.6875rem); /* 411px */
+    padding: clamp(1.25rem, 1.5vw, 1.625rem) clamp(1.25rem, 1.85vw, 2rem)
+        clamp(1.5rem, 2.4vw, 2.5625rem); /* top 26, left 32, bottom ~41 */
+    border-radius: 1.5rem; /* radius/2xl */
+    background-color: rgba(219, 239, 156, 1);
+    color: rgba(16, 47, 40, 1);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.brand {
+    margin: 0;
+    font-family: "intermedium";
+    font-weight: 500;
+    font-size: clamp(2rem, 2.55vw, 2.75rem); /* 44px */
+    line-height: 145%;
+    letter-spacing: 0;
+    color: rgba(16, 47, 40, 1);
+}
+.brandSub {
+    margin: 0;
+    font-family: "intermedium";
+    font-weight: 500;
+    font-size: 0.8125rem; /* 13px */
+    line-height: 145%;
+    letter-spacing: 0;
+    text-transform: uppercase;
+    color: rgba(16, 47, 40, 1);
+}
+
+.year {
+    margin: 0;
+    margin-left: -0.35rem; /* figma left 24 vs 32 */
+    font-family: "interregular";
+    font-weight: 400;
+    font-size: clamp(4.25rem, 6.366vw, 6.875rem); /* 110px */
+    line-height: 105%;
+    letter-spacing: -0.05em;
+    color: rgba(16, 47, 40, 1);
+}
+
+.panelLabel {
+    margin: 0;
+    font-family: "intermedium";
+    font-weight: 500;
+    font-size: clamp(0.8125rem, 0.87vw, 0.9375rem); /* 15px */
+    line-height: 145%;
+    letter-spacing: 0;
+    text-transform: uppercase;
+    color: rgba(16, 47, 40, 1);
+}
+
+/* ---------- Details (right) ---------- */
+.details {
+    padding-top: clamp(0.5rem, 1.16vw, 1.25rem); /* card top 52 vs panel top 32 */
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.cardEyebrow {
+    margin: 0;
+    font-family: "intermedium";
+    font-weight: 500;
+    font-size: 0.875rem; /* 14px */
+    line-height: 145%;
+    letter-spacing: 0;
+    text-transform: uppercase;
+    color: rgba(16, 47, 40, 1);
+}
+
+.cardTitle {
+    margin: clamp(1.25rem, 2.55vw, 2.75rem) 0 0; /* eyebrow -> title */
+    font-family: "interregular";
+    font-weight: 400;
+    font-size: clamp(1.875rem, 2.78vw, 3rem); /* 48px */
+    line-height: 145%;
+    letter-spacing: 0;
+    color: rgba(16, 47, 40, 1);
+}
+.cardTitleLine {
+    display: block;
+}
+
+.cardText {
+    margin: clamp(1.25rem, 1.8vw, 1.9375rem) 0 0; /* title bottom -> text */
+    font-family: "interregular";
+    font-weight: 400;
+    font-size: clamp(1.0625rem, 0.7rem + 0.75vw, 1.5rem); /* 24px */
+    line-height: 145%;
+    letter-spacing: 0;
+    color: rgba(16, 47, 40, 1);
+}
+
+.ctaWrap {
+    margin-top: clamp(1.5rem, 2.5vw, 2.6875rem); /* text bottom -> button */
+}
+
+/* ---------- Button ---------- */
+.cta {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem; /* 8px */
+    padding: 1rem 1.5rem; /* space/4, space/6 */
+    border-radius: 1.875rem; /* 30px */
+    background-color: rgba(16, 47, 40, 1);
+    color: rgba(255, 255, 255, 1);
+    font-family: "intersemibold";
+    font-weight: 600;
+    font-size: 1rem;
+    line-height: 100%;
+    letter-spacing: 0;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.4s ease;
+}
+/* hover pe lime fill neeche se uthta hai (curved top) */
+.cta::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-color: rgba(219, 239, 156, 1);
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+    transform: translateY(101%);
+    transition:
+        transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+        border-radius 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cta:hover,
+.cta:focus-visible {
+    color: rgba(16, 47, 40, 1);
+}
+.cta:hover::before,
+.cta:focus-visible::before {
+    transform: translateY(0);
+    border-radius: 0;
+}
+.cta:focus-visible {
+    outline: 2px solid rgba(16, 47, 40, 1);
+    outline-offset: 3px;
+}
+
+/* arrow swap: purana bahar, naya andar */
+.arrow {
+    position: relative;
+    width: 0.75rem;
+    height: 0.75rem;
+    display: grid;
+    overflow: hidden;
+}
+.arrowOut,
+.arrowIn {
+    grid-area: 1 / 1;
+    display: flex;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.arrowIn {
+    transform: translate(-130%, 130%);
+}
+.cta:hover .arrowOut,
+.cta:focus-visible .arrowOut {
+    transform: translate(130%, -130%);
+}
+.cta:hover .arrowIn,
+.cta:focus-visible .arrowIn {
+    transform: translate(0, 0);
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+/* ---------- Small laptop: 1280px tak ---------- */
+@media (max-width: 1280px) {
+    .top {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+    }
+    .card,
+    .panel {
+        border-radius: 1.5rem;
+    }
+    .card {
+        grid-template-columns: minmax(0, 24rem) minmax(0, 1fr);
+    }
+}
+
+/* ---------- Tablet landscape: 1100px tak ---------- */
+@media (max-width: 1100px) {
+    /* paragraph title ke neeche aa jata hai */
+    .top {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 1.5rem;
+    }
+    .intro {
+        margin-top: 0;
+        max-width: 36rem;
+    }
+    .card,
+    .panel {
+        border-radius: 2rem;
+    }
+}
+
+/* ---------- Tablet portrait: 900px tak, panel upar aur details neeche ---------- */
+@media (max-width: 900px) {
+    .card {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 2rem;
+    }
+    .panel {
+        min-height: 20rem;
+    }
+    .details {
+        padding: 0 0.5rem 0.75rem;
+    }
+}
+
+/* ---------- Mobile: 560px tak ---------- */
+@media (max-width: 560px) {
+    .title {
+        font-size: clamp(2.25rem, 11vw, 3rem);
+        line-height: 105%;
+    }
+    .card {
+        padding: 1rem;
+    }
+    .panel {
+        min-height: 18rem;
+    }
+    .cardTitle {
+        font-size: 1.75rem;
+    }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .cta,
+    .cta::before,
+    .arrowOut,
+    .arrowIn {
+        transition: none;
+    }
+}
