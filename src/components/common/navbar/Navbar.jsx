@@ -19,7 +19,7 @@ const LINKS = [
   { label: "Annual reports", href: "/annual-reports" },
 ];
 
-const CTA = { label: "Let’s talk", href: "/contact" };
+const CTA = { label: "Let’s talk", href: "/contact-us" };
 
 const ArrowUpRight = () => (
   <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
