@@ -40,7 +40,7 @@
 .content {
     margin-top: clamp(6rem, 20vh, 16rem);
     padding-left: 1.5rem;
-    position:relative;
+    position: relative;
 }
 .eyebrow {
     position: absolute;
@@ -52,9 +52,9 @@
     letter-spacing: 0.1rem;
     text-transform: uppercase;
     color: rgba(219, 239, 156, 1);
-    font-family:"interregular";
-    left:0;
-    top:0;
+    font-family: "interregular";
+    left: 0;
+    top: 0;
 }
 .eyebrow::before {
     content: "";
@@ -73,7 +73,7 @@
     font-weight: 500;
     font-size: clamp(3.25rem, 8.875vw, 8.875rem);
     line-height: 102%;
-    font-family:"intermedium";
+    font-family: "intermedium";
 }
 .title span {
     display: block;
@@ -92,14 +92,14 @@
     font-weight: 400;
     line-height: 145%;
     color: #fff;
-    font-family:"interregular";
+    font-family: "interregular";
 }
 
 .cta {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    margin-top: clamp(1.5rem, 4vw, 4rem);
+    margin-top: clamp(1.5rem, 4vw, 2rem);
     padding: 1rem 1.5rem;
     border-radius: 1.875rem;
     background-color: rgba(219, 239, 156, 1);
@@ -109,7 +109,7 @@
     line-height: 100%;
     text-decoration: none;
     transition: transform 0.2s;
-    font-family:"intersemibold";
+    font-family: "intersemibold";
 }
 .cta:hover {
     transform: translateY(-2px);
@@ -141,10 +141,10 @@
     text-transform: uppercase;
     color: #fff;
     text-decoration: none;
-    font-family:"intermedium";
+    font-family: "intermedium";
 }
 
-.explore span{
+.explore span {
     letter-spacing: 0.05rem;
 }
 .stat {
@@ -163,15 +163,15 @@
     font-size: clamp(3.5rem, 2.5rem + 3vw, 5.375rem);
     font-weight: 500;
     line-height: 110%;
-    font-family:"intermedium";
+    font-family: "intermedium";
 }
 .statText {
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
-    font-family:"intermedium";
+    font-family: "intermedium";
 }
-.statText span{
+.statText span {
     letter-spacing: 0.02rem;
 }
 .statLabel {
@@ -179,9 +179,9 @@
     font-weight: 500;
     line-height: 125%;
     text-transform: uppercase;
-    font-family:"intermedium";
+    font-family: "intermedium";
 }
-.statLabel span{
+.statLabel span {
     letter-spacing: 0.04rem;
 }
 .statHeading {
@@ -191,29 +191,9 @@
     letter-spacing: 0.02rem;
 }
 
-/* ---------- Responsive ---------- */
-@media (max-width: 900px) {
-    .content,
-    .left {
-        padding-left: 0;
-    }
-}
-@media (max-width: 560px) {
-    .stat {
-        gap: 1.25rem;
-        padding: 1.25rem;
-    }
-    .bottom {
-        align-items: flex-start;
-    }
-}
-
 
 /* =========================================================
-   RESPONSIVE BREAKPOINTS
-   Purane dono @media (900px aur 560px) hata ke ye poora block
-   Hero.module.css ke bilkul neeche paste karo.
-   Base CSS ko touch karne ki zaroorat nahi hai.
+   RESPONSIVE BREAKPOINTS (tablet / laptop)
    ========================================================= */
 
 /* ---------- Small laptop: 1280px tak ---------- */
@@ -271,74 +251,6 @@
     }
 }
 
-/* ---------- Mobile: 560px tak ---------- */
-@media (max-width: 560px) {
-    .content {
-        margin-top: clamp(5rem, 12svh, 7rem);
-    }
-    /* eyebrow absolute hai, isliye title ka margin-top itna rakho ki eyebrow ki 2 lines bhi aa jayein */
-    .eyebrow {
-        font-size: 0.7rem;
-        line-height: 150%;
-        letter-spacing: 0.08rem;
-    }
-    .title {
-        margin-top: 2.75rem;
-        font-size: clamp(2.5rem, 13.5vw, 4.5rem);
-        line-height: 105%;
-    }
-    /* -0.3rem chhote font pe zyada tight lagta hai, isliye em mein */
-    .title span {
-        letter-spacing: -0.03em;
-    }
-    .bottom {
-        gap: 2.5rem;
-        padding-top: 2rem;
-    }
-    .subtitle {
-        font-size: 1rem;
-        line-height: 150%;
-    }
-    /* mobile pe forced line break nahi, text apne aap wrap hoga */
-    .subtitle br {
-        display: none;
-    }
-    .cta {
-        margin-top: 1.75rem;
-        padding: 1.1rem 1.5rem;
-        font-size: 1rem;
-    }
-    .explore {
-        margin-top: 2.5rem;
-    }
-    .stat {
-        min-height: auto;
-        padding: 1.25rem;
-        gap: 1.25rem;
-    }
-    .statNumber {
-        font-size: 3.5rem;
-    }
-    .statText {
-        gap: 1rem;
-    }
-    .statHeading {
-        font-size: 1.2rem;
-    }
-}
-
-/* ---------- Small mobile: 400px tak ---------- */
-@media (max-width: 400px) {
-    .title {
-        margin-top: 3rem;
-        font-size: clamp(2.25rem, 13vw, 3.25rem);
-    }
-    .stat {
-        flex-direction: column;
-        gap: 0.5rem;
-    }
-}
-
 /* ---------- Landscape phone / kam height wali screen ---------- */
 @media (max-height: 600px) and (orientation: landscape) {
     .content {
@@ -367,8 +279,7 @@
 
 
 /* =========================================================
-   ANIMATION ke liye naya CSS
-   Ye poora block Hero.module.css ke bilkul NEECHE paste karo
+   ANIMATION ke liye CSS
    ========================================================= */
 
 /* video ka wrapper (intro mein scale hota hai) */
@@ -422,5 +333,129 @@
     .stat,
     .explore {
         opacity: 0;
+    }
+}
+
+
+/* =========================================================
+   MOBILE (iPhone 16 / 393px reference)
+   Ye block hamesha file ke sabse neeche rahe, kyunki
+   .ctaWrap ka base style upar animation block mein hai.
+   ========================================================= */
+
+@media (max-width: 560px) {
+    .inner {
+        padding: 0 1.25rem 1.5rem;
+    }
+
+    /* ---------- Top content ---------- */
+    .content {
+        margin-top: clamp(8rem, 21svh, 10.5rem); /* navbar ke neeche jagah */
+        padding-left: 0;
+    }
+    .eyebrow {
+        font-size: 0.7rem;
+        line-height: 150%;
+        letter-spacing: 0.08rem;
+    }
+    .title {
+        margin-top: 2.25rem;
+        margin-left: -0.1rem;
+        font-size: clamp(2.5rem, 13vw, 3.5rem);
+        line-height: 105%;
+    }
+    .title span {
+        letter-spacing: -0.03em;
+    }
+
+    /* ---------- Bottom: single column, sabse neeche pinned ---------- */
+    .bottom {
+        margin-top: auto;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        flex-wrap: nowrap;
+        gap: 1.5rem;
+        padding-top: 1.75rem;
+    }
+
+    /* .left ka wrapper hata do, taaki children ko order mil sake */
+    .left {
+        display: contents;
+    }
+
+    /* 1. subtitle */
+    .subtitle {
+        order: 1;
+        max-width: none;
+        font-size: 1.0625rem;
+        line-height: 150%;
+    }
+    .subtitle br {
+        display: none; /* text apne aap wrap hoga */
+    }
+
+    /* 2. CTA */
+    .ctaWrap {
+        order: 2;
+        align-self: flex-start;
+        padding: 0;
+        margin: 0;
+    }
+    .cta {
+        margin-top: 0;
+        padding: 1.1rem 1.5rem;
+        font-size: 1rem;
+    }
+
+    /* 3. stat card: full width, number left + text right */
+    .stat {
+        order: 3;
+        width: 100%;
+        max-width: none;
+        min-height: auto;
+        padding: 1.4rem;
+        flex-direction: row;
+        align-items: center;
+        gap: 2rem;
+    }
+    .statNumber {
+        font-size: 3.5rem;
+        line-height: 100%;
+        flex-shrink: 0;
+    }
+    .statText {
+        gap: 0.9rem;
+    }
+    .statLabel {
+        font-size: 0.65rem;
+    }
+    .statHeading {
+        font-size: 1.375rem;
+        line-height: 130%;
+    }
+
+    /* 4. explore: sabse neeche */
+    .explore {
+        order: 4;
+        margin: 0.5rem 0 0;
+        font-size: 0.65rem;
+    }
+}
+
+/* ---------- Bahut chhote phones (iPhone SE etc.) ---------- */
+@media (max-width: 360px) {
+    .title {
+        font-size: 2.4rem;
+    }
+    .stat {
+        gap: 1rem;
+        padding: 1.1rem;
+    }
+    .statNumber {
+        font-size: 3rem;
+    }
+    .statHeading {
+        font-size: 1.15rem;
     }
 }

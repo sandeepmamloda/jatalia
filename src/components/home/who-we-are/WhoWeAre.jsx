@@ -24,25 +24,25 @@ const ArrowUpRight = () => (
 const values = [
   {
     id: 1,
-    title: "Think in generations",
-    text: "A long horizon guides every decision.",
+    title: "Clean slate",
+    text: "Past claims settled under an NCLT-approved plan.",
   },
   {
     id: 2,
-    title: "Grow together",
-    text: "Partnership is our greatest advantage.",
+    title: "Strong sponsor",
+    text: "Backed by the Northvale group across India, Singapore and the UAE.",
   },
   {
     id: 3,
-    title: "Build with purpose",
-    text: "Progress for business, people and place.",
+    title: "Good governance",
+    text: "A reconstituted Board and a commitment to listing compliance.",
   },
 ];
 
-const titleLines = ["More than a portfolio.", "A shared ambition."];
+const titleLines = ["More than a turnaround.", "A shared ambition."];
 const quoteLines = ["We invest in potential.", "Then help it flourish."];
 const description =
-  "Share Holding brings an owner’s mindset to every business. We connect entrepreneurial energy with patient capital, practical expertise and a common purpose: building value that lasts.";
+  "On 09.07.2026, the Hon’ble NCLT approved the Resolution Plan submitted by Norfolk Technology Services Limited. Creditor payments under the plan are complete, a new Board is in place and fresh working capital has been introduced. Our focus is patient capital, sound governance and lasting shareholder value.";
 const words = description.split(" ");
 
 const CLIP_HIDDEN = "inset(100% 0% 0% 0% round 1rem)";
@@ -407,7 +407,7 @@ const WhoWeAre = function () {
 
             <div style={CTA_WRAP} data-anim="cta" data-wwa="hide">
               <Link href="/about" className={styles.cta} data-anim="ctabtn">
-                <span>Get to know Share</span>
+                <span>Get to know us</span>
                 <span aria-hidden="true" style={ARROW_BOX}>
                   <span data-anim="arrowOut" style={ARROW}>
                     <ArrowUpRight />
@@ -433,7 +433,7 @@ const WhoWeAre = function () {
               })}
             </p>
             <span className={styles.quoteLabel} data-anim="qlabel">
-              A long-term mindset
+              A Long-Term Mindset
             </span>
           </div>
         </div>

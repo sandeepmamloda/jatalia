@@ -35,13 +35,14 @@
     pointer-events: none;
 }
 
-/* video ko dark karta hai + upar aur neeche ka dark fade (Figma ke inset shadows) */
+/* video ke upar green colour layer (rgba(16, 47, 40, 0.65))
+   + upar aur neeche ka dark fade (Figma ke inset shadows) */
 .overlay {
     position: absolute;
     inset: 0;
     z-index: -1;
     border-radius: inherit;
-    background-color: rgba(0, 0, 0, 0.28);
+    background-color: rgba(16, 47, 40, 0.65);
     box-shadow:
         0 54px 54px 0 rgba(30, 30, 30, 1) inset,
         0 -64px 54px 0 rgba(30, 30, 30, 1) inset;

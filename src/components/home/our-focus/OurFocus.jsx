@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import styles from "./OurPortfolio.module.css";
+import styles from "./OurFocus.module.css";
 import Image from "next/image";
 import Link from "next/link";
 import gsap from "gsap";
@@ -22,29 +22,29 @@ const ArrowUpRight = () => (
 const sectors = [
   {
     id: 1,
-    title: "Logistics & trade",
-    text: "Connecting businesses to opportunity.",
+    title: "Deep tech",
+    text: "Building the platforms of tomorrow.",
     href: "/portfolio/logistics-trade",
     image: "/images/home/logistics-and-trade.jpg",
   },
   {
     id: 2,
-    title: "Industrials",
-    text: "Building the foundations of progress.",
+    title: "Fintech",
+    text: "Making capital move smarter.",
     href: "/portfolio/industrials",
     image: "/images/home/industrials.jpg",
   },
   {
     id: 3,
-    title: "Infrastructure",
-    text: "Enabling a more connected future.",
+    title: "Defence tech",
+    text: "Securing what matters.",
     href: "/portfolio/infrastructure",
     image: "/images/home/infrastructure.jpg",
   },
   {
     id: 4,
-    title: "Real assets",
-    text: "Creating value in the places we share.",
+    title: "Manufacturing",
+    text: "Making in India, for the world.",
     href: "/portfolio/real-assets",
     image: "/images/home/real-assets.jpg",
   },
@@ -159,7 +159,7 @@ const OurPortfolio = function () {
     >
       <div className={styles.inner}>
         <p className={styles.eyebrow} data-anim="eyebrow">
-          02 / Our portfolio
+          02 / Our Focus
         </p>
 
         <div className={styles.top} data-anim="top">
@@ -177,8 +177,7 @@ const OurPortfolio = function () {
           </h2>
 
           <p className={styles.intro} data-anim="intro">
-            We back businesses that keep the world moving — and create room for
-            what comes next.
+            We intend to back businesses building the technology, finance and industry of the next decade.
           </p>
         </div>
 
@@ -237,6 +236,11 @@ const OurPortfolio = function () {
             );
           })}
         </ul>
+
+        {/* NAYA: cards ke neeche footnote */}
+        <p className={styles.note}>
+          Future activities are subject to shareholder and applicable regulatory approvals.
+        </p>
       </div>
     </section>
   );

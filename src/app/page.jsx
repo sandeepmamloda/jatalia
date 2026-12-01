@@ -1,7 +1,7 @@
 import Hero from "@/components/common/hero/Hero";
 import SectorTicker from "@/components/common/sector-ticker/SectorTicker";
 import WhoWeAre from "@/components/home/who-we-are/WhoWeAre";
-import OurPortfolio from "@/components/home/our-portfolio/OurPortfolio";
+import OurFocus from "@/components/home/our-focus/OurFocus";
 import OurApproach from "@/components/home/our-approach/OurApproach";
 import Stewardship from "@/components/home/stewardship/Stewardship";
 import Perspectives from "@/components/home/perspective/Perspective";
@@ -10,21 +10,19 @@ export default function Home() {
   return (
     <>
       <main>
-
-
         <Hero
           video={{
             src: "/videos/hero.mp4",
             poster: "/images/home/hero-poster.jpg",
           }}
-          eyebrow="Independent thinking. Shared ambition."
-          title={{ white: "Shared vision.", lime: "Lasting value." }}
+          eyebrow="The Future Starts Here"
+          title={{ white: "A new vision.", lime: "Lasting value." }}
           description={[
-            "We bring businesses, people and possibilities together.",
-            "A holding company built for the next generation.",
+            "Restructured under an NCLT-approved Resolution Plan, Jatalia Global",
+            "Ventures Limited is building a disciplined holding platform under new management.",
           ]}
-          cta={{ label: "Discover our approach", href: "/approach" }}
-          explore={{ label: "Explore share", href: "#share" }}
+          cta={{ label: "Discover our journey", href: "/approach" }}
+          explore={{ label: "Explore Share", href: "#share" }}
           stat={{
             number: "04",
             label: "Complementary sectors",
@@ -34,18 +32,18 @@ export default function Home() {
 
 
         <SectorTicker
-          tagline="Patient capital. Enduring partnerships."
+          tagline="Listed on BSE · Scrip Code 519319"
           sectors={[
-            "Logistics & trade",
-            "Industrials",
-            "Infrastructure",
-            "Real assets",
+            "Deep tech",
+            "Fintech",
+            "Defence tech",
+            "Manufacturing",
           ]}
           speed={40}
         />
 
         <WhoWeAre/>
-        <OurPortfolio/>
+        <OurFocus/>
         <OurApproach/>
         <Stewardship/>
         <Perspectives/>

@@ -10,6 +10,7 @@
     max-width: 110rem;
     margin-inline: auto;
     padding: clamp(3rem, 5.1vw, 5.5rem) clamp(1.25rem, 5vw, 5.25rem);
+    padding-bottom: clamp(1.5rem, 3vw, 2.5rem);
 }
 
 /* ---------- Eyebrow ---------- */
@@ -30,6 +31,13 @@
     grid-template-columns: minmax(0, 1fr) minmax(0, 34.625rem);
     column-gap: clamp(1.5rem, 2.3vw, 2.5rem);
     align-items: start;
+}
+
+/* left wrapper (title + description + CTA).
+   Mobile pe ye display: contents ban jata hai taaki quote card
+   title aur description ke beech aa sake. */
+.left {
+    display: block;
 }
 
 .title {
@@ -61,7 +69,7 @@
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    margin-top: clamp(1.5rem, 4.4vw, 4.75rem);
+    margin-top: clamp(0.4rem, 1vw, 1rem);
     padding: 1rem 1.5rem;
     border-radius: 1.875rem;
     background-color: rgba(16, 47, 40, 1);
@@ -169,16 +177,99 @@
     }
 }
 
-/* ---------- Mobile: 560px tak ---------- */
+/* =========================================================
+   MOBILE (iPhone 16 / 393px reference)
+   Order: eyebrow -> title -> quote card -> description -> CTA -> value cards
+   JSX mein koi change nahi chahiye.
+   ========================================================= */
 @media (max-width: 560px) {
+    .inner {
+        padding: 3rem 1.25rem 1.5rem;
+    }
+
+    .eyebrow {
+        font-size: 0.75rem;
+    }
+
+    /* ---------- Top: single column, order se rearrange ---------- */
+    .top {
+        margin-top: 1.5rem;
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 1.5rem;
+    }
+
+    /* wrapper hata do, taaki title/description/CTA aur quote same grid mein aa jayein */
+    .left {
+        display: contents;
+    }
+
+    /* 1. title */
     .title {
+        order: 1;
+        padding-top: 0;
         font-size: clamp(2.25rem, 10vw, 3rem);
-        line-height: 105%;
+        line-height: 102%;
+    }
+
+    /* 2. quote card (title ke turant neeche) */
+    .quote {
+        order: 2;
+        min-height: auto;
+        padding: 1.5rem;
+        gap: 1.5rem;
+    }
+    .quoteText {
+        font-size: 1.75rem;
+        line-height: 150%;
+    }
+    .quoteLabel {
+        font-size: 0.6875rem;
+    }
+
+    /* 3. description */
+    .description {
+        order: 3;
+        max-width: none;
+        margin-top: 0;
+        font-size: 1.0625rem;
+        line-height: 145%;
+    }
+
+    /* 4. CTA wrapper (JSX mein inline style hai, isliye attribute selector) */
+    .left > [data-anim="cta"] {
+        order: 4;
     }
     .cta {
+        margin-top: 0;
         padding: 1.1rem 1.5rem;
     }
+
+    /* ---------- Value cards ---------- */
+    .values {
+        margin-top: 1.5rem;
+        gap: 0.75rem;
+    }
+    .value {
+        padding: 1.25rem;
+    }
+    .valueTitle {
+        font-size: 1.375rem;
+    }
+    .valueText {
+        margin-top: 0.5rem;
+        font-size: 0.9375rem;
+    }
+}
+
+/* ---------- Bahut chhote phones (iPhone SE etc.) ---------- */
+@media (max-width: 360px) {
+    .title {
+        font-size: 2.1rem;
+    }
     .quote {
-        gap: 2rem;
+        padding: 1.25rem;
+    }
+    .quoteText {
+        font-size: 1.5rem;
     }
 }

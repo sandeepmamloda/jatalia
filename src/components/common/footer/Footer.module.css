@@ -214,6 +214,13 @@
             calc(0.45s + var(--i) * 0.12s);
 }
 
+.mobileOnly {
+    display: none; /* "More" column sirf mobile pe */
+}
+.linkArrow {
+    display: inline-flex;
+}
+
 .columnTitle {
     font-family: "intermedium";
     font-weight: 500;
@@ -333,26 +340,102 @@
     }
 }
 
-/* ---------- Mobile: 560px tak ---------- */
+/* =========================================================
+   MOBILE (iPhone 16 / 393px reference)
+   Layout: CTA card -> logo -> tagline -> [Explore | More] -> Connect
+           -> divider -> copyright -> privacy line
+   ========================================================= */
 @media (max-width: 560px) {
+    .footer {
+        padding: 1.25rem 1.25rem 0;
+    }
+
+    /* ---------- CTA card ---------- */
+    .cta {
+        padding: 1.5rem;
+    }
+    .ctaEyebrow {
+        font-size: 0.6875rem;
+    }
+    .ctaTitle {
+        margin-top: 1.5rem;
+        font-size: 2.5rem;
+    }
+    .ctaAction {
+        margin-top: 1.5rem;
+    }
+    .ctaButton {
+        padding: 1.1rem 1.5rem;
+    }
+
+    /* ---------- Brand ---------- */
+    .container {
+        padding-inline: 0;
+    }
+    .main {
+        gap: 2rem;
+        padding-top: 2.5rem;
+    }
     .wordmarkLink {
         width: 100%;
-        max-width: 18rem;
+        max-width: 17rem;
     }
     .wordmark {
         width: 100%;
     }
-    .nav {
-        flex-direction: column;
-        gap: 2.5rem;
+    .tagline {
+        margin-top: 1.5rem;
+        font-size: 0.9375rem;
+        line-height: 140%;
     }
+
+    /* ---------- Nav: 2 columns (Explore | More), Connect neeche full width ---------- */
+    .nav {
+        display: grid;
+        width: 100%;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 0.5rem;
+        row-gap: 2.5rem;
+        margin-right: 0;
+        padding-top: 0;
+    }
+    .column {
+        min-width: 0;
+    }
+    .column:nth-child(3) {
+        grid-column: 1 / -1;
+    }
+    /* More column mobile pe dikhao; desktop wale extra items hide */
+    .mobileOnly {
+        display: block;
+    }
+    .desktopOnly,
+    .linkArrow {
+        display: none;
+    }
+    .columnTitle {
+        font-size: 0.6875rem;
+    }
+    .list {
+        margin-top: 0.75rem;
+        gap: 0;
+    }
+    .link {
+        font-size: 1rem;
+        line-height: 145%;
+    }
+
+    /* ---------- Bottom bar ---------- */
     .bottom {
         flex-direction: column;
         align-items: flex-start;
-        gap: 1rem;
+        gap: 1.75rem;
+        margin-top: 2rem;
+        padding: 2rem 0;
     }
-    .link {
-        font-size: 1.125rem;
+    .copy,
+    .legalLink {
+        font-size: 0.75rem;
     }
 }
 

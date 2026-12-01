@@ -114,15 +114,24 @@ const FooterWordmark = ({ className }) => (
 const TITLE_WORDS = ["Let’s", "stay", "connected."];
 
 const EXPLORE_LINKS = [
-  { label: "About us", href: "/about-us" },
-  { label: "Teams", href: "/teams" },
-  { label: "CIRP", href: "/cirp" },
-  { label: "Annual reports", href: "/annual-reports" },
+  { label: "About Us", href: "/about-us" },
+  { label: "Leadership", href: "/teams" },
+  { label: "CIRP Archive", href: "/cirp" },
+  { label: "Annual Reports", href: "/annual-reports" },
 ];
 
-/* mailto: aur tel: normal <a> se chalte hain, internal pages ke liye next/link */
+/* SIRF MOBILE (≤560px) pe dikhta hai. Desktop/tablet pe ye column hidden rehta hai */
+const MORE_LINKS = [
+  { label: "Home", href: "/" },
+  { label: "Teams", href: "/teams" },
+  { label: "Contact Us", href: "/contact-us" },
+  { label: "Privacy Policy", href: "/privacy-policy" },
+];
+
+/* mailto: aur tel: normal <a> se chalte hain, internal pages ke liye next/link
+   desktopOnly: true  -> mobile pe hide (wo link mobile pe "More" column mein hai) */
 const CONNECT_LINKS = [
-  { label: "Contact us", href: "/contact-us" },
+  { label: "Contact us", href: "/contact-us", desktopOnly: true },
   {
     label: "info@jatalia.in",
     href: "mailto:info@jatalia.in",
@@ -147,7 +156,7 @@ const Footer = function () {
         className={`${styles.cta} ${ctaIn ? styles.visible : ""}`}
       >
         <p className={styles.ctaEyebrow}>
-          The next chapter starts with a conversation.
+          The Next Chapter Starts with a Conversation.
         </p>
 
         <h2 className={styles.ctaTitle} aria-label="Let’s build what’s next.">
@@ -164,8 +173,8 @@ const Footer = function () {
         </h2>
 
         <div className={styles.ctaAction}>
-          <Link href="/contact" className={styles.ctaButton}>
-            <span>Talk to Share</span>
+          <Link href="/contact-us" className={styles.ctaButton}>
+            <span>Talk to us</span>
             <ArrowUpRight />
           </Link>
         </div>
@@ -190,12 +199,12 @@ const Footer = function () {
             <p className={styles.tagline}>
               <span className={styles.lineMask}>
                 <span className={styles.line} style={{ "--i": 0 }}>
-                  Independent thinking.
+                  Norfolk Global Ventures Limited
                 </span>
               </span>
               <span className={styles.lineMask}>
                 <span className={styles.line} style={{ "--i": 1 }}>
-                  Shared ambition. Lasting value.
+                  A new chapter. Lasting value.
                 </span>
               </span>
             </p>
@@ -215,6 +224,23 @@ const Footer = function () {
               </ul>
             </div>
 
+            {/* NAYA: sirf mobile pe dikhta hai */}
+            <div
+              className={`${styles.column} ${styles.mobileOnly}`}
+              style={{ "--i": 1 }}
+            >
+              <p className={styles.columnTitle}>More</p>
+              <ul className={styles.list}>
+                {MORE_LINKS.map((item) => (
+                  <li key={item.label}>
+                    <Link href={item.href} className={styles.link}>
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
             <div className={styles.column} style={{ "--i": 1 }}>
               <p className={styles.columnTitle}>Connect</p>
               <ul className={styles.list}>
@@ -223,7 +249,10 @@ const Footer = function () {
                   const isExternal = /^https?:/i.test(item.href);
 
                   return (
-                    <li key={item.label}>
+                    <li
+                      key={item.label}
+                      className={item.desktopOnly ? styles.desktopOnly : undefined}
+                    >
                       {isNative ? (
                         <a
                           href={item.href}
@@ -233,7 +262,11 @@ const Footer = function () {
                             : {})}
                         >
                           <span>{item.label}</span>
-                          {(item.arrow || isExternal) && <ArrowUpRight />}
+                          {(item.arrow || isExternal) && (
+                            <span className={styles.linkArrow}>
+                              <ArrowUpRight />
+                            </span>
+                          )}
                         </a>
                       ) : (
                         <Link href={item.href} className={styles.link}>
@@ -253,15 +286,15 @@ const Footer = function () {
           ref={bottomRef}
           className={`${styles.bottom} ${bottomIn ? styles.visible : ""}`}
         >
-          <p className={styles.copy}>© Share Holding 2026</p>
+          <p className={styles.copy}>© 2026 Norfolk Global Ventures Limited</p>
 
           <div className={styles.legal}>
             <Link href="/privacy-policy" className={styles.legalLink}>
-              Privacy policy
+              Privacy Policy · BSE 519319
             </Link>
-            <Link href="/terms" className={styles.legalLink}>
+            {/* <Link href="/terms" className={styles.legalLink}>
               Terms of use
-            </Link>
+            </Link> */}
           </div>
         </div>
       </div>

@@ -14,25 +14,31 @@ const ArrowUpRight = () => (
   </svg>
 );
 
+/* Agar kisi card mein linkLabel nahi diya, toh ye default label dikhega */
+const DEFAULT_LINK_LABEL = "Read perspective";
+
 const CARDS = [
   {
     id: 1,
-    badge: "Ownership",
-    title: ["Why the long view", "changes everything"],
+    badge: "Financial Reporting",
+    title: ["Financial results"],
+    linkLabel: "View results", // <- har card ka apna label
     image: "/images/home/ownership.jpg",
     href: "/perspectives/why-the-long-view-changes-everything",
   },
   {
     id: 2,
-    badge: "Partnership",
-    title: ["Building stronger businesses,", "together"],
+    badge: "Ownership",
+    title: ["Shareholding pattern"],
+    linkLabel: "View filings",
     image: "/images/home/partnership.jpg",
     href: "/perspectives/building-stronger-businesses-together",
   },
   {
     id: 3,
-    badge: "Opportunity",
-    title: ["Finding potential in", "a connected world"],
+    badge: "Disclosures",
+    title: ["Stock exchange disclosures"],
+    linkLabel: "View Disclosures",
     image: "/images/home/opportunity.jpg",
     href: "/perspectives/finding-potential-in-a-connected-world",
   },
@@ -42,10 +48,10 @@ const Perspectives = function () {
   return (
     <section className={styles.section} aria-labelledby="perspectives-heading">
       <div className={styles.container}>
-        <p className={styles.eyebrow}>05 / Perspectives</p>
+        <p className={styles.eyebrow}>05 / Investor Quick Links</p>
 
         <h2 id="perspectives-heading" className={styles.title}>
-          Ideas for the long view.
+          Information for shareholders.
         </h2>
 
         <div className={styles.grid}>
@@ -71,7 +77,7 @@ const Perspectives = function () {
                 </h3>
 
                 <Link href={card.href} className={styles.link}>
-                  <span>Read perspective</span>
+                  <span>{card.linkLabel || DEFAULT_LINK_LABEL}</span>
                   <ArrowUpRight />
                 </Link>
               </div>

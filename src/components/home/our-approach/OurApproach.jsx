@@ -206,12 +206,12 @@ const OurApproach = function () {
           <h2 id="approach-heading" className={styles.title}>
             <span className={styles.line}>
               <span className={styles.lineInner} data-anim="line">
-                Patient capital.
+                A portfolio
               </span>
             </span>
             <span className={styles.line}>
               <span className={styles.lineInner} data-anim="line">
-                Active ownership.
+                of possibilities.
               </span>
             </span>
           </h2>
@@ -229,7 +229,7 @@ const OurApproach = function () {
                 className={styles.cta}
                 data-anim="ctabtn"
               >
-                <span className={styles.ctaLabel}>Our ownership philosophy</span>
+                <span className={styles.ctaLabel}>How we work</span>
                 <span className={styles.ctaArrow} aria-hidden="true">
                   <span className={styles.ctaArrowOut}>
                     <ArrowUpRight />

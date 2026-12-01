@@ -12,14 +12,16 @@ gsap.registerPlugin(useGSAP);
 const BRAND_SUB = "Holding";
 
 const LINKS = [
-  { label: "About us", href: "/about-us" },
-  { label: "Teams", href: "/teams" },
-  { label: "Contact Us", href: "/contact-us" },
-  { label: "CIRP", href: "/cirp" },
-  { label: "Annual reports", href: "/annual-reports" },
+  { label: "Home", href: "/" },
+  { label: "About Us", href: "/about-us" },
+  { label: "Teams", href: "/contact-us" },
+  { label: "Contact Us", href: "/cirp" },
+  { label: "C I R P", href: "/annual-reports" },
+  { label: "Annual Report", href: "/annual-reports" },
+  { label: "Privacy Policy", href: "/privacy-policy" },
 ];
 
-const CTA = { label: "Let’s talk", href: "/contact-us" };
+const CTA = { label: "Investor Desk", href: "/contact-us" };
 
 const ArrowUpRight = () => (
   <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">

@@ -221,6 +221,17 @@
     color: rgba(255, 255, 255, 1);
 }
 
+/* ---------- Footnote (cards ke neeche) ---------- */
+.note {
+    margin-top: clamp(1.5rem, 4vw, 4rem);
+    font-family: "interregular";
+    font-weight: 100;
+    font-size: clamp(0.5125rem, 0.5rem + 0.3vw, 1rem);
+    line-height: 140%;
+    letter-spacing: 0;
+    color: rgba(219, 239, 156, 1);
+}
+
 /* ---------- Reduced motion: sab kuch seedha visible ---------- */
 @media (prefers-reduced-motion: reduce) {
     .card {
@@ -278,17 +289,91 @@
     }
 }
 
-/* ---------- Mobile: 560px tak ---------- */
+/* =========================================================
+   MOBILE (iPhone 16 / 393px reference)
+   File ke sabse neeche rahe.
+   ========================================================= */
 @media (max-width: 560px) {
+    .inner {
+        padding: 3rem 1.25rem 3rem;
+    }
+
+    /* ---------- Header ---------- */
+    .eyebrow {
+        font-size: 0.6875rem;
+    }
+    .top {
+        margin-top: 1.5rem;
+    }
     .title {
-        font-size: clamp(2.25rem, 10vw, 3rem);
-        line-height: 108%;
+        font-size: clamp(2rem, 8.5vw, 2.5rem);
+        line-height: 105%;
+    }
+    .intro {
+        max-width: none;
+        margin-top: 1.5rem;
+        font-size: 1rem;
+        line-height: 140%;
+    }
+
+    /* ---------- Cards ---------- */
+    .list {
+        margin-top: 1.75rem;
+        gap: 1rem;
     }
     .card {
-        min-height: 16rem;
+        min-height: 18.5rem;
+        padding: 1.25rem;
         gap: 1.5rem;
     }
+
+    /* badge: image mein sirf chhota "01" text hai */
+    .badge {
+        width: auto;
+        height: auto;
+        background-color: transparent;
+        backdrop-filter: none;
+        justify-content: flex-start;
+        font-size: 0.6875rem;
+    }
+
     .cardBottom {
-        padding-bottom: 1rem;
+        padding: 0 0 0.25rem;
+    }
+    .cardTitle {
+        font-size: 1.625rem;
+        line-height: 130%;
+    }
+    .cardText {
+        margin-top: 0.25rem;
+        font-size: 0.9375rem;
+    }
+
+    /* arrow box: 40px, chhota radius */
+    .arrow {
+        width: 2.5rem;
+        height: 2.5rem;
+        border-radius: 0.5rem;
+    }
+    .arrowOut,
+    .arrowIn {
+        padding-top: 0.6875rem;
+    }
+
+    /* ---------- Footnote ---------- */
+    .note {
+        margin-top: 1.5rem;
+        font-size: 0.75rem;
+        line-height: 140%;
+    }
+}
+
+/* ---------- Bahut chhote phones (iPhone SE etc.) ---------- */
+@media (max-width: 360px) {
+    .title {
+        font-size: 1.85rem;
+    }
+    .cardTitle {
+        font-size: 1.5rem;
     }
 }

@@ -41,9 +41,8 @@ const Stewardship = function () {
           </h2>
 
           <p className={styles.description}>
-            Lasting value means looking beyond today. We put responsible
-            <br className={styles.br} /> ownership at the heart of how we think,
-            partner and grow.
+            Responsible ownership, transparent disclosure and fair treatment of every shareholder
+            <br className={styles.br} /> guide how we think, partner and grow.
           </p>
 
           <Link href="/commitment" className={styles.cta}>
