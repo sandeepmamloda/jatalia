@@ -10,7 +10,7 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 /* ---------- Default content (Privacy Policy): props se override hota hai ---------- */
 const DEFAULT_META = {
-  label: "Proposed policy",
+  label: "Proposed Policy",
   text: "Effective date: pending approval",
 };
 
@@ -168,7 +168,7 @@ const PolicyOverview = function ({
         </div>
 
         {/* ---------- Notice card ---------- */}
-        {notice && (
+        {/* {notice && (
           <div className={styles.card} data-anim="card" data-po="hide">
             {notice.title && (
               <h2 className={styles.cardTitle} data-anim="ctitle">
@@ -181,7 +181,7 @@ const PolicyOverview = function ({
               </p>
             )}
           </div>
-        )}
+        )} */}
       </div>
     </section>
   );

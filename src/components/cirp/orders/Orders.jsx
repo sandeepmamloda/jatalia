@@ -14,8 +14,8 @@ const EYEBROW = "01 / Orders";
 const titleLines = ["Corporate Insolvency", "Resolution Process."];
 
 const introLines = [
-  "Orders relating to commencement of",
-  "CIRP and appointment of the",
+  "Historical orders relating to CIRP",
+  "commencement and appointment of the",
   "Resolution Professional.",
 ];
 

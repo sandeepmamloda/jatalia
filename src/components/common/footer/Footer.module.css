@@ -1,7 +1,7 @@
 .footer {
     width: 100%;
-    background-color: rgba(16, 47, 40, 1);
-    color: rgba(255, 255, 255, 1);
+    /* background-color: rgba(16, 47, 40, 1); */
+    color: rgba(0, 0, 0, 1);
     /* 1728px canvas pe CTA ke charo taraf 48px (top 32px) */
     padding: clamp(1rem, 1.85vw, 2rem) clamp(1rem, 2.8vw, 3rem) 0;
 }
@@ -16,7 +16,7 @@
     min-height: 20.5rem; /* 328px */
     padding: clamp(1.5rem, 2.3vw, 2.5rem);
     border-radius: 1.5rem; /* radius/xl */
-    background-color: rgba(219, 239, 156, 1);
+    background-color: rgba(237, 56, 56, 1);
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -30,7 +30,7 @@
     line-height: 145%;
     letter-spacing: 0;
     text-transform: uppercase;
-    color: rgba(16, 47, 40, 1);
+    color: rgba(255, 255, 255, 1);
     opacity: 0;
     transform: translateY(12px);
 }
@@ -51,7 +51,7 @@
     font-size: clamp(2.5rem, 6.4vw, 6.875rem); /* ~110px */
     line-height: 105%;
     letter-spacing: -0.05em;
-    color: rgba(16, 47, 40, 1);
+    color: rgba(255, 255, 255, 1);
 }
 .wordMask {
     display: inline-block;
@@ -90,8 +90,8 @@
     gap: 0.5rem;
     padding: 1rem 1.5rem; /* space/4, space/6 */
     border-radius: 1.875rem; /* 30px */
-    background-color: rgba(16, 47, 40, 1);
-    color: rgba(255, 255, 255, 1);
+    background-color: rgba(255, 255, 255, 1);
+    color: rgba(0, 0, 0, 1);
     font-family: "intersemibold";
     font-weight: 600;
     font-size: 1rem;
@@ -130,25 +130,25 @@
     display: block;
     width: fit-content;
     border-radius: 0.5rem;
-    color: rgba(255, 255, 255, 1);
+    color: rgba(0, 0, 0, 1);
     text-decoration: none;
 }
 .wordmarkLink:focus-visible {
-    outline: 2px solid rgba(219, 239, 156, 1);
+    outline: 2px solid rgba(237, 56, 56, 1);
     outline-offset: 10px;
 }
 
 .wordmark {
     display: block;
     width: clamp(15rem, 31.5vw, 34rem); /* ~540px @1728 */
-    aspect-ratio: 540 / 118;
+    aspect-ratio: 2016.5 / 681.6; /* Jatalia_Logo.svg ka ratio */
     height: auto;
     overflow: visible; /* clipping SVG ke andar clipPath se hoti hai */
 }
 
-/* ---------- wordmark letters: ek ek karke neeche se uthte hain ---------- */
+/* ---------- logo parts: ek ek karke neeche se uthte hain ---------- */
 .letter {
-    transform: translateY(125px);
+    transform: translateY(720px); /* SVG units (naya viewBox 681.6 high) */
 }
 .visible .letter {
     transform: translateY(0);
@@ -175,7 +175,7 @@
     font-size: clamp(1rem, 0.85rem + 0.25vw, 1.25rem);
     line-height: 145%;
     letter-spacing: 0;
-    color: rgba(255, 255, 255, 1);
+    color: rgba(0, 0, 0, 1);
 }
 .lineMask {
     display: block;
@@ -228,7 +228,7 @@
     line-height: 145%;
     letter-spacing: 0;
     text-transform: uppercase;
-    color: rgba(219, 239, 156, 1);
+    color: rgba(237, 56, 56, 1);
 }
 
 .list {
@@ -250,7 +250,7 @@
     line-height: 140%;
     letter-spacing: 0;
     text-decoration: none;
-    color: rgba(255, 255, 255, 1);
+    color: rgba(0, 0, 0, 1);
 }
 
 /* =========================================================
@@ -274,7 +274,7 @@
     left: 0;
     right: 0;
     height: 1px;
-    background-color: rgba(255, 255, 255, 0.2);
+    background-color: rgba(0, 0, 0, 0.2);
     transform: scaleX(0);
     transform-origin: left;
 }
@@ -290,7 +290,7 @@
     font-size: 0.875rem;
     line-height: 145%;
     letter-spacing: 0;
-    color: rgba(255, 255, 255, 1);
+    color: rgba(0, 0, 0, 1);
     text-decoration: none;
 }
 

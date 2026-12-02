@@ -17,18 +17,20 @@ const introLines = [
   "Read the annual report published",
   "by Jatalia Global Ventures Limited.",
 ];
-
-/* href me apni PDF file ka path daal dena (public folder se) */
+/* href me apni PDF file ka path daal dena (public folder se)
+   title  -> click par PDF new tab me open hogi
+   cta    -> click par PDF download hogi (fileName se save hogi) */
 const report = {
   brand: "Jatalia",
   brandSub: "Global Ventures Limited",
   year: "2024",
   panelLabel: "Annual Report",
   eyebrow: "Annual Report / 2024",
-  titleLines: ["JGVL Annual Report", "2024 final"],
-  text: "The company’s published annual report for 2024.",
+  title: "JGVL Annual Report 2024 final",
+  text: "Historical annual report for 2024.",
   cta: "Download report",
   href: "/files/JGVL-Annual-Report-2024-final.pdf",
+  fileName: "JGVL-Annual-Report-2024-final.pdf",
 };
 
 const CLIP_HIDDEN = "inset(100% 0% 0% 0% round 2rem)";
@@ -200,27 +202,30 @@ const ReportLibrary = function () {
               {report.eyebrow}
             </p>
 
+            {/* Title = link: click par PDF new tab me open hogi */}
             <h3 className={styles.cardTitle} data-anim="ritem">
-              {report.titleLines.map(function (line) {
-                return (
-                  <span key={line} className={styles.cardTitleLine}>
-                    {line}
-                  </span>
-                );
-              })}
+              <a
+                href={report.href}
+                className={styles.cardTitleLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={report.title + ", PDF, opens in a new tab"}
+              >
+                {report.title}
+              </a>
             </h3>
 
             <p className={styles.cardText} data-anim="ritem">
               {report.text}
             </p>
 
+            {/* Button: click par PDF download hogi */}
             <div className={styles.ctaWrap} data-anim="ritem">
               <a
                 href={report.href}
+                download={report.fileName}
                 className={styles.cta}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={report.cta + ", PDF, opens in a new tab"}
+                aria-label={report.cta + ", PDF"}
               >
                 <span>{report.cta}</span>
                 <span className={styles.arrow} aria-hidden="true">

@@ -10,7 +10,7 @@ export default function Home() {
   return (
     <>
       <main>
-        <Hero
+        {/* <Hero
           video={{
             src: "/videos/hero.mp4",
             poster: "/images/home/hero-poster.jpg",
@@ -28,10 +28,33 @@ export default function Home() {
             label: "Complementary sectors",
             heading: ["Different sectors.", "One vision."],
           }}
+        /> */}
+
+        <Hero
+          video={{
+            src: "/videos/home.mp4",
+            poster: "/images/home/hero-poster.jpg",
+          }}
+          eyebrow="The Future Starts Here"
+          title={{ white: "A new vision.", lime: "Lasting value." }}
+          description={[
+            "Restructured under an NCLT-approved Resolution Plan, Jatalia Global",
+            "Ventures Limited is building a disciplined holding platform under new management.",
+          ]}
+          cta={{ label: "Discover our journey", href: "/approach" }}
+          explore={{ label: "Explore Share", href: "#share" }}
+          stat={{
+            number: "04",
+            label: "Complementary sectors",
+            heading: ["Different sectors.", "One vision."],
+          }}
+          ticker={{
+            tagline: "Patient capital. Enduring partnerships.",
+            sectors: ["Logistics & trade", "Industrials", "Infrastructure", "Real assets"],
+          }}
         />
 
-
-        <SectorTicker
+        {/* <SectorTicker
           tagline="Listed on BSE · Scrip Code 519319"
           sectors={[
             "Deep tech",
@@ -40,7 +63,7 @@ export default function Home() {
             "Manufacturing",
           ]}
           speed={40}
-        />
+        /> */}
 
         <WhoWeAre/>
         <OurFocus/>

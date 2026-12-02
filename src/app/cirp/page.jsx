@@ -8,36 +8,46 @@ export default function Home() {
     <>
       <main>
 
+        
         <Hero
           video={{
             src: "/videos/hero.mp4",
             poster: "/images/home/hero-poster.jpg",
           }}
           eyebrow="Corporate Insolvency Resolution Process"
-          title={{ white: "CIRP.", lime: "Information hub." }}
+          title={{
+            white: "CIRP.",
+            lime: "Historical archive.",
+          }}
           description={[
-            "Access orders, public announcements and expression of",
-            "interest documents published by the company.",
+            "Historical orders, announcements and EOI documents from the Company’s",
+            "insolvency resolution process.",
           ]}
-          cta={{ label: "Browse documents", href: "/browse-documents" }}
-          explore={{ label: "EXPLORE CIRP ", href: "#share" }}
+          cta={{
+            label: "Browse archive",
+            href: "/browse-documents",
+          }}
+          explore={{
+            label: "EXPLORE CIRP",
+            href: "#share",
+          }}
           stat={{
             number: "11",
-            label: "Published Documents",
-            heading: ["Orders. Notices.", "EOI documents."],
+            label: "Archived Documents",
+            heading: ["Historical orders,", "notices and EOI."],
+          }}
+          ticker={{
+            tagline: "PATIENT CAPITAL. ENDURING PARTNERSHIPS.",
+            sectors: [
+              "Logistics & trade",
+              "Industrials",
+              "Infrastructure",
+              "Real assets",
+            ],
+            speed: 40,
           }}
         />
 
-        <SectorTicker
-          tagline="Jatalia Global Ventures Limited"
-          sectors={[
-            "Company",
-            "People",
-            "CIRP",
-            "Annual reports",
-          ]}
-          speed={40}
-        />
         
         <Orders/>
         <PublicAnnouncements/>

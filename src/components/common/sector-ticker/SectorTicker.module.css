@@ -1,12 +1,37 @@
 .ticker {
     width: 100%;
     padding-block: clamp(1.75rem, 2.5vw, 2.5rem);
-    background-color: rgba(26, 62, 51, 1);
-    background-image: url("/images/home/Sector_ticker_background.jpg");
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
     color: rgba(255, 255, 255, 1);
+
+    /* ---------- Glass effect ---------- */
+    background: rgba(255, 255, 255, 0.1);
+    -webkit-backdrop-filter: blur(15px);
+    backdrop-filter: blur(15px);
+
+    /* sirf upar-neeche border, kyunki ye full-width strip hai */
+    border-style: solid;
+    border-width: 1px 0;
+    border-image: conic-gradient(
+            from 102.21deg at 52.75% 38.75%,
+            rgba(249, 249, 249, 0.5) -32.95deg,
+            rgba(64, 64, 64, 0.5) 10.52deg,
+            rgba(64, 64, 64, 0.35) 32.12deg,
+            rgba(255, 255, 255, 0.5) 60.28deg,
+            rgba(255, 255, 255, 0.5) 107.79deg,
+            rgba(64, 64, 64, 0.35) 187.59deg,
+            #f9f9f9 207.58deg,
+            rgba(255, 255, 255, 0.5) 287.31deg,
+            rgba(249, 249, 249, 0.5) 327.05deg,
+            rgba(64, 64, 64, 0.5) 370.52deg
+        )
+        1;
+
+    box-shadow:
+        -1px 3px 6px 0px rgba(0, 0, 0, 0.08),
+        -3px 11px 11px 0px rgba(0, 0, 0, 0.07),
+        -7px 24px 15px 0px rgba(0, 0, 0, 0.04),
+        -13px 43px 18px 0px rgba(0, 0, 0, 0.01),
+        -20px 68px 20px 0px rgba(0, 0, 0, 0);
 }
 
 /* hero ke .inner jaisa hi container, taaki left/right edges hero se align rahein */
@@ -25,7 +50,6 @@
 /* ---------- Tagline ---------- */
 .tagline {
     padding-left: 1.5rem;
-    font-family: "intermedium";
     font-family: "interregular";
     font-weight: 500;
     font-size: 0.75rem;

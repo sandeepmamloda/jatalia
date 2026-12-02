@@ -14,8 +14,8 @@ const EYEBROW = "02 / Public Announcement";
 const titleLines = ["Notices &", "public announcements."];
 
 const introLines = [
-  "Forms, creditor lists and committee",
-  "of creditors information.",
+  "Historical forms, creditor lists and",
+  "Committee of Creditors information.",
 ];
 
 /* href me apni PDF files ka path daal dena (public folder se) */

@@ -1,6 +1,6 @@
 .section {
     width: 100%;
-    background-color: rgba(255, 255, 255, 1);
+    /* background-color: rgba(255, 251, 237, 1); */
     color: rgba(16, 47, 40, 1);
 }
 
@@ -65,6 +65,7 @@
     color: rgba(107, 114, 128, 1);
 }
 
+/* ---------- CTA (red button) ---------- */
 .cta {
     display: inline-flex;
     align-items: center;
@@ -72,7 +73,7 @@
     margin-top: clamp(0.4rem, 1vw, 1rem);
     padding: 1rem 1.5rem;
     border-radius: 1.875rem;
-    background-color: rgba(16, 47, 40, 1);
+    background-color: rgba(237, 56, 56, 1);
     color: rgba(255, 255, 255, 1);
     font-family: "intersemibold";
     font-weight: 600;
@@ -82,13 +83,13 @@
     text-decoration: none;
 }
 
-/* ---------- Lime quote card ---------- */
+/* ---------- Red quote card ---------- */
 .quote {
     min-height: 18.4375rem;
     padding: clamp(1.5rem, 2.7vw, 2.9375rem) clamp(1.5rem, 2vw, 2.125rem) clamp(1.5rem, 3vw, 3.25rem);
     border-radius: 1rem;
-    background-color: rgba(219, 239, 156, 1);
-    color: rgba(16, 47, 40, 1);
+    background-color: rgba(237, 56, 56, 1);
+    color: rgba(255, 255, 255, 1);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -100,6 +101,7 @@
     font-size: clamp(1.5rem, 1rem + 1.6vw, 2.375rem);
     line-height: 145%;
     letter-spacing: 0;
+    color: rgba(255, 255, 255, 1);
 }
 .quoteLabel {
     font-family: "intermedium";
@@ -108,9 +110,10 @@
     line-height: 125%;
     letter-spacing: 0;
     text-transform: uppercase;
+    color: rgba(255, 255, 255, 1);
 }
 
-/* ---------- 3 value cards ---------- */
+/* ---------- 3 value cards (white) ---------- */
 .values {
     list-style: none;
     margin-top: clamp(2rem, 3.5vw, 3.8rem);
@@ -122,7 +125,15 @@
     min-height: 8.125rem;
     padding: 1.375rem 1.5rem;
     border-radius: 1rem;
-    background-color: rgba(248, 250, 252, 1);
+    background-color: rgba(255, 255, 255, 1);
+
+    /* 5 shadows ek hi box-shadow mein (alag likhne par sirf last wali lagti hai) */
+    box-shadow:
+        0px 1px 2px 0px rgba(0, 0, 0, 0.1),
+        0px 4px 4px 0px rgba(0, 0, 0, 0.09),
+        0px 8px 5px 0px rgba(0, 0, 0, 0.05),
+        0px 15px 6px 0px rgba(0, 0, 0, 0.01),
+        0px 23px 7px 0px rgba(0, 0, 0, 0);
 }
 .valueTitle {
     font-family: "intermedium";
@@ -180,7 +191,6 @@
 /* =========================================================
    MOBILE (iPhone 16 / 393px reference)
    Order: eyebrow -> title -> quote card -> description -> CTA -> value cards
-   JSX mein koi change nahi chahiye.
    ========================================================= */
 @media (max-width: 560px) {
     .inner {

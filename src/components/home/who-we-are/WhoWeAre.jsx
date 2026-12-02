@@ -76,18 +76,7 @@ const ARROW_BOX = {
 };
 const ARROW = { position: "absolute", inset: 0, display: "flex" };
 
-// Value card hover fill (lime) ke liye
-const CARD_STYLE = { position: "relative", overflow: "hidden" };
-const FILL_STYLE = {
-  position: "absolute",
-  inset: 0,
-  background: "rgba(219, 239, 156, 1)",
-  transformOrigin: "bottom",
-  pointerEvents: "none",
-};
-const ABOVE_FILL = { position: "relative" };
-
-/* Initial hidden states: SIRF jab motion allowed ho (reduced-motion wale users ko sab seedha dikhta hai).
+/* Initial hidden states: SIRF jab motion allowed ho.
    Ye <style> tag isi component ke andar render hota hai, taaki pehle paint pe flash na aaye. */
 const PRE_CSS =
   "@media (prefers-reduced-motion: no-preference){" +
@@ -108,8 +97,6 @@ const WhoWeAre = function () {
 
       // CTA ka dusra arrow button ke bahar (neeche-left) parked rehta hai
       gsap.set(q('[data-anim="arrowIn"]'), { xPercent: -100, yPercent: 100 });
-      // Value cards ka lime fill shuru mein band (neeche collapsed)
-      gsap.set(q('[data-anim="vfill"]'), { scaleY: 0 });
 
       /* =====================================================
          A. Header: eyebrow + title (mask lines)
@@ -132,8 +119,7 @@ const WhoWeAre = function () {
       });
 
       /* =====================================================
-         B. Description: scroll ke saath word-by-word "reading" reveal.
-            Final look same rehta hai (gray text), sirf opacity 0.2 -> 1
+         B. Description: scroll ke saath word-by-word "reading" reveal
          ===================================================== */
       mm.add("(prefers-reduced-motion: no-preference)", function () {
         gsap.fromTo(
@@ -217,7 +203,7 @@ const WhoWeAre = function () {
       );
 
       /* =====================================================
-         E. Value cards (OurApproach jaisa clip reveal)
+         E. Value cards (clip reveal -> title -> text)
          ===================================================== */
       function addValue(tl, card, pos) {
         const cq = gsap.utils.selector(card);
@@ -270,14 +256,13 @@ const WhoWeAre = function () {
 
       /* =====================================================
          F. Hover (sirf mouse wale devices):
-            CTA magnetic + arrow swap, value cards pe lime fill
+            sirf CTA magnetic + arrow swap (cards pe koi hover nahi)
          ===================================================== */
       mm.add(
         "(prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine)",
         function () {
           const cleanups = [];
 
-          /* ----- CTA ----- */
           const wrap = pick('[data-anim="cta"]');
           const btn = pick('[data-anim="ctabtn"]');
 
@@ -327,29 +312,6 @@ const WhoWeAre = function () {
               btn.removeEventListener("blur", onExit);
             });
           }
-
-          /* ----- Value cards: neeche se lime fill ----- */
-          gsap.utils.toArray('[data-anim="value"]', root.current).forEach(function (card) {
-            const fill = card.querySelector('[data-anim="vfill"]');
-            const text = card.querySelector('[data-anim="vtext"]');
-            if (!fill) return;
-
-            const fillIn = function () {
-              gsap.to(fill, { scaleY: 1, duration: 0.6, ease: "power4.out", overwrite: "auto" });
-              if (text) gsap.to(text, { color: "rgba(16, 47, 40, 0.85)", duration: 0.4, overwrite: "auto" });
-            };
-            const fillOut = function () {
-              gsap.to(fill, { scaleY: 0, duration: 0.6, ease: "power4.out", overwrite: "auto" });
-              if (text) gsap.to(text, { color: "rgba(107, 114, 128, 1)", duration: 0.4, overwrite: "auto" });
-            };
-
-            card.addEventListener("mouseenter", fillIn);
-            card.addEventListener("mouseleave", fillOut);
-            cleanups.push(function () {
-              card.removeEventListener("mouseenter", fillIn);
-              card.removeEventListener("mouseleave", fillOut);
-            });
-          });
 
           return function () {
             cleanups.forEach(function (fn) {
@@ -444,19 +406,18 @@ const WhoWeAre = function () {
               <li
                 key={item.id}
                 className={styles.value}
-                style={CARD_STYLE}
+                style={{ position: "relative", overflow: "hidden" }}
                 data-anim="value"
                 data-wwa="hide"
               >
-                <span data-anim="vfill" style={FILL_STYLE} aria-hidden="true" />
-                <h3 className={styles.valueTitle} style={ABOVE_FILL}>
+                <h3 className={styles.valueTitle}>
                   <span style={MASK}>
                     <span style={MASK_INNER} data-anim="vtitle">
                       {item.title}
                     </span>
                   </span>
                 </h3>
-                <p className={styles.valueText} style={ABOVE_FILL} data-anim="vtext">
+                <p className={styles.valueText} data-anim="vtext">
                   {item.text}
                 </p>
               </li>

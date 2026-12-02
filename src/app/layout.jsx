@@ -12,7 +12,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body>
+      <body style={{backgroundColor:"rgba(255, 251, 237, 1)"}}>
         <SmoothScroll />
         <Navbar />
         {children}

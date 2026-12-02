@@ -1,24 +1,24 @@
 import Hero from "@/components/common/hero/Hero";
 import SectorTicker from "@/components/common/sector-ticker/SectorTicker";
-import WhoWeAre from "@/components/about-us/who-we-are/WhoWeAre";
+import OurCompany from "@/components/about-us/our-company/OurCompany";
 import JataliaJourney from "@/components/about-us/jatalia-journey/JataliaJourney";
-import BusinessActivities from "@/components/about-us/business-activities/BusinessActivities";
+import OurPromoter from "@/components/about-us/our-promoter/OurPromoter";
 
 export default function Home() {
   return (
     <>
       <main>
 
-        <Hero
+        {/* <Hero
           video={{
             src: "/videos/hero.mp4",
             poster: "/images/home/hero-poster.jpg",
           }}
           eyebrow="About Jatalia Global Ventures Limited"
-          title={{ white: "Our story.", lime: "New possibilities." }}
+          title={{ white: "Connecting capital", lime: "with opportunity." }}
           description={[
-            "From our beginnings in 1987 to a diversified trading business.",
-            "Explore the journey of Jatalia Global Ventures Limited.",
+            "Jatalia Global Ventures Limited begins its next chapter under an NCLT",
+            "approved Resolution Plan and a new Board.",
           ]}
           cta={{ label: "Explore our story", href: "/approach" }}
           explore={{ label: "Explore About Us", href: "#share" }}
@@ -38,11 +38,36 @@ export default function Home() {
             "Annual reports",
           ]}
           speed={40}
-        />
+        /> */}
+
+        <Hero
+           video={{
+             src: "/videos/hero.mp4",
+             poster: "/images/home/hero-poster.jpg",
+           }}
+           eyebrow="About Jatalia Global Ventures Limited"
+           title={{ white: "Connecting capital", lime: "with opportunity." }}
+           description={[
+             "Jatalia Global Ventures Limited begins its next chapter under an NCLT",
+             "approved Resolution Plan and a new Board.",
+           ]}
+           cta={{ label: "Explore our story", href: "/approach" }}
+           explore={{ label: "Explore About Us", href: "#share" }}
+           stat={{
+             number: "1987",
+             label: "Where It Began",
+             heading: ["A business shaped", "by change."],
+           }}
+           ticker={{
+             tagline: "PATIENT CAPITAL. ENDURING PARTNERSHIPS.",
+             sectors: ["Logistics & trade", "Industrials", "Infrastructure", "Real assets"],
+             speed: 40,
+           }}
+         />
         
-        <WhoWeAre/>
+        <OurCompany/>
         <JataliaJourney/>
-        <BusinessActivities/>
+        <OurPromoter/>
       </main>
     </>
   );

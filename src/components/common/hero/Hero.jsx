@@ -73,6 +73,9 @@ const CARD_SHOWN = "inset(0% 0% 0% 0% round 1rem)";
   cta          : { label, href }                      (optional)
   explore      : { label, href }                      (optional)
   stat         : { number, label, heading }           (optional, heading string | string[])
+  ticker       : { tagline, sectors }                 (optional)
+                 tagline : string     left side ka chhota text
+                 sectors : string[]   right side ke naam (jitne doge utne columns)
 */
 const HeroSection = function ({
   video,
@@ -82,6 +85,7 @@ const HeroSection = function ({
   cta,
   explore,
   stat,
+  ticker,
 }) {
   const root = useRef(null);
   const headingLines = stat
@@ -89,6 +93,9 @@ const HeroSection = function ({
       ? stat.heading
       : [stat.heading]
     : [];
+
+  const sectors = ticker && ticker.sectors ? ticker.sectors : [];
+  const showTicker = sectors.length > 0;
 
   useGSAP(
     function () {
@@ -104,6 +111,7 @@ const HeroSection = function ({
             eyebrow fade-up
             headline lines mask se neeche se upar
             subtitle fade-up, CTA pop, explore fade-up
+            ticker strip neeche se fade-up
          ===================================================== */
       mm.add("(prefers-reduced-motion: no-preference)", function () {
         const lines = q('[data-anim="line"], [data-anim="linelime"]');
@@ -115,6 +123,7 @@ const HeroSection = function ({
         if (has('[data-anim="sub"]')) gsap.set(q('[data-anim="sub"]'), { y: 24 });
         if (has('[data-anim="cta"]')) gsap.set(q('[data-anim="cta"]'), { y: 20, scale: 0.92 });
         if (has('[data-anim="explore"]')) gsap.set(q('[data-anim="explore"]'), { y: 10 });
+        if (has('[data-anim="ticker"]')) gsap.set(q('[data-anim="ticker"]'), { y: 30 });
 
         const tl = gsap.timeline({ defaults: { ease: "power4.out" } });
 
@@ -184,6 +193,15 @@ const HeroSection = function ({
             yoyo: true,
             delay: 2,
           });
+        }
+
+        // 7. ticker strip (glass bar)
+        if (has('[data-anim="ticker"]')) {
+          tl.to(
+            q('[data-anim="ticker"]'),
+            { opacity: 1, y: 0, duration: 1, ease: "power3.out", clearProps: "transform" },
+            1.4
+          );
         }
       });
 
@@ -348,6 +366,28 @@ const HeroSection = function ({
           )}
         </div>
       </div>
+
+      {/* ---------- Sector ticker (glass strip, hero ke bottom mein) ---------- */}
+      {showTicker && (
+        <div className={styles.ticker} data-anim="ticker">
+          <div className={styles.tickerInner}>
+            {ticker.tagline && <p className={styles.tickerTagline}>{ticker.tagline}</p>}
+
+            <ul
+              className={styles.tickerList}
+              style={{ "--cols": sectors.length }}
+            >
+              {sectors.map(function (name) {
+                return (
+                  <li key={name} className={styles.tickerItem}>
+                    {name}
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </div>
+      )}
     </section>
   );
 };

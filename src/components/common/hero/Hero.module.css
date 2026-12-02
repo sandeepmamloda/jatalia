@@ -5,6 +5,9 @@
     overflow: hidden;
     color: #fff;
     isolation: isolate;
+    /* content upar, ticker sabse neeche */
+    display: flex;
+    flex-direction: column;
 }
 
 /* ---------- Background ---------- */
@@ -27,7 +30,7 @@
 
 /* ---------- Layout ---------- */
 .inner {
-    min-height: 100svh;
+    flex: 1 0 auto; /* bacha hua saara height le lo, ticker neeche chipka rahe */
     width: 100%;
     max-width: 110rem;
     margin-inline: auto;
@@ -51,7 +54,7 @@
     line-height: 140%;
     letter-spacing: 0.1rem;
     text-transform: uppercase;
-    color: rgba(219, 239, 156, 1);
+    color: rgba(237, 56, 56, 1);
     font-family: "interregular";
     left: 0;
     top: 0;
@@ -64,7 +67,7 @@
     transform: translateY(-50%);
     width: 0.3rem;
     height: 1.05rem;
-    background-color: rgba(219, 239, 156, 1);
+    background-color: rgba(237, 56, 56, 1);
 }
 
 .title {
@@ -83,7 +86,7 @@
     color: rgba(255, 255, 255, 1);
 }
 .lime {
-    color: rgba(219, 239, 156, 1);
+    color: rgba(237, 56, 56, 1);
 }
 
 .subtitle {
@@ -91,7 +94,7 @@
     font-size: clamp(1rem, 0.8rem + 0.55vw, 1.4375rem);
     font-weight: 400;
     line-height: 145%;
-    color: #fff;
+    color: rgba(255, 255, 255, 1);
     font-family: "interregular";
 }
 
@@ -102,8 +105,8 @@
     margin-top: clamp(1.5rem, 4vw, 2rem);
     padding: 1rem 1.5rem;
     border-radius: 1.875rem;
-    background-color: rgba(219, 239, 156, 1);
-    color: rgba(16, 47, 40, 1);
+    background-color: rgba(237, 56, 56, 1);
+    color: rgba(255, 255, 255, 1);
     font-size: 0.95rem;
     font-weight: 500;
     line-height: 100%;
@@ -139,7 +142,7 @@
     gap: 0.8rem;
     font-size: 0.65rem;
     text-transform: uppercase;
-    color: #fff;
+    color: rgba(255, 255, 255, 1);
     text-decoration: none;
     font-family: "intermedium";
 }
@@ -153,8 +156,8 @@
     min-height: 12.125rem;
     padding: 2rem 2rem;
     border-radius: 1rem;
-    background-color: rgba(219, 239, 156, 1);
-    color: rgba(16, 47, 40, 1);
+    background-color: rgba(237, 56, 56, 1);
+    color: rgba(255, 255, 255, 1);
     display: flex;
     align-items: flex-start;
     gap: clamp(2rem, 5vw, 5.125rem);
@@ -191,6 +194,74 @@
     letter-spacing: 0.02rem;
 }
 
+/* =========================================================
+   SECTOR TICKER (hero ke bottom ki glass strip)
+   ========================================================= */
+.ticker {
+    width: 100%;
+    flex-shrink: 0;
+    padding-block: clamp(1.5rem, 2.2vw, 1.5rem);
+    color: rgba(255, 255, 255, 1);
+
+    /* ---------- Glass effect ---------- */
+    background: rgba(255, 255, 255, 0.1);
+    -webkit-backdrop-filter: blur(15px);
+    backdrop-filter: blur(15px);
+
+    /* strip hero ke bottom pe hai, isliye sirf upar ki border */
+    border-style: solid;
+    border-width: 1px 0 0 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+
+    box-shadow:
+        -1px 3px 6px 0px rgba(0, 0, 0, 0.08),
+        -3px 11px 11px 0px rgba(0, 0, 0, 0.07),
+        -7px 24px 15px 0px rgba(0, 0, 0, 0.04),
+        -13px 43px 18px 0px rgba(0, 0, 0, 0.01),
+        -20px 68px 20px 0px rgba(0, 0, 0, 0);
+}
+
+/* hero ke .inner jaisa hi container, taaki left/right edges align rahein */
+.tickerInner {
+    width: 100%;
+    max-width: 110rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 4rem);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+}
+
+.tickerTagline {
+    padding-left: 1.5rem;
+    font-family: "interregular";
+    font-weight: 500;
+    font-size: 0.75rem;
+    line-height: 145%;
+    letter-spacing: 0;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 1);
+}
+
+/* sectors: jitne items utne barabar columns (--cols JSX se aata hai) */
+.tickerList {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    flex: 1 1 0;
+    max-width: 64rem;
+    display: grid;
+    grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr));
+}
+.tickerItem {
+    font-family: "intermedium";
+    font-weight: 500;
+    font-size: 1rem;
+    line-height: 125%;
+    letter-spacing: 0;
+    color: rgba(255, 255, 255, 1);
+}
 
 /* =========================================================
    RESPONSIVE BREAKPOINTS (tablet / laptop)
@@ -230,10 +301,25 @@
     }
 }
 
+/* ---------- Ticker: tagline upar, sectors uske neeche ---------- */
+@media (max-width: 1024px) {
+    .tickerInner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.25rem;
+    }
+    .tickerList {
+        flex: none;
+        width: 100%;
+        max-width: none;
+    }
+}
+
 /* ---------- Tablet portrait: 900px tak ---------- */
 @media (max-width: 900px) {
     .content,
-    .left {
+    .left,
+    .tickerTagline {
         padding-left: 0;
     }
 }
@@ -331,7 +417,8 @@
     .subtitle,
     .ctaWrap,
     .stat,
-    .explore {
+    .explore,
+    .ticker {
         opacity: 0;
     }
 }
@@ -440,6 +527,12 @@
         order: 4;
         margin: 0.5rem 0 0;
         font-size: 0.65rem;
+    }
+
+    /* ---------- Ticker: phone pe 2 x 2 grid ---------- */
+    .tickerList {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.25rem 1rem;
     }
 }
 

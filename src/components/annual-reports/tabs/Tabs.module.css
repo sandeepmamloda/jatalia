@@ -1,0 +1,429 @@
+.section {
+    width: 100%;
+    /* background-color: rgba(255, 255, 255, 1); */
+    color: rgba(0, 0, 0, 1);
+}
+
+/* 84px side padding (1728px canvas pe), content width 1560px */
+.inner {
+    width: 100%;
+    max-width: 110rem;
+    margin-inline: auto;
+    padding: clamp(2rem, 4.63vw, 5rem) clamp(1.25rem, 5vw, 5.25rem)
+        clamp(3rem, 5vw, 5.5rem);
+}
+
+/* ---------- Tabs ---------- */
+.tabs {
+    display: flex;
+    align-items: stretch;
+    gap: clamp(1rem, 1.74vw, 1.875rem); /* 30px */
+    border-bottom: 1px solid rgba(229, 231, 235, 1);
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+.tabs::-webkit-scrollbar {
+    display: none;
+}
+
+.tab {
+    position: relative;
+    flex: 0 0 auto;
+    min-height: clamp(3.75rem, 5.32vw, 5.75rem); /* 92px */
+    padding: 0 clamp(1.5rem, 4.4vw, 4.75rem) 0 0; /* text left, underline text se lamba */
+    background: none;
+    border: 0;
+    cursor: pointer;
+    text-align: left;
+    white-space: nowrap;
+    font-family: "interregular";
+    font-weight: 400;
+    font-size: clamp(1.0625rem, 0.9rem + 0.45vw, 1.4375rem); /* 23px */
+    line-height: 140%;
+    letter-spacing: 0;
+    color: rgba(0, 0, 0, 1);
+    transition: color 0.3s ease;
+}
+.tab::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 3px;
+    background-color: rgba(237, 56, 56, 1);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tabActive {
+    font-family: "intersemibold", "intermedium", "interregular";
+    font-weight: 600;
+}
+.tabActive::after {
+    transform: scaleX(1);
+}
+.tab:focus-visible {
+    outline: 2px solid rgba(0, 0, 0, 1);
+    outline-offset: -2px;
+}
+@media (hover: hover) and (pointer: fine) {
+    /* figma me "Annual reports" gray tha = hover state */
+    .tab:not(.tabActive):hover {
+        color: rgba(107, 114, 128, 1);
+    }
+}
+
+/* ---------- Panel ---------- */
+.panel {
+    animation: panelIn 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes panelIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* ---------- Heading + subtitle ---------- */
+.head {
+    margin-top: clamp(1.5rem, 2.1vw, 2.25rem);
+}
+
+.title {
+    font-family: "interregular";
+    font-weight: 400;
+    font-size: clamp(2rem, 2.778vw, 3rem); /* 48px */
+    line-height: 140%;
+    letter-spacing: 0;
+    color: rgba(0, 0, 0, 1);
+}
+
+.subtitle {
+    margin-top: clamp(0.25rem, 0.64vw, 0.6875rem); /* title bottom 67 -> 78 */
+    max-width: 93.75rem; /* 1500px */
+    font-family: "interregular";
+    font-weight: 400;
+    font-size: clamp(1.0625rem, 0.8rem + 0.6vw, 1.5rem); /* 24px */
+    line-height: 140%;
+    letter-spacing: 0;
+    color: rgba(107, 114, 128, 1);
+}
+
+/* ---------- Path / Breadcrumb ---------- */
+.pathBar {
+    margin-top: clamp(1rem, 1.4vw, 1.5rem);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.375rem;
+}
+
+.pathSegment {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+}
+
+.pathSep {
+    color: rgba(107, 114, 128, 1);
+    font-size: 0.95rem;
+}
+
+.pathBtn {
+    background: none;
+    border: 0;
+    padding: 0.15rem 0.25rem;
+    cursor: pointer;
+    font-family: "interregular";
+    font-size: clamp(0.9rem, 0.78rem + 0.3vw, 1.125rem);
+    line-height: 140%;
+    color: rgba(107, 114, 128, 1);
+    transition: color 0.25s ease;
+}
+
+.pathBtn:hover {
+    color: rgba(237, 56, 56, 1);
+}
+
+.pathCurrent {
+    font-family: "intermedium";
+    font-weight: 500;
+    color: rgba(0, 0, 0, 1);
+}
+
+/* ---------- Notice ---------- */
+.notice {
+    margin-top: clamp(1.25rem, 2.2vw, 2.375rem); /* subtitle bottom 112 -> 150 */
+    display: flex;
+    align-items: center;
+    min-height: clamp(3.5rem, 4.05vw, 4.375rem); /* 70px */
+    padding: 0.75rem clamp(1rem, 1.39vw, 1.5rem); /* left 24 */
+    border-radius: 0.5rem; /* radius/md */
+    background-color: rgba(249, 250, 251, 1);
+    font-family: "interregular";
+    font-weight: 400;
+    font-size: clamp(0.9375rem, 0.75rem + 0.45vw, 1.3125rem); /* 21px */
+    line-height: 140%;
+    letter-spacing: 0;
+    color: rgba(107, 114, 128, 1);
+}
+
+/* ---------- Groups (accordion cards) ---------- */
+.groups {
+    margin-top: clamp(1.5rem, 2.3vw, 2.5rem); /* notice bottom 220 -> 260 */
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1rem, 1.39vw, 1.5rem); /* 24px */
+}
+
+.group {
+    --gutter: clamp(1rem, 1.39vw, 1.5rem); /* card ka andar ka side padding: 24px */
+    --indent: clamp(2.5rem, 3.125vw, 3.375rem); /* icon column: title/rows left 78px */
+    --right: clamp(0.5rem, 5.8vw, 6.25rem); /* count / status ke right me jagah */
+    border: 1px solid var(--border-default, rgba(215, 215, 215, 1));
+    border-radius: 1rem; /* radius/lg */
+    background-color: rgba(255, 255, 255, 1);
+    overflow: hidden;
+}
+
+.groupHead {
+    width: calc(100% - var(--gutter) * 2);
+    margin-inline: var(--gutter);
+    min-height: clamp(4.5rem, 5.32vw, 5.75rem); /* 92px */
+    display: grid;
+    grid-template-columns: var(--indent) minmax(0, 1fr) auto;
+    align-items: center;
+    background: none;
+    border: 0;
+    border-bottom: 1px solid rgba(229, 231, 235, 1);
+    cursor: pointer;
+    text-align: left;
+    color: rgba(0, 0, 0, 1);
+}
+.groupHead:focus-visible {
+    outline: 2px solid rgba(0, 0, 0, 1);
+    outline-offset: 2px;
+}
+
+/* minus / plus icon: horizontal bar + vertical bar (open pe vertical gayab) */
+.icon {
+    position: relative;
+    width: 0.875rem;
+    height: 0.875rem;
+    margin-left: 0.4rem;
+    color: rgba(107, 114, 128, 1);
+}
+.icon::before,
+.icon::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    margin-top: -1px;
+    background-color: currentColor;
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.icon::after {
+    transform: rotate(90deg);
+}
+.iconOpen::after {
+    transform: rotate(0deg);
+}
+
+.groupTitle {
+    font-family: "intermedium";
+    font-weight: 500;
+    font-size: clamp(1.25rem, 0.95rem + 0.7vw, 1.6875rem); /* 27px */
+    line-height: 140%;
+    letter-spacing: 0;
+    color: rgba(0, 0, 0, 1);
+}
+
+.count {
+    margin-right: var(--right);
+    font-family: "interregular";
+    font-weight: 400;
+    font-size: clamp(0.875rem, 0.7rem + 0.4vw, 1.25rem); /* 20px */
+    line-height: 140%;
+    letter-spacing: 0;
+    color: rgba(107, 114, 128, 1);
+    white-space: nowrap;
+}
+
+/* ---------- Collapsible body ---------- */
+.body {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.6s cubic-bezier(0.77, 0, 0.18, 1);
+}
+.bodyOpen {
+    grid-template-rows: 1fr;
+}
+.rows {
+    list-style: none;
+    margin: 0 var(--gutter) 0 calc(var(--gutter) + var(--indent));
+    padding: 0;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.rowItem + .rowItem {
+    border-top: 1px solid rgba(229, 231, 235, 1);
+}
+
+.row {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: clamp(0.875rem, 1.39vw, 1.5rem); /* badge -> text 24px */
+    min-height: clamp(5rem, 6.48vw, 7rem); /* 112px */
+    padding-block: 0.875rem;
+    color: inherit;
+    text-decoration: none;
+}
+a.row {
+    cursor: pointer;
+}
+a.row:focus-visible {
+    outline: 2px solid rgba(0, 0, 0, 1);
+    outline-offset: -2px;
+}
+
+.folderRowBtn {
+    width: 100%;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    text-align: left;
+}
+
+.badge {
+    display: grid;
+    place-items: center;
+    width: clamp(2.75rem, 3.36vw, 3.625rem); /* 58px */
+    height: clamp(2.5rem, 2.78vw, 3rem); /* 48px */
+    border-radius: 0.25rem;
+    background-color: rgba(249, 250, 251, 1);
+    font-family: "intersemibold", "intermedium", "interregular";
+    font-weight: 600;
+    font-size: clamp(0.75rem, 0.92vw, 1rem); /* 16px */
+    line-height: 140%;
+    letter-spacing: 0;
+    color: rgba(107, 114, 128, 1);
+}
+
+.rowText {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.rowTitle {
+    font-family: "interregular";
+    font-weight: 400;
+    font-size: clamp(1.0625rem, 0.85rem + 0.55vw, 1.5625rem); /* 25px */
+    line-height: 140%;
+    letter-spacing: 0;
+    color: rgba(0, 0, 0, 1);
+    transition: color 0.3s ease;
+}
+
+.rowMeta {
+    font-family: "interregular";
+    font-weight: 400;
+    font-size: clamp(0.8125rem, 0.7rem + 0.3vw, 1.125rem);
+    line-height: 140%;
+    letter-spacing: 0;
+    color: rgba(107, 114, 128, 1);
+}
+
+.status {
+    margin-right: calc(var(--right) + 0.0625rem);
+    font-family: "interregular";
+    font-weight: 400;
+    font-size: clamp(0.875rem, 0.7rem + 0.4vw, 1.25rem); /* 20px */
+    line-height: 140%;
+    letter-spacing: 0;
+    color: rgba(107, 114, 128, 1);
+    white-space: nowrap;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    a.row:hover .rowTitle,
+    .folderRowBtn:hover .rowTitle {
+        color: rgba(237, 56, 56, 1);
+    }
+}
+
+/* ---------- Empty ---------- */
+.empty {
+    margin-top: clamp(2rem, 3vw, 3.25rem);
+    font-family: "interregular";
+    font-weight: 400;
+    font-size: clamp(1.0625rem, 0.8rem + 0.6vw, 1.5rem);
+    line-height: 140%;
+    color: rgba(107, 114, 128, 1);
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+/* ---------- Tablet portrait: 900px tak ---------- */
+@media (max-width: 900px) {
+    .group {
+        border-radius: 0.75rem;
+    }
+    /* count title ke neeche chala jata hai, row me status hide */
+    .groupHead {
+        grid-template-columns: var(--indent) minmax(0, 1fr);
+        row-gap: 0;
+        padding-block: 0.75rem;
+    }
+    .count {
+        grid-column: 2;
+        margin-right: 0;
+    }
+    .status {
+        display: none;
+    }
+    .row {
+        grid-template-columns: auto minmax(0, 1fr);
+    }
+}
+
+/* ---------- Mobile: 560px tak ---------- */
+@media (max-width: 560px) {
+    .group {
+        --indent: 2rem;
+        --gutter: 0.75rem;
+    }
+    .icon {
+        margin-left: 0.2rem;
+        width: 0.75rem;
+        height: 0.75rem;
+    }
+    .title {
+        font-size: clamp(1.75rem, 8vw, 2.25rem);
+    }
+}
+
+/* ---------- Reduced motion: sab seedha visible ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .panel {
+        animation: none;
+    }
+    .body,
+    .tab::after,
+    .icon::before,
+    .icon::after,
+    .rowTitle,
+    .pathBtn {
+        transition: none;
+    }
+}

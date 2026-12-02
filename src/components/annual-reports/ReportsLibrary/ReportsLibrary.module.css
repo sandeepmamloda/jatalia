@@ -1,6 +1,6 @@
 .section {
     width: 100%;
-    background-color: rgba(255, 255, 255, 1);
+    /* background-color: rgba(255, 255, 255, 1); */
     color: rgba(16, 47, 40, 1);
 }
 
@@ -82,7 +82,8 @@
     padding: clamp(1.25rem, 1.5vw, 1.625rem) clamp(1.25rem, 1.85vw, 2rem)
         clamp(1.5rem, 2.4vw, 2.5625rem); /* top 26, left 32, bottom ~41 */
     border-radius: 1.5rem; /* radius/2xl */
-    background-color: rgba(219, 239, 156, 1);
+    /* background-color: rgba(219, 239, 156, 1); */
+    background-color:rgba(237, 56, 56, 1);
     color: rgba(16, 47, 40, 1);
     display: flex;
     flex-direction: column;
@@ -96,7 +97,7 @@
     font-size: clamp(2rem, 2.55vw, 2.75rem); /* 44px */
     line-height: 145%;
     letter-spacing: 0;
-    color: rgba(16, 47, 40, 1);
+    color: rgba(255, 255, 255, 1);
 }
 .brandSub {
     margin: 0;
@@ -106,7 +107,7 @@
     line-height: 145%;
     letter-spacing: 0;
     text-transform: uppercase;
-    color: rgba(16, 47, 40, 1);
+    color: rgba(255, 255, 255, 1);
 }
 
 .year {
@@ -117,7 +118,7 @@
     font-size: clamp(4.25rem, 6.366vw, 6.875rem); /* 110px */
     line-height: 105%;
     letter-spacing: -0.05em;
-    color: rgba(16, 47, 40, 1);
+    color: rgba(255, 255, 255, 1);
 }
 
 .panelLabel {
@@ -128,7 +129,7 @@
     line-height: 145%;
     letter-spacing: 0;
     text-transform: uppercase;
-    color: rgba(16, 47, 40, 1);
+    color: rgba(255, 255, 255, 1);
 }
 
 /* ---------- Details (right) ---------- */
@@ -159,8 +160,18 @@
     letter-spacing: 0;
     color: rgba(16, 47, 40, 1);
 }
-.cardTitleLine {
-    display: block;
+
+/* Title link: design bilkul same, sirf link ka default look reset */
+.cardTitleLink {
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-decoration: none;
+}
+.cardTitleLink:focus-visible {
+    outline: 2px solid rgba(16, 47, 40, 1);
+    outline-offset: 4px;
+    border-radius: 0.25rem;
 }
 
 .cardText {
@@ -184,48 +195,58 @@
     isolation: isolate;
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem; /* 8px */
-    padding: 1rem 1.5rem; /* space/4, space/6 */
-    border-radius: 1.875rem; /* 30px */
-    background-color: rgba(16, 47, 40, 1);
+    gap: 0.5rem;
+    padding: 1rem 1.5rem;
+    border-radius: 1.875rem;
+    background-color: rgba(26, 53, 182, 1);
     color: rgba(255, 255, 255, 1);
-    font-family: "intersemibold";
-    font-weight: 600;
+    font-family: "intermedium";
+    font-weight: 500;
     font-size: 1rem;
-    line-height: 100%;
+    line-height: 120%;
     letter-spacing: 0;
     text-decoration: none;
     white-space: nowrap;
+    will-change: transform;
     transition: color 0.4s ease;
 }
-/* hover pe lime fill neeche se uthta hai (curved top) */
+
+/* White fill: bottom to top */
 .cta::before {
     content: "";
     position: absolute;
     inset: 0;
     z-index: -1;
-    background-color: rgba(219, 239, 156, 1);
+    background-color: rgba(245, 245, 245, 1);
     border-radius: 50% 50% 0 0 / 100% 100% 0 0;
     transform: translateY(101%);
     transition:
         transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
         border-radius 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
+
 .cta:hover,
 .cta:focus-visible {
-    color: rgba(16, 47, 40, 1);
+    color: rgba(0, 0, 0, 1);
 }
+
 .cta:hover::before,
 .cta:focus-visible::before {
     transform: translateY(0);
     border-radius: 0;
 }
+
 .cta:focus-visible {
-    outline: 2px solid rgba(16, 47, 40, 1);
-    outline-offset: 3px;
+    outline: 2px solid rgba(26, 53, 182, 1);
+    outline-offset: 4px;
 }
 
-/* arrow swap: purana bahar, naya andar */
+/* Button text */
+.cta span {
+    position: relative;
+}
+
+/* Arrow swap animation */
 .arrow {
     position: relative;
     width: 0.75rem;
@@ -233,19 +254,23 @@
     display: grid;
     overflow: hidden;
 }
+
 .arrowOut,
 .arrowIn {
     grid-area: 1 / 1;
     display: flex;
     transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
+
 .arrowIn {
     transform: translate(-130%, 130%);
 }
+
 .cta:hover .arrowOut,
 .cta:focus-visible .arrowOut {
     transform: translate(130%, -130%);
 }
+
 .cta:hover .arrowIn,
 .cta:focus-visible .arrowIn {
     transform: translate(0, 0);

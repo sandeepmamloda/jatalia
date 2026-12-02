@@ -1,7 +1,7 @@
 .section {
     width: 100%;
-    background-color: rgba(255, 255, 255, 1);
-    color: rgba(16, 47, 40, 1);
+    /* background-color: rgba(255, 255, 255, 1); */
+    color: rgba(0, 0, 0, 1);
 }
 
 /* 84px side padding (1728px canvas pe), max-width hero jaisi.
@@ -44,7 +44,7 @@
         clamp(2.5rem, 4.4vw, 4.75rem);
     border-radius: 1.5rem;
     background-color: rgba(249, 250, 251, 1);
-    color: rgba(16, 47, 40, 1);
+    color: rgba(0, 0 ,0, 1);
 }
 
 .tocLabel {
@@ -55,7 +55,7 @@
     line-height: 145%;
     letter-spacing: 0;
     text-transform: uppercase;
-    color: rgba(16, 47, 40, 1);
+    color: rgba(0, 0 ,0, 1);
 }
 
 .tocList {
@@ -87,6 +87,8 @@
 .tocActive,
 .tocActive:hover {
     background-color: rgba(219, 239, 156, 1);
+    background-color:#ed3838;
+    color:rgba(255, 255, 255, 1);
 }
 .tocLink:focus-visible {
     outline: 2px solid rgba(16, 47, 40, 1);
@@ -101,7 +103,7 @@
     line-height: 145%;
     letter-spacing: 0;
     text-transform: uppercase;
-    color: rgba(16, 47, 40, 1);
+    color: rgba(0, 0, 0, 1);
 }
 
 /* ---------- Lime help card ---------- */
@@ -109,8 +111,7 @@
     padding: clamp(1.25rem, 1.6vw, 1.75rem) clamp(1.25rem, 1.5vw, 1.625rem)
         clamp(1.5rem, 2.3vw, 2.5rem);
     border-radius: 1.5rem;
-    background-color: rgba(219, 239, 156, 1);
-    color: rgba(16, 47, 40, 1);
+    background-color:#ed3838;
 }
 
 .helpLabel {
@@ -121,7 +122,8 @@
     line-height: 145%;
     letter-spacing: 0;
     text-transform: uppercase;
-    color: rgba(16, 47, 40, 1);
+    /* color: rgba(16, 47, 40, 1); */
+    color: rgba(255, 255, 255, 1);
 }
 
 .helpValue {
@@ -134,7 +136,8 @@
     font-size: clamp(1.125rem, 1.27vw, 1.375rem); /* 22px */
     line-height: 145%;
     letter-spacing: 0;
-    color: rgba(16, 47, 40, 1);
+    /* color: rgba(16, 47, 40, 1); */
+    color: rgba(255, 255, 255, 1);
     text-decoration: none;
     word-break: break-word;
 }
@@ -190,7 +193,8 @@
     font-size: clamp(0.9375rem, 1.04vw, 1.125rem); /* 18px */
     line-height: 145%;
     letter-spacing: 0;
-    color: rgba(16, 47, 40, 1);
+    /* color: rgba(16, 47, 40, 1); */
+    color: rgba(255, 255, 255, 1);
 }
 .helpLine {
     display: block;

@@ -7,36 +7,45 @@ export default function Home() {
     <>
       <main>
 
+        
         <Hero
           video={{
             src: "/videos/hero.mp4",
             poster: "/images/home/hero-poster.jpg",
           }}
-          eyebrow="About Jatalia Global Ventures Limited"
-          title={{ white: "Our story.", lime: "New possibilities." }}
+          eyebrow="Contact Jatalia"
+          title={{
+            white: "The next chapter starts",
+            lime: "with a conversation.",
+          }}
           description={[
-            "From our beginnings in 1987 to a diversified trading business.",
-            "Explore the journey of Jatalia Global Ventures Limited.",
+            "Reach Jatalia Global Ventures Limited for company and shareholder enquiries.",
           ]}
-          cta={{ label: "Explore our story  ↓", href: "/approach" }}
-          explore={{ label: "Explore About Us ↓", href: "#share" }}
+          cta={{
+            label: "Get in touch",
+            href: "/approach",
+          }}
+          explore={{
+            label: "Explore Contact Us",
+            href: "#share",
+          }}
           stat={{
-            number: "1987",
-            label: "Where It Began",
-            heading: ["A business shaped", "by change."],
+            number: "Delhi",
+            label: "Company & Investor Enquiries",
+            heading: ["Find our contact details below."],
+          }}
+          ticker={{
+            tagline: "Patient Capital. Enduring Partnerships.",
+            sectors: [
+              "Logistics & trade",
+              "Industrials",
+              "Infrastructure",
+              "Real assets",
+            ],
+            speed: 40,
           }}
         />
 
-        <SectorTicker
-          tagline="Jatalia Global Ventures Limited"
-          sectors={[
-            "Company",
-            "People",
-            "CIRP",
-            "Annual reports",
-          ]}
-          speed={40}
-        />
         
         <GetInTouch/>
       </main>

@@ -14,8 +14,8 @@ const EYEBROW = "01 / Get in Touch";
 const titleLines = ["A conversation", "starts here."];
 
 const introLines = [
-  "Send us a message, or contact the",
-  "company using the details below.",
+  "Send a message or use the confirmed",
+  "company contact details below.",
 ];
 
 const FORM_TITLE = "Send a message";
@@ -23,15 +23,13 @@ const FORM_TITLE = "Send a message";
 const OFFICE = {
   label: "Registered Office",
   addressLines: [
-    "500, 5th Floor, ITL Twin Tower,",
-    "Netaji Subhash Place, Pitampura,",
-    "Delhi 110034",
+    "[Confirm registered office address]",
   ],
-  cin: "CIN: L74999DL1991PLCO45678",
+  cin: "CIN: [Confirm CIN]",
 };
 
-const EMAIL = "info@jatalia.in";
-const MOBILE = "9911149069";
+const EMAIL = "[Confirm company email]";
+const MOBILE = "[Confirm telephone]";
 
 /* Form submit yahan POST hota hai (app/api/contact/route.js banana padega) */
 const ENDPOINT = "/api/contact";
@@ -314,7 +312,7 @@ const GetInTouch = function () {
                   className={`${styles.label} ${styles.labelLarge}`}
                   htmlFor="contact-message"
                 >
-                  Your message (optional)
+                  Your message
                 </label>
                 <textarea
                   id="contact-message"

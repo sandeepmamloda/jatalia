@@ -1,6 +1,6 @@
 .section {
     width: 100%;
-    background-color: rgba(16, 47, 40, 1);
+    /* background-color: rgba(16, 47, 40, 1); */
     color: rgba(255, 255, 255, 1);
 }
 
@@ -19,7 +19,7 @@
     line-height: 140%;
     letter-spacing: 0;
     text-transform: uppercase;
-    color: rgba(219, 239, 156, 1);
+    color: rgba(26, 53, 182, 1);
     /* GSAP reveal se pehle hidden (SSR flash nahi hoga) */
     opacity: 0;
     transform: translateY(1.25rem);
@@ -41,7 +41,7 @@
     font-size: clamp(2.25rem, 4.57vw, 4.9375rem);
     line-height: 105%;
     letter-spacing: -0.05em;
-    color: rgba(255, 255, 255, 1);
+    color: rgba(0, 0, 0, 1);
 }
 /* line mask reveal */
 .title .line {
@@ -69,7 +69,7 @@
     font-size: clamp(1.0625rem, 0.7rem + 0.75vw, 1.5rem);
     line-height: 140%;
     letter-spacing: 0;
-    color: rgba(255, 255, 255, 1);
+    color: rgba(0, 0, 0, 1);
     opacity: 0;
     transform: translateY(1.875rem);
     filter: blur(0.5rem);
@@ -91,8 +91,8 @@
     gap: 0.5rem;
     padding: 1rem 1.5rem;
     border-radius: 1.875rem;
-    background-color: rgba(219, 239, 156, 1);
-    color: rgba(16, 47, 40, 1);
+    background-color: rgba(26, 53, 182, 1);
+    color: rgba(255, 255, 255, 1);
     font-family: "intermedium";
     font-weight: 500;
     font-size: 1rem;
@@ -106,17 +106,21 @@
     position: absolute;
     inset: 0;
     z-index: -1;
-    background-color: rgba(255, 255, 255, 1);
+    background-color: rgba(245, 245, 245, 1);
     border-radius: 50% 50% 0 0 / 100% 100% 0 0;
     transform: translateY(101%);
     transition:
         transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
         border-radius 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
+.cta:hover {
+    color: rgba(0, 0, 0, 1);
+}
 .cta:hover::before {
     transform: translateY(0);
     border-radius: 0;
 }
+
 .ctaLabel {
     position: relative;
 }
@@ -160,8 +164,9 @@
     min-height: clamp(17rem, 19.7vw, 21.25rem);
     padding: 1.625rem 1.875rem 1.875rem;
     border-radius: 1rem;
-    background-color: rgba(26, 61, 52, 1);
-    color: rgba(255, 255, 255, 1);
+    /* NORMAL: light pink */
+    background-color: rgba(255, 201, 201, 1);
+    color: rgba(0, 0, 0, 1);
     display: flex;
     flex-direction: column;
     /* GSAP reveal se pehle poora hidden */
@@ -171,12 +176,12 @@
     transition: translate 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* lime fill: neeche se upar wipe */
+/* HOVER / ACTIVE fill: red, neeche se upar wipe */
 .fill {
     position: absolute;
     inset: 0;
     z-index: 0;
-    background-color: rgba(219, 239, 156, 1);
+    background-color: rgba(237, 56, 56, 1);
     clip-path: inset(100% 0 0 0);
     transition: clip-path 0.8s cubic-bezier(0.77, 0, 0.18, 1);
     pointer-events: none;
@@ -193,7 +198,7 @@
     z-index: 0;
     background: radial-gradient(
         circle 14rem at var(--mx, 50%) var(--my, 50%),
-        rgba(219, 239, 156, 0.14),
+        rgba(237, 56, 56, 0.14),
         transparent 70%
     );
     opacity: 0;
@@ -203,7 +208,7 @@
 .cardActive::after {
     background: radial-gradient(
         circle 14rem at var(--mx, 50%) var(--my, 50%),
-        rgba(255, 255, 255, 0.4),
+        rgba(255, 255, 255, 0.25),
         transparent 70%
     );
 }
@@ -235,13 +240,14 @@
     will-change: transform;
 }
 
+/* ---------- Normal state text: sab black ---------- */
 .number {
     font-family: "intermedium";
     font-weight: 500;
     font-size: clamp(2.5rem, 3vw, 3.25rem);
     line-height: 140%;
     letter-spacing: 0;
-    color: rgba(219, 239, 156, 1);
+    color: rgba(0, 0, 0, 1);
     transition: color 0.6s ease;
 }
 .cardTitle {
@@ -251,7 +257,7 @@
     font-size: clamp(1.5rem, 1.74vw, 1.875rem);
     line-height: 140%;
     letter-spacing: 0;
-    color: rgba(255, 255, 255, 1);
+    color: rgba(0, 0, 0, 1);
     transition: color 0.6s ease;
 }
 .cardText {
@@ -262,17 +268,15 @@
     font-size: clamp(1rem, 0.8rem + 0.6vw, 1.25rem);
     line-height: 140%;
     letter-spacing: 0;
-    color: rgba(255, 255, 255, 1);
+    color: rgba(0, 0, 0, 1);
     transition: color 0.6s ease;
 }
 
-/* ---------- Active card (lime) ---------- */
-.cardActive .number {
-    color: rgba(16, 47, 40, 1);
-}
+/* ---------- Active / hover card (red): saare text white ---------- */
+.cardActive .number,
 .cardActive .cardTitle,
 .cardActive .cardText {
-    color: rgba(0, 0, 0, 1);
+    color: rgba(255, 255, 255, 1);
 }
 
 /* ---------- Reduced motion: sab seedha visible ---------- */

@@ -14,9 +14,9 @@ const EYEBROW = "02 / Committee Members";
 const titleLines = ["Focused committees.", "Shared responsibility."];
 
 const intro =
-  "Committee membership as published on the company’s website.";
+  "Committee composition and terms of reference are pending confirmation.";
 
-const MEMBERS = ["Mr. Anil Kumar Jain", "Mr. Ajay", "Mr. Yogender"];
+const MEMBERS = ["[Confirm chairperson and members]","",""];
 
 const committees = [
   { id: 1, title: "Audit Committee", members: MEMBERS },

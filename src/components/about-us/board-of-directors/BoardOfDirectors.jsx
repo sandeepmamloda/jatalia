@@ -11,18 +11,18 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 /* ---------- Content: yahin se edit karo ---------- */
 const EYEBROW = "01 / Board of Directors";
 
-const titleLines = ["People behind", "the business."];
+const titleLines = ["People guiding", "the next chapter."];
 
-const introLines = ["The Board of Directors of", "Jatalia Global Ventures Limited."];
+const introLines = ["The Board of Directors of Jatalia Global", "Ventures Limited"];
 
 const FEATURED_LABEL = "Board of Directors";
 
 const directors = [
-  { id: 1, nameLines: ["Mr. Anil", "Kumar Jain"], role: "Managing Director" },
-  { id: 2, nameLines: ["Mr. Ravi Sharma"], role: "Non-Executive Director" },
-  { id: 3, nameLines: ["Mr. Ajay"], role: "Non-Executive Director" },
-  { id: 4, nameLines: ["Ms. Anshu Jain"], role: "Non-Executive Director" },
-  { id: 5, nameLines: ["Mr. Yogender"], role: "Independent Director" },
+  { id: 1, nameLines: ["Mr. Baljit Singh"], role: "Managing Director" },
+  { id: 2, nameLines: ["Ms. Honey Baljit Singh"], role: "Non-Executive, Non-Independent Director" },
+  { id: 3, nameLines: ["Ms. Upveen Harpal"], role: "Non-Executive, Non-Independent Director" },
+  { id: 4, nameLines: ["Mr. Ross William Brierty"], role: "Independent Director" },
+  { id: 5, nameLines: ["Ms. Prerana S. Bokil"], role: "Independent Director" },
 ];
 
 const CLIP_HIDDEN = "inset(100% 0% 0% 0% round 2rem)";

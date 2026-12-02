@@ -14,8 +14,8 @@ const EYEBROW = "03 / EOI Documents";
 const titleLines = ["Expression of interest."];
 
 const introLines = [
-  "Published invitations and detailed",
-  "EOI documentation.",
+  "Historical invitations and EOI",
+  "documentation issued during CIRP.",
 ];
 
 /* href me apni PDF files ka path daal dena (public folder se) */

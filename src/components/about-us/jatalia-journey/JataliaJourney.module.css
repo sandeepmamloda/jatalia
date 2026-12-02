@@ -1,6 +1,6 @@
 .section {
     width: 100%;
-    background-color: rgba(16, 47, 40, 1);
+    background-color: rgba(0, 0, 0, 1);
     color: rgba(255, 255, 255, 1);
 }
 
@@ -21,7 +21,7 @@
     line-height: 145%;
     letter-spacing: 0;
     text-transform: uppercase;
-    color: rgba(219, 239, 156, 1);
+    color: rgba(255, 255, 255, 1);
 }
 
 /* ---------- Top: title left + subtitle right ---------- */
@@ -73,13 +73,13 @@
     min-height: clamp(26rem, 31.5vw, 34.0625rem); /* 545px */
     padding: clamp(1.25rem, 1.62vw, 1.75rem) clamp(1.25rem, 1.39vw, 1.5rem); /* top 28, left 24 */
     border-radius: 2rem; /* radius/2xl */
-    background-color: rgba(28, 62, 53, 1);
-    color: rgba(255, 255, 255, 1);
+    background-color: rgba(255, 201, 201, 1);
+    color: rgba(0, 0, 0, 1);
 }
 
-/* pehla card default lime (JS fill isko aage control karta hai) */
+/* pehla card default red (JS fill isko aage control karta hai) */
 .first {
-    color: rgba(16, 47, 40, 1);
+    color: rgba(255, 255, 255, 1);
 }
 .fill {
     transform: scaleY(0);
@@ -117,9 +117,9 @@
     color: inherit;
 }
 
-/* dark cards ka description thoda soft white */
+/* pink cards ka description black */
 .card:not(.first) .cardText {
-    color: rgba(255, 255, 255, 0.85);
+    color: rgba(0, 0, 0, 1);
 }
 
 /* ---------- Footnotes ---------- */
@@ -208,7 +208,7 @@
 /* ---------- Mobile: 560px tak ---------- */
 @media (max-width: 560px) {
     .title {
-        font-size: clamp(2.25rem, 11vw, 3.25rem);
+        font-size: clamp(2.25rem, 11vw, 3rem);
         line-height: 105%;
     }
     .year {

@@ -53,8 +53,8 @@ const DEFAULT_SECTIONS = [
 ];
 
 const DEFAULT_HELP = {
-  label: "Privacy questions?",
-  value: "info@jatalia.in",
+  label: "Privacy Questions?",
+  value: "[Confirm privacy contact email]",
   href: "mailto:info@jatalia.in",
   text: ["Company contact details", "are listed below."],
 };
@@ -97,7 +97,7 @@ const PRE_CSS =
 const PolicyDetails = function ({
   id,
   tocLabel = "In this policy",
-  status = "Draft / not yet approved",
+  status = "Draft / Not Yet Approved",
   help = DEFAULT_HELP,
   sections = DEFAULT_SECTIONS,
 }) {

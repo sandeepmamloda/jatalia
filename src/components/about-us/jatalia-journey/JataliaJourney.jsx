@@ -61,10 +61,9 @@ const footnotes = [
 const CLIP_HIDDEN = "inset(100% 0% 0% 0% round 2rem)";
 const CLIP_FULL = "inset(0% 0% 0% 0% round 2rem)";
 
-// hover pe text colors (active = lime card, baaki = dark card)
-const DARK = "rgba(16, 47, 40, 1)";
-const LIGHT = "rgba(255, 255, 255, 1)";
-const LIGHT_DIM = "rgba(255, 255, 255, 0.85)";
+// hover pe text colors (active = red card -> white text, baaki = pink card -> black text)
+const ACTIVE_TEXT = "rgba(255, 255, 255, 1)";
+const IDLE_TEXT = "rgba(0, 0, 0, 1)";
 
 /* ---------- Sab kuch JSX ke andar: koi CSS file change nahi ---------- */
 
@@ -77,12 +76,12 @@ const MASK = {
 };
 const MASK_INNER = { display: "block", transformOrigin: "left bottom" };
 
-// Card hover fill (lime) ke liye
+// Card hover fill (red) ke liye
 const CARD_STYLE = { position: "relative", overflow: "hidden" };
 const FILL_STYLE = {
   position: "absolute",
   inset: 0,
-  background: "rgba(219, 239, 156, 1)",
+  background: "rgba(237, 56, 56, 1)",
   transformOrigin: "bottom",
   pointerEvents: "none",
 };
@@ -106,7 +105,7 @@ const JataliaJourney = function () {
         return root.current.querySelector(sel);
       };
 
-      // Fill ki starting state: pehla card lime, baaki band
+      // Fill ki starting state: pehla card red, baaki band
       q('[data-anim="card"]').forEach(function (card, i) {
         gsap.set(card.querySelector('[data-anim="cfill"]'), { scaleY: i === 0 ? 1 : 0 });
       });
@@ -213,7 +212,7 @@ const JataliaJourney = function () {
 
       /* =====================================================
          C. Hover (sirf mouse wale devices):
-            jis card pe hover, wahan lime fill; mouse bahar to wapas 1987
+            jis card pe hover, wahan red fill; mouse bahar to wapas 1987
          ===================================================== */
       mm.add(
         "(prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine)",
@@ -233,12 +232,12 @@ const JataliaJourney = function () {
                 overwrite: "auto",
               });
               gsap.to(cq('[data-anim="cyear"], [data-anim="ctitle"]'), {
-                color: on ? DARK : LIGHT,
+                color: on ? ACTIVE_TEXT : IDLE_TEXT,
                 duration: 0.4,
                 overwrite: "auto",
               });
               gsap.to(cq('[data-anim="cdesc"]'), {
-                color: on ? DARK : LIGHT_DIM,
+                color: on ? ACTIVE_TEXT : IDLE_TEXT,
                 duration: 0.4,
                 overwrite: "auto",
               });

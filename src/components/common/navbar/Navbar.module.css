@@ -11,7 +11,7 @@
     pointer-events: none; /* sirf pill clickable, baaki page free */
 }
 
-/* ---------- Pill ---------- */
+/* ---------- Pill (frosted glass) ---------- */
 .bar {
     position: relative;
     width: 100%;
@@ -20,13 +20,23 @@
     margin-inline: auto;
     padding-inline: clamp(1rem, 1.7vw, 1.75rem);
     border-radius: 3.125rem; /* 50px */
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    background-color: rgba(28, 62, 53, 1);
     color: rgba(255, 255, 255, 1);
     display: flex;
     align-items: center;
+    gap: 1rem; /* brand, nav, CTA ke beech minimum gap */
     pointer-events: auto;
-    border: 1px solid  rgba(255, 255, 255, 1);
+
+    /* ---------- Glass effect ---------- */
+    background: rgba(255, 255, 255, 0.1);
+    -webkit-backdrop-filter: blur(15px);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow:
+        -1px 3px 6px 0px rgba(0, 0, 0, 0.08),
+        -3px 11px 11px 0px rgba(0, 0, 0, 0.07),
+        -7px 24px 15px 0px rgba(0, 0, 0, 0.04),
+        -13px 43px 18px 0px rgba(0, 0, 0, 0.01),
+        -20px 68px 20px 0px rgba(0, 0, 0, 0);
 }
 
 /* ---------- Brand ---------- */
@@ -40,14 +50,14 @@
     flex-shrink: 0;
 }
 .brand:focus-visible {
-    outline: 2px solid rgba(219, 239, 156, 1);
+    outline: 2px solid rgba(237, 56, 56, 1);
     outline-offset: 6px;
 }
 .wordmark {
     display: block;
     width: clamp(8rem, 12.2vw, 13.1875rem); /* 211px */
     height: auto;
-    aspect-ratio: 211 / 42;
+    aspect-ratio: 2016.5 / 681.6; /* Jatalia_Logo.svg ka ratio */
 }
 .sub {
     margin-top: 0.4rem;
@@ -62,8 +72,10 @@
 
 /* ---------- Links ---------- */
 .nav {
-    margin-left: auto;
-    margin-right: clamp(1.5rem, 8vw, 13rem); /* links aur CTA ke beech ka gap */
+    /* auto margin: links brand aur CTA ke beech center rehte hain,
+       jagah kam ho to gap apne aap kam ho jata hai */
+    margin-inline: auto;
+    flex-shrink: 0;
 }
 .links {
     list-style: none;
@@ -86,7 +98,7 @@
     text-decoration: none;
     white-space: nowrap;
 }
-/* hover pe neeche underline left se draw hoti hai */
+/* hover pe neeche red underline left se draw hoti hai */
 .link::after {
     content: "";
     position: absolute;
@@ -94,7 +106,7 @@
     right: 0;
     bottom: 0;
     height: 1px;
-    background-color: rgba(219, 239, 156, 1);
+    background-color: rgba(237, 56, 56, 1);
     transform: scaleX(0);
     transform-origin: right;
     transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
@@ -108,7 +120,7 @@
     outline: none;
 }
 
-/* ---------- CTA ---------- */
+/* ---------- CTA (red badge) ---------- */
 .cta {
     position: relative;
     overflow: hidden;
@@ -119,8 +131,8 @@
     gap: 0.5rem; /* 8px */
     padding: 1rem 1.5rem; /* space/4, space/6 */
     border-radius: 1.875rem; /* 30px */
-    background-color: rgba(219, 239, 156, 1);
-    color: rgba(16, 47, 40, 1);
+    background-color: rgba(237, 56, 56, 1);
+    color: rgba(255, 255, 255, 1);
     font-family: "intersemibold";
     font-weight: 600;
     font-size: 1rem;
@@ -129,6 +141,7 @@
     text-decoration: none;
     white-space: nowrap;
     flex-shrink: 0;
+    transition: color 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 /* hover pe white fill neeche se uthta hai (curved top) */
 .cta::before {
@@ -147,6 +160,11 @@
 .cta:focus-visible::before {
     transform: translateY(0);
     border-radius: 0;
+}
+/* white fill aane par text red ho jata hai, taaki dikhe */
+.cta:hover,
+.cta:focus-visible {
+    color: rgba(237, 56, 56, 1);
 }
 .cta:focus-visible {
     outline: 2px solid rgba(255, 255, 255, 1);
@@ -191,7 +209,7 @@
     padding: 0;
     border: 0;
     border-radius: 50%;
-    background-color: rgba(219, 239, 156, 1);
+    background-color: rgba(237, 56, 56, 1);
     cursor: pointer;
     flex-shrink: 0;
 }
@@ -205,7 +223,7 @@
     top: 50%;
     width: 1.125rem;
     height: 1.5px;
-    background-color: rgba(16, 47, 40, 1);
+    background-color: rgba(255, 255, 255, 1);
     transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .burgerLine:nth-child(1) {
@@ -229,10 +247,44 @@
    RESPONSIVE
    ========================================================= */
 
+/* ---------- Laptop: 1500px tak (1450px yahin aata hai) ---------- */
+@media (max-width: 1500px) {
+    .wordmark {
+        width: clamp(8rem, 11vw, 10.5rem);
+    }
+    .links {
+        gap: clamp(1rem, 1.7vw, 1.75rem);
+    }
+    .link {
+        font-size: 0.9375rem; /* 15px */
+    }
+    .cta {
+        padding: 0.95rem 1.35rem;
+        font-size: 0.95rem;
+    }
+}
+
 /* ---------- Small laptop: 1280px tak ---------- */
 @media (max-width: 1280px) {
-    .nav {
-        margin-right: clamp(1rem, 3vw, 2.5rem);
+    .links {
+        gap: clamp(0.875rem, 1.5vw, 1.25rem);
+    }
+}
+
+/* ---------- Chhota laptop / tablet landscape: 1100px tak ---------- */
+@media (max-width: 1100px) {
+    .sub {
+        display: none; /* "HOLDING" hide, taaki links ko jagah mile */
+    }
+    .links {
+        gap: 0.875rem;
+    }
+    .link {
+        font-size: 0.875rem; /* 14px */
+    }
+    .cta {
+        padding: 0.8rem 1.1rem;
+        font-size: 0.875rem;
     }
 }
 
@@ -251,6 +303,12 @@
         display: block;
     }
 
+    /* mobile panel ke andar wala CTA wapas normal size */
+    .panel .cta {
+        padding: 1rem 1.5rem;
+        font-size: 1rem;
+    }
+
     .panel {
         display: flex;
         flex-direction: column;
@@ -262,8 +320,10 @@
         right: 0;
         padding: 1.5rem 1.5rem 1.75rem;
         border-radius: 2rem;
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        background-color: rgba(28, 62, 53, 1);
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        background-color: rgba(20, 40, 36, 0.85);
+        -webkit-backdrop-filter: blur(15px);
+        backdrop-filter: blur(15px);
         opacity: 0;
         visibility: hidden;
         transform: translateY(-0.75rem);
@@ -302,7 +362,7 @@
     }
     .panelLink:hover,
     .panelLink:focus-visible {
-        color: rgba(219, 239, 156, 1);
+        color: rgba(237, 56, 56, 1);
         outline: none;
     }
 }
@@ -320,6 +380,7 @@
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
     .link::after,
+    .cta,
     .cta::before,
     .arrowOut,
     .arrowIn,

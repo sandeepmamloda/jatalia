@@ -1,6 +1,6 @@
 .section {
     width: 100%;
-    background-color: rgba(255, 255, 255, 1);
+    /* background-color: rgba(255, 255, 255, 1); */
     /* 1728px canvas pe left/right 84px, top ~88px, bottom ~67px */
     padding: clamp(3rem, 5.1vw, 5.5rem) clamp(1rem, 4.86vw, 5.25rem) clamp(2.5rem, 3.9vw, 4.1875rem);
 }

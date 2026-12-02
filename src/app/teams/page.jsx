@@ -8,27 +8,51 @@ export default function Home() {
     <>
       <main>
 
-        <Hero
-          video={{
-            src: "/videos/hero.mp4",
-            poster: "/images/home/hero-poster.jpg",
-          }}
-          eyebrow="Board of Directors & Committees"
-          title={{ white: "Our people.", lime: "Shared direction." }}
-          description={[
-            "Meet the Board of Directors and the committees of",
-            "Jatalia Global Ventures Limited.",
-          ]}
-          cta={{ label: "Meet the board  ↓", href: "/approach" }}
-          explore={{ label: "EXPLORE TEAMS     ", href: "#share" }}
-          stat={{
-            number: "05",
-            label: "Board of Directors",
-            heading: ["People behind", "the business."],
-          }}
-        />
+        
+      <Hero
+        video={{
+          src: "/videos/hero.mp4",
+          poster: "/images/home/hero-poster.jpg",
+        }}
+        eyebrow="Board of Directors & Committees"
+        title={{
+          white: "Experienced hands.",
+          lime: "Independent minds.",
+        }}
+        description={[
+          "A reconstituted Board and management team following the NCLT order dated",
+          "09.07.2026.",
+        ]}
+        cta={{
+          label: "Meet the board",
+          href: "/approach",
+        }}
+        explore={{
+          label: "Explore Teams",
+          href: "#share",
+        }}
+        stat={{
+          number: "05",
+          label: "Board of Directors",
+          heading: [
+            "People behind",
+            "the business.",
+          ],
+        }}
+        ticker={{
+          tagline: "PATIENT CAPITAL. ENDURING PARTNERSHIPS.",
+          sectors: [
+            "Logistics & trade",
+            "Industrials",
+            "Infrastructure",
+            "Real assets",
+          ],
+          speed: 40,
+        }}
+      />
 
-        <SectorTicker
+
+        {/* <SectorTicker
           tagline="Jatalia Global Ventures Limited"
           sectors={[
             "Company",
@@ -37,10 +61,10 @@ export default function Home() {
             "Annual reports",
           ]}
           speed={40}
-        />
+        /> */}
 
         <BoardOfDirectors/>
-        <CommitteeMembers/>
+        {/* <CommitteeMembers/> */}
       </main>
     </>
   );
