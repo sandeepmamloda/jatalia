@@ -42,7 +42,7 @@ const Stewardship = function () {
             <br className={styles.br} /> guide how we think, partner and grow.
           </p>
 
-          <Link href="/commitment" className={styles.cta}>
+          <Link href="/about-us" className={styles.cta}>
             <span>Our commitment</span>
             <ArrowUpRight />
           </Link>

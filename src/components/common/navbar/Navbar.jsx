@@ -17,8 +17,8 @@ const LINKS = [
   { label: "Teams", href: "/teams" },
   { label: "Contact Us", href: "/contact-us" },
   { label: "C I R P", href: "/cirp" },
-  { label: "Annual Report", href: "/annual-reports" },
-  { label: "Privacy Policy", href: "/privacy-policy" },
+  { label: "Investor relations", href: "/investor-relations" },
+  // { label: "Privacy Policy", href: "/privacy-policy" },
 ];
 
 const CTA = { label: "Investor Desk", href: "/contact-us" };

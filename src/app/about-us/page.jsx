@@ -51,7 +51,7 @@ export default function Home() {
              "Jatalia Global Ventures Limited begins its next chapter under an NCLT",
              "approved Resolution Plan and a new Board.",
            ]}
-           cta={{ label: "Explore our story", href: "/approach" }}
+           cta={{ label: "Discover our journey", href: "/approach" }}
            explore={{ label: "Explore About Us", href: "#share" }}
            stat={{
              number: "1987",

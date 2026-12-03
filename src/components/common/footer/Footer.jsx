@@ -157,22 +157,28 @@ const FooterWordmark = ({ className }) => (
   </svg>
 );
 
-const TITLE_WORDS = ["Let’s", "build", "what’s","next."];
+const TITLE_WORDS = ["Let’s", "build", "what’s", "next."];
 
+/* DESKTOP: Explore column me ye saari 8 links dikhti hain.
+   MOBILE: mobileMore: true wali links Explore se hide hoti hain aur
+   "More" column me dikhti hain (pehle ki tarah 2 columns: 4 + 4) */
 const EXPLORE_LINKS = [
+  { label: "Home", href: "/" },
   { label: "About Us", href: "/about-us" },
-  { label: "Leadership", href: "/teams" },
-  { label: "CIRP Archive", href: "/cirp" },
-  { label: "Annual Reports", href: "/annual-reports" },
+  { label: "Teams", href: "/teams" },
+  { label: "Contact Us", href: "/contact-us" },
+  { label: "CIRP", href: "/cirp", mobileMore: true },
+  { label: "investor relations", href: "/investor-relations", mobileMore: true },
+  { label: "Privacy Policy", href: "/privacy-policy", mobileMore: true },
+  {
+    label: "Terms and Conditions",
+    href: "/terms-and-conditions",
+    mobileMore: true,
+  },
 ];
 
 /* SIRF MOBILE (≤560px) pe dikhta hai. Desktop/tablet pe ye column hidden rehta hai */
-const MORE_LINKS = [
-  { label: "Home", href: "/" },
-  { label: "Teams", href: "/teams" },
-  { label: "Contact Us", href: "/contact-us" },
-  { label: "Privacy Policy", href: "/privacy-policy" },
-];
+const MORE_LINKS = EXPLORE_LINKS.filter((item) => item.mobileMore);
 
 /* mailto: aur tel: normal <a> se chalte hain, internal pages ke liye next/link
    desktopOnly: true  -> mobile pe hide (wo link mobile pe "More" column mein hai) */
@@ -245,7 +251,7 @@ const Footer = function () {
             <p className={styles.tagline}>
               <span className={styles.lineMask}>
                 <span className={styles.line} style={{ "--i": 0 }}>
-                  Norfolk Global Ventures Limited
+                  Jatalia Global Ventures Limited
                 </span>
               </span>
               <span className={styles.lineMask}>
@@ -261,7 +267,10 @@ const Footer = function () {
               <p className={styles.columnTitle}>Explore</p>
               <ul className={styles.list}>
                 {EXPLORE_LINKS.map((item) => (
-                  <li key={item.label}>
+                  <li
+                    key={item.label}
+                    className={item.mobileMore ? styles.desktopOnly : undefined}
+                  >
                     <Link href={item.href} className={styles.link}>
                       {item.label}
                     </Link>
@@ -270,7 +279,7 @@ const Footer = function () {
               </ul>
             </div>
 
-            {/* NAYA: sirf mobile pe dikhta hai */}
+            {/* sirf mobile pe dikhta hai */}
             <div
               className={`${styles.column} ${styles.mobileOnly}`}
               style={{ "--i": 1 }}
@@ -332,7 +341,7 @@ const Footer = function () {
           ref={bottomRef}
           className={`${styles.bottom} ${bottomIn ? styles.visible : ""}`}
         >
-          <p className={styles.copy}>© 2026 Norfolk Global Ventures Limited</p>
+          <p className={styles.copy}>© 2026 Jatalia Global Ventures Limited</p>
 
           <div className={styles.legal}>
             <Link href="/privacy-policy" className={styles.legalLink}>

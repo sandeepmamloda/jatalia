@@ -368,7 +368,7 @@ const WhoWeAre = function () {
             </p>
 
             <div style={CTA_WRAP} data-anim="cta" data-wwa="hide">
-              <Link href="/about" className={styles.cta} data-anim="ctabtn">
+              <Link href="/about-us" className={styles.cta} data-anim="ctabtn">
                 <span>Get to know us</span>
                 <span aria-hidden="true" style={ARROW_BOX}>
                   <span data-anim="arrowOut" style={ARROW}>
