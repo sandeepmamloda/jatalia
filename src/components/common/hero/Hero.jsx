@@ -3,6 +3,7 @@
 import { Fragment, useRef } from "react";
 import styles from "./Hero.module.css";
 import Link from "next/link";
+import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -66,11 +67,15 @@ const CARD_SHOWN = "inset(0% 0% 0% 0% round 1rem)";
 
 /*
   Props:
-  video        : { src, poster }                      (required)
+  video        : { src, poster }                      (optional, home page ke liye)
+  image        : { src, alt }                         (optional, baaki pages ke liye)
+                 NOTE: video ya image mein se kam se kam ek do.
+                 Dono diye toh video chalega.
   eyebrow      : string                               (optional)
   title        : { white, lime }                      (required)
   description  : string | string[]                    (optional)
   cta          : { label, href }                      (optional)
+                 href diya toh redirect, href nahi diya toh page thoda niche scroll hoga
   explore      : { label, href }                      (optional)
   stat         : { number, label, heading }           (optional, heading string | string[])
   ticker       : { tagline, sectors }                 (optional)
@@ -79,6 +84,7 @@ const CARD_SHOWN = "inset(0% 0% 0% 0% round 1rem)";
 */
 const HeroSection = function ({
   video,
+  image,
   eyebrow,
   title,
   description,
@@ -88,6 +94,20 @@ const HeroSection = function ({
   ticker,
 }) {
   const root = useRef(null);
+
+  /* video hai toh video, warna image */
+  const hasVideo = Boolean(video && video.src);
+  const hasImage = !hasVideo && Boolean(image && image.src);
+
+  /* href na ho toh CTA click par page thoda sa niche scroll hoga (hero ke bottom tak) */
+  const handleCtaScroll = function () {
+    const hero = root.current;
+    if (!hero) return;
+
+    const target = hero.getBoundingClientRect().bottom + window.scrollY;
+    window.scrollTo({ top: target, behavior: "smooth" });
+  };
+
   const headingLines = stat
     ? Array.isArray(stat.heading)
       ? stat.heading
@@ -107,7 +127,7 @@ const HeroSection = function ({
 
       /* =====================================================
          A. INTRO (normal appearance animation)
-            video zoom-out settle
+            video/image zoom-out settle
             eyebrow fade-up
             headline lines mask se neeche se upar
             subtitle fade-up, CTA pop, explore fade-up
@@ -127,7 +147,7 @@ const HeroSection = function ({
 
         const tl = gsap.timeline({ defaults: { ease: "power4.out" } });
 
-        // 1. video halka zoom-out settle
+        // 1. video/image halka zoom-out settle
         tl.to(q('[data-anim="media"]'), { scale: 1, duration: 1.6, ease: "power3.out" }, 0);
 
         // 2. eyebrow
@@ -270,22 +290,37 @@ const HeroSection = function ({
 
   return (
     <section ref={root} className={styles.hero} style={{ background: DARK_GREEN }}>
-      {/* background video */}
+      {/* background: video (home) ya image (baaki pages) */}
       <div style={{ position: "absolute", inset: 0, zIndex: -2 }}>
         <div className={styles.media} data-anim="media">
-          <video
-            className={styles.bg}
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="auto"
-            poster={video.poster}
-            aria-hidden="true"
-            disablePictureInPicture
-          >
-            <source src={video.src} type="video/mp4" />
-          </video>
+          {hasVideo && (
+            <video
+              className={styles.bg}
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="auto"
+              poster={video.poster}
+              aria-hidden="true"
+              disablePictureInPicture
+            >
+              <source src={video.src} type="video/mp4" />
+            </video>
+          )}
+
+          {hasImage && (
+            <Image
+              className={styles.bg}
+              src={image.src}
+              alt={image.alt || ""}
+              aria-hidden={image.alt ? undefined : "true"}
+              fill
+              priority
+              sizes="100vw"
+              quality={85}
+            />
+          )}
         </div>
         <div className={styles.overlay} />
       </div>
@@ -324,10 +359,20 @@ const HeroSection = function ({
 
             {cta && (
               <div className={styles.ctaWrap} data-anim="cta">
-                <Link href={cta.href} className={styles.cta}>
-                  <span>{cta.label}</span>
-                  <ArrowUpRight />
-                </Link>
+                {cta.href ? (
+                  <Link href={cta.href} className={styles.cta}>
+                    <span>{cta.label}</span>
+                    {/* <ArrowUpRight /> */}
+                  </Link>
+                ) : (
+                  <button
+                    type="button"
+                    className={styles.cta}
+                    onClick={handleCtaScroll}
+                  >
+                    <span>{cta.label}</span>
+                  </button>
+                )}
               </div>
             )}
 

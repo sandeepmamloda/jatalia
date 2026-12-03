@@ -23,12 +23,12 @@ const FORM_TITLE = "Send a message";
 const OFFICE = {
   label: "Registered Office",
   addressLines: [
-    "[Confirm registered office address]",
+    "Registered Office: 500, 5 th Floor, ITL Twin Tower, Netaji Subhash Place, Pitampura, North Delhi, Delhi, 110034",
   ],
   cin: "CIN: [Confirm CIN]",
 };
 
-const EMAIL = "[Confirm company email]";
+const EMAIL = "cs.compliance@norfolk.ltd";
 const MOBILE = "[Confirm telephone]";
 
 /* Form submit yahan POST hota hai (app/api/contact/route.js banana padega) */

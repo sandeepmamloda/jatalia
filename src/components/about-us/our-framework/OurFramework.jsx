@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import styles from "./OurPromoter.module.css";
+import styles from "./OurFramework.module.css";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -9,9 +9,9 @@ import { useGSAP } from "@gsap/react";
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 /* ---------- Content: yahin se edit karo ---------- */
-const EYEBROW = "03 / Our Promoter";
+const EYEBROW = "03 / OUR FRAMEWORK";
 
-const titleLines = ["Long-term ownership.", "Cross-border perspective."];
+const titleLines = ["Our approach is ", "centered on:"];
 
 const intro =
   "Norfolk Technology Services Limited is the Indian arm of Northvale Capital Partners Pte. Ltd., Singapore.";
@@ -20,17 +20,17 @@ const activities = [
   {
     id: 1,
     title: "Our promoter",
-    text: "Norfolk Technology Services Limited, Vadodara.",
+    text: "Responsible investment management",
   },
   {
     id: 2,
     title: "Capital markets heritage",
-    text: "Formerly Vadodara Stock Exchange Limited.",
+    text: "Strong corporate governance",
   },
   {
     id: 3,
     title: "International perspective",
-    text: "Group interests across India, Singapore, the UAE and Korea.",
+    text: "Commitment to shareholder interests",
   },
 ];
 
@@ -225,9 +225,9 @@ const BusinessActivities = function () {
                   </span>
                 </span>
 
-                <h3 className={styles.cardTitle} data-anim="ctitle">
+                {/* <h3 className={styles.cardTitle} data-anim="ctitle">
                   {item.title}
-                </h3>
+                </h3> */}
 
                 <p className={styles.cardText} data-anim="ctext">
                   {item.text}

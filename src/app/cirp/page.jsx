@@ -10,10 +10,10 @@ export default function Home() {
 
         
         <Hero
-          video={{
-            src: "/videos/hero.mp4",
-            poster: "/images/home/hero-poster.jpg",
-          }}
+          image={{
+             src: "/images/hero.jpg",
+             alt: "Jatalia Global Ventures Limited",
+           }}
           eyebrow="Corporate Insolvency Resolution Process"
           title={{
             white: "CIRP.",
@@ -24,12 +24,12 @@ export default function Home() {
             "insolvency resolution process.",
           ]}
           cta={{
-            label: "Browse archive",
-            href: "/browse-documents",
+            label: "Browse archive ↓",
+            // href: "/browse-documents",
           }}
           explore={{
             label: "EXPLORE CIRP",
-            href: "#share",
+            // href: "#share",
           }}
           stat={{
             number: "11",

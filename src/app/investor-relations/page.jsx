@@ -43,9 +43,9 @@ export default function Home() {
 
 
          <Hero
-           video={{
-             src: "/videos/hero.mp4",
-             poster: "/images/home/hero-poster.jpg",
+           image={{
+             src: "/images/hero.jpg",
+             alt: "Jatalia Global Ventures Limited",
            }}
            eyebrow="Jatalia Global Ventures Limited"
            title={{
@@ -57,12 +57,12 @@ export default function Home() {
              "mited.",
            ]}
            cta={{
-             label: "View annual report",
-             href: "/approach",
+             label: "View annual report  ↓",
+            //  href: "/approach",
            }}
            explore={{
              label: "Explore Investor Resources",
-             href: "#share",
+            //  href: "#share",
            }}
            stat={{
              number: "2024",

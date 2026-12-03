@@ -10,10 +10,10 @@ export default function Home() {
 
         
       <Hero
-        video={{
-          src: "/videos/hero.mp4",
-          poster: "/images/home/hero-poster.jpg",
-        }}
+        image={{
+             src: "/images/hero.jpg",
+             alt: "Jatalia Global Ventures Limited",
+           }}
         eyebrow="Board of Directors & Committees"
         title={{
           white: "Experienced hands.",
@@ -24,12 +24,12 @@ export default function Home() {
           "09.07.2026.",
         ]}
         cta={{
-          label: "Meet the board",
-          href: "/approach",
+          label: "Meet the Board ↓",
+          // href: "/approach",
         }}
         explore={{
           label: "Explore Teams",
-          href: "#share",
+          // href: "#share",
         }}
         stat={{
           number: "05",

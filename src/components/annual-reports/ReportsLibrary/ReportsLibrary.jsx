@@ -26,7 +26,7 @@ const report = {
   year: "2024",
   panelLabel: "Annual Report",
   eyebrow: "Annual Report / 2024",
-  title: "JGVL Annual Report 2024 final",
+  title: "JGVL Annual Report 2024",
   text: "Historical annual report for 2024.",
   cta: "Download report",
   href: "/files/JGVL-Annual-Report-2024-final.pdf",

@@ -27,16 +27,50 @@
     pointer-events: auto;
 
     /* ---------- Glass effect ---------- */
-    background: rgba(255, 255, 255, 0.1);
+    background: rgba(0, 0, 0, 0.4);
     -webkit-backdrop-filter: blur(15px);
     backdrop-filter: blur(15px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    border: 1px solid transparent; /* gradient border niche ::before se aata hai */
     box-shadow:
         -1px 3px 6px 0px rgba(0, 0, 0, 0.08),
         -3px 11px 11px 0px rgba(0, 0, 0, 0.07),
         -7px 24px 15px 0px rgba(0, 0, 0, 0.04),
         -13px 43px 18px 0px rgba(0, 0, 0, 0.01),
         -20px 68px 20px 0px rgba(0, 0, 0, 0);
+}
+
+/* ---------- Gradient border (border-radius ke saath chalta hai) ---------- */
+.bar::before {
+    content: "";
+    position: absolute;
+    inset: -1px; /* .bar ki 1px border ke upar baithta hai */
+    padding: 1px; /* border ki motai */
+    border-radius: inherit;
+    pointer-events: none;
+
+    background: conic-gradient(
+        from 102.21deg at 52.75% 38.75%,
+        rgba(249, 249, 249, 0.5) -32.95deg,
+        rgba(64, 64, 64, 0.5) 10.52deg,
+        rgba(64, 64, 64, 0.35) 32.12deg,
+        rgba(255, 255, 255, 0.5) 60.28deg,
+        rgba(255, 255, 255, 0.5) 107.79deg,
+        rgba(64, 64, 64, 0.35) 187.59deg,
+        #f9f9f9 207.58deg,
+        rgba(255, 255, 255, 0.5) 287.31deg,
+        rgba(249, 249, 249, 0.5) 327.05deg,
+        rgba(64, 64, 64, 0.5) 370.52deg
+    );
+
+    /* sirf ring dikhao, andar ka hissa kaat do */
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    mask-composite: exclude;
 }
 
 /* ---------- Brand ---------- */

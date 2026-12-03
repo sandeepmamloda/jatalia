@@ -79,16 +79,14 @@
     min-width: 0;
 }
 
-/* Figma me ye line cream pe white thi (almost invisible). Yahan red rakha hai.
-   Agar white hi chahiye to color badal do. */
+/* Company name: blue */
 .company {
     font-family: "interregular";
     font-weight: 400;
     font-size: clamp(1.0625rem, 0.7rem + 0.75vw, 1.4375rem); /* 23px */
     line-height: 145%;
     letter-spacing: 0;
-    color: rgba(237, 56, 56, 1);
-    display:none;
+    color: rgba(26, 53, 182, 1);
 }
 
 .address {

@@ -13,7 +13,7 @@ const EYEBROW = "09 / Contact the Company";
 
 const titleLines = ["Questions about", "your information?"];
 
-const COMPANY = "Norfolk Global Ventures Limited";
+const COMPANY = "Jatalia Global Ventures Limited";
 
 const ADDRESS =
   "Registered Office: 500, 5 th Floor, ITL Twin Tower, Netaji Subhash Place, Pitampura, Delhi, North Delhi, Delhi, 110034";

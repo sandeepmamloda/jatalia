@@ -13,12 +13,12 @@ const EYEBROW = "01 / Board of Directors";
 
 const titleLines = ["People guiding", "the next chapter."];
 
-const introLines = ["The Board of Directors of Jatalia Global", "Ventures Limited"];
+const introLines = ["The Board of Directors of Jatalia Global", "Ventures Limited."];
 
 const FEATURED_LABEL = "Board of Directors";
 
 const directors = [
-  { id: 1, nameLines: ["Mr. Baljit Singh"], role: "Managing Director" },
+  { id: 1, nameLines: ["Mr. Baljit Singh"], role: "Chairman; Non-Executive, Non-Independent Director" },
   { id: 2, nameLines: ["Ms. Honey Baljit Singh"], role: "Non-Executive, Non-Independent Director" },
   { id: 3, nameLines: ["Ms. Upveen Harpal"], role: "Non-Executive, Non-Independent Director" },
   { id: 4, nameLines: ["Mr. Ross William Brierty"], role: "Independent Director" },

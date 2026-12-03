@@ -56,12 +56,12 @@ export default function Home() {
             "or contact Jatalia Global Ventures Limited.",
           ]}
           cta={{
-            label: "Read the policy",
-            href: "/approach",
+            label: "Read the policy  ↓",
+            // href: "/approach",
           }}
           explore={{
             label: "Explore the Policy",
-            href: "#share",
+            // href: "#share",
           }}
           stat={{
             number: "Your",

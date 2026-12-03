@@ -41,8 +41,8 @@ export default function Home() {
             "Restructured under an NCLT-approved Resolution Plan, Jatalia Global",
             "Ventures Limited is building a disciplined holding platform under new management.",
           ]}
-          cta={{ label: "Discover our journey", href: "/about-us" }}
-          explore={{ label: "Explore Share", href: "https://www.bseindia.com/" }}
+          cta={{ label: "Discover our journey ↗", href: "/about-us" }}
+          explore={{ label: "Explore Share" }}
           stat={{
             number: "04",
             label: "Complementary sectors",

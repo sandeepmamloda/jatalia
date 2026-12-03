@@ -79,6 +79,7 @@
     color: rgba(0, 0, 0, 1);
     display: flex;
     flex-direction: column;
+    justify-content: space-between;
     outline: none;
     /* `translate` alag property hai, GSAP ke transform se conflict nahi */
     translate: 0 0;
@@ -154,7 +155,7 @@
     max-width: 26.875rem; /* 430px */
     font-family: "interregular";
     font-weight: 400;
-    font-size: clamp(1rem, 1.157vw, 1.25rem); /* 20px */
+    font-size: clamp(1rem, 2vw, 1.5rem); /* 20px */
     line-height: 145%;
     letter-spacing: 0;
     color: rgba(0, 0, 0, 1);

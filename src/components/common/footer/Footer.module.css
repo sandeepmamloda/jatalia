@@ -15,11 +15,12 @@
     margin-inline: auto;
     min-height: 20.5rem; /* 328px */
     padding: clamp(1.5rem, 2.3vw, 2.5rem);
-    border-radius: 1.5rem; /* radius/xl */
+    border-radius: 1.2rem; /* radius/xl */
     background-color: rgba(237, 56, 56, 1);
     display: flex;
     flex-direction: column;
     align-items: flex-start;
+    box-shadow: -15px 13px 23.1px 0px rgba(0, 0, 0, 0.25) inset;
 }
 
 /* ---------- eyebrow: fade up ---------- */

@@ -9,10 +9,10 @@ export default function Home() {
 
         
         <Hero
-          video={{
-            src: "/videos/hero.mp4",
-            poster: "/images/home/hero-poster.jpg",
-          }}
+          image={{
+             src: "/images/hero.jpg",
+             alt: "Jatalia Global Ventures Limited",
+           }}
           eyebrow="Contact Jatalia"
           title={{
             white: "The next chapter starts",
@@ -22,12 +22,12 @@ export default function Home() {
             "Reach Jatalia Global Ventures Limited for company and shareholder enquiries.",
           ]}
           cta={{
-            label: "Get in touch",
-            href: "/approach",
+            label: "Get in touch  ↓",
+            // href: "/approach",
           }}
           explore={{
-            label: "Explore Contact Us",
-            href: "#share",
+            label: "EXPLORE CONTACT US",
+            // href: "#share",
           }}
           stat={{
             number: "Delhi",
