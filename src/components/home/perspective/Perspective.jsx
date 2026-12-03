@@ -38,7 +38,7 @@ const CARDS = [
     id: 3,
     badge: "Disclosures",
     title: ["Stock exchange disclosures"],
-    linkLabel: "View Disclosures",
+    linkLabel: "View disclosures",
     image: "/images/home/opportunity.jpg",
     href: "/perspectives/finding-potential-in-a-connected-world",
   },

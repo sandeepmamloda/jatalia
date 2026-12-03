@@ -168,7 +168,7 @@ const EXPLORE_LINKS = [
   { label: "Teams", href: "/teams" },
   { label: "Contact Us", href: "/contact-us" },
   { label: "CIRP", href: "/cirp", mobileMore: true },
-  { label: "investor relations", href: "/investor-relations", mobileMore: true },
+  { label: "Investor Relations", href: "/investor-relations", mobileMore: true },
   { label: "Privacy Policy", href: "/privacy-policy", mobileMore: true },
   {
     label: "Terms and Conditions",
