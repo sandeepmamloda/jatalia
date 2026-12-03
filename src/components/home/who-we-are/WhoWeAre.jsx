@@ -24,25 +24,25 @@ const ArrowUpRight = () => (
 const values = [
   {
     id: 1,
-    title: "Clean slate",
-    text: "Past claims settled under an NCLT-approved plan.",
+    title: "Think in generations",
+    text: "A long horizon guides every decision.",
   },
   {
     id: 2,
-    title: "Strong sponsor",
-    text: "Backed by the Northvale group across India, Singapore and the UAE.",
+    title: "Grow together",
+    text: "Partnership is our greatest advantage.",
   },
   {
     id: 3,
-    title: "Good governance",
-    text: "A reconstituted Board and a commitment to listing compliance.",
+    title: "Build with purpose",
+    text: "Progress for business, people and place.",
   },
 ];
 
 const titleLines = ["More than a turnaround.", "A shared ambition."];
 const quoteLines = ["We invest in potential.", "Then help it flourish."];
 const description =
-  "On 09.07.2026, the Hon’ble NCLT approved the Resolution Plan submitted by Norfolk Technology Services Limited. Creditor payments under the plan are complete, a new Board is in place and fresh working capital has been introduced. Our focus is patient capital, sound governance and lasting shareholder value.";
+  "Jatalia Global Ventures Limited is a public company whose equity shares are listed on BSE Limited (Scrip Code 519319). The Company was admitted into the Corporate Insolvency Resolution Process (CIRP) under the Insolvency and Bankruptcy Code, 2016, in C.P.(IB) 263/ND/2023 before the Hon'ble National Company Law Tribunal, New Delhi Bench.";
 const words = description.split(" ");
 
 const CLIP_HIDDEN = "inset(100% 0% 0% 0% round 1rem)";
@@ -395,7 +395,7 @@ const WhoWeAre = function () {
               })}
             </p>
             <span className={styles.quoteLabel} data-anim="qlabel">
-              A Long-Term Mindset
+              A LONG-TERM MINDSET
             </span>
           </div>
         </div>

@@ -49,8 +49,8 @@ export default function Home() {
             heading: ["Different sectors.", "One vision."],
           }}
           ticker={{
-            tagline: "Patient capital. Enduring partnerships.",
-            sectors: ["Logistics & trade", "Industrials", "Infrastructure", "Real assets"],
+            tagline: "PATIENT CAPITAL. ENDURING PARTNERSHIPS.",
+            sectors: ["Investing", "Industrials", "Securities", "Real assets"],
           }}
         />
 

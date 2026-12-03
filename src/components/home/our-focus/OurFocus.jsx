@@ -22,7 +22,7 @@ const ArrowUpRight = () => (
 const sectors = [
   {
     id: 1,
-    title: "Deep tech",
+    title: "Investments",
     text: "Building the platforms of tomorrow.",
     href: "/portfolio/logistics-trade",
     image: "/images/home/logistics-and-trade.jpg",
@@ -36,14 +36,14 @@ const sectors = [
   },
   {
     id: 3,
-    title: "Defence tech",
+    title: "Securities",
     text: "Securing what matters.",
     href: "/portfolio/infrastructure",
     image: "/images/home/infrastructure.jpg",
   },
   {
     id: 4,
-    title: "Manufacturing",
+    title: "Real Assets",
     text: "Making in India, for the world.",
     href: "/portfolio/real-assets",
     image: "/images/home/real-assets.jpg",
@@ -159,7 +159,7 @@ const OurPortfolio = function () {
     >
       <div className={styles.inner}>
         <p className={styles.eyebrow} data-anim="eyebrow">
-          02 / Our Focus
+          02 / OUR FOCUS
         </p>
 
         <div className={styles.top} data-anim="top">

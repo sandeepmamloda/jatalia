@@ -22,17 +22,17 @@ const steps = [
   {
     id: 1,
     title: "See the potential",
-    text: "We look beyond the balance sheet to understand the people, ideas and opportunities behind a business.",
+    text: "We look beyond the balance sheet to the people, ideas and opportunities behind a business.",
   },
   {
     id: 2,
     title: "Build in partnership",
-    text: "We work alongside ambitious leadership teams, connecting expertise, resources and shared experience.",
+    text: "We work alongside strong management teams, sharing expertise, networks and capital.",
   },
   {
     id: 3,
     title: "Create enduring value",
-    text: "We balance commercial discipline with a long-term commitment to people, communities and the future.",
+    text: "We balance commercial discipline with a long-term commitment to shareholders and communities.",
   },
 ];
 
