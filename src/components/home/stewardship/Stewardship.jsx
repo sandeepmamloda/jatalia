@@ -1,5 +1,6 @@
 import styles from "./Stewardship.module.css";
 import Link from "next/link";
+import Image from "next/image";
 
 const ArrowUpRight = () => (
   <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
@@ -17,21 +18,17 @@ const Stewardship = function () {
   return (
     <section className={styles.section} aria-labelledby="stewardship-heading">
       <div className={styles.banner}>
-        {/* background video + dark overlay */}
-        <video
-          className={styles.video}
-          src="/videos/stewardship.mp4"
-          poster="/videos/home/stewardship.jpg"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
+        {/* background image + dark overlay */}
+        <Image
+          className={styles.image}
+          src="/images/home/stewardship.jpg"
+          alt=""
+          fill
+          sizes="100vw"
           aria-hidden="true"
         />
         <span className={styles.overlay} aria-hidden="true" />
 
-        {/* baaki sab same */}
         <div className={styles.left}>
           <p className={styles.eyebrow}>04 / Stewardship</p>
 
