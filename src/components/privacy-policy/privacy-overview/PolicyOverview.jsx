@@ -162,7 +162,7 @@ const PolicyOverview = function ({
           {meta && (
             <p className={styles.meta} data-anim="meta" data-po="hide">
               {meta.label && <span className={styles.metaLabel}>{meta.label}</span>}
-              {meta.text && <span className={styles.metaText}>{meta.text}</span>}
+              {/* {meta.text && <span className={styles.metaText}>{meta.text}</span>} */}
             </p>
           )}
         </div>

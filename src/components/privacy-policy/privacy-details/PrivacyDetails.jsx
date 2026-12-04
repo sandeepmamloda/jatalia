@@ -38,7 +38,7 @@ const DEFAULT_SECTIONS = [
   {
     id: "retention-and-security",
     title: "Retention & security",
-    text: "Personal information should be kept only for as long as needed for the purpose for which it was collected and for applicable legal, regulatory or record-keeping requirements. Appropriate organisational and technical safeguards should be used to protect it. No internet transmission or electronic storage system is completely secure. Specific retention schedules and safeguards must be confirmed as part of approving this policy.",
+    text: "Personal information will be kept only for as long as needed for the purpose for which it was collected and for applicable legal, regulatory or record-keeping requirements. Appropriate organisational and technical safeguards will be used to protect it.",
   },
   {
     id: "your-choices-and-requests",

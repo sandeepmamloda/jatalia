@@ -23,17 +23,17 @@ const documents = [
   {
     id: 1,
     title: "Detailed EOI for submission of Resolution Plan",
-    href: "/pdf/detailed-eoi-resolution-plan.pdf",
+    href: "/files/Detailed-Invitation-of-expression-of-Interest_Jatalia-Global.pdf",
   },
   {
     id: 2,
     title: "Detailed Invitation of 1st EOI Jatalia Global",
-    href: "/pdf/detailed-invitation-1st-eoi.pdf",
+    href: "/files/Detailed-Invitation-of-1st-EOI_Jatalia-Global.pdf",
   },
   {
     id: 3,
     title: "Detailed Invitation of 2nd EOI Jatalia Global",
-    href: "/pdf/detailed-invitation-2nd-eoi.pdf",
+    href: "/files/Detailed-Invitation-of-2nd-EOI-_Jatalia-Global.pdf",
   },
 ];
 

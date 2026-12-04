@@ -2,6 +2,7 @@ import Hero from "@/components/common/hero/Hero";
 import SectorTicker from "@/components/common/sector-ticker/SectorTicker";
 import BoardOfDirectors from "@/components/about-us/board-of-directors/BoardOfDirectors";
 import CommitteeMembers from "@/components/teams/committee-members/CommitteeMembers";
+import KeyManagerialPersonnel from "@/components/teams/key-managerial-personnel/KeyManagerialPersonnel";
 
 export default function Home() {
   return (
@@ -32,7 +33,7 @@ export default function Home() {
           // href: "#share",
         }}
         stat={{
-          number: "05",
+          number: "03",
           label: "Board of Directors",
           heading: [
             "People behind",
@@ -65,6 +66,7 @@ export default function Home() {
 
         <BoardOfDirectors/>
         {/* <CommitteeMembers/> */}
+        <KeyManagerialPersonnel/>
       </main>
     </>
   );

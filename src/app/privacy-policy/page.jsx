@@ -47,7 +47,7 @@ export default function Home() {
           }}
           eyebrow="Jatalia Global Ventures Limited / Privacy"
           title={{
-            white: "Privacy policy.",
+            white: "Privacy Policy.",
             lime: "Clarity. Care. Trust.",
           }}
           description={[

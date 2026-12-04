@@ -17,7 +17,7 @@ export default function Home() {
           eyebrow="Corporate Insolvency Resolution Process"
           title={{
             white: "CIRP.",
-            lime: "Historical archive.",
+            lime: "Historical Archive.",
           }}
           description={[
             "Historical orders, announcements and EOI documents from the Company’s",

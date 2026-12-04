@@ -22,8 +22,8 @@ const introLines = [
 
 const contact = {
   label: "Email",
-  email: "cs.compliance@norfolk.ltd",
-  href: "mailto:cs.compliance@norfolk.ltd",
+  email: "info@norfolk.ltd",
+  href: "mailto:info@norfolk.ltd",
 };
 
 const MASK = {

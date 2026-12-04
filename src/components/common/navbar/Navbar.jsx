@@ -14,7 +14,7 @@ const BRAND_SUB = "Holding";
 const LINKS = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about-us" },
-  { label: "Teams", href: "/teams" },
+  { label: "Leadership", href: "/teams" },
   { label: "Contact Us", href: "/contact-us" },
   { label: "C I R P", href: "/cirp" },
   { label: "Investor relations", href: "/investor-relations" },

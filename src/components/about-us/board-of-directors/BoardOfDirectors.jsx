@@ -21,8 +21,8 @@ const directors = [
   { id: 1, nameLines: ["Mr. Baljit Singh"], role: "Chairman; Non-Executive, Non-Independent Director" },
   { id: 2, nameLines: ["Ms. Honey Baljit Singh"], role: "Non-Executive, Non-Independent Director" },
   { id: 3, nameLines: ["Ms. Upveen Harpal"], role: "Non-Executive, Non-Independent Director" },
-  { id: 4, nameLines: ["Mr. Ross William Brierty"], role: "Independent Director" },
-  { id: 5, nameLines: ["Ms. Prerana S. Bokil"], role: "Independent Director" },
+  // { id: 4, nameLines: ["Mr. Ross William Brierty"], role: "Independent Director" },
+  // { id: 5, nameLines: ["Ms. Prerana S. Bokil"], role: "Independent Director" },
 ];
 
 const CLIP_HIDDEN = "inset(100% 0% 0% 0% round 2rem)";

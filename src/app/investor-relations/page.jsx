@@ -54,7 +54,7 @@ export default function Home() {
            }}
            description={[
              "Reports, disclosures and shareholder resources from Jatalia Global Ventures ",
-             "mited.",
+             "Limited.",
            ]}
            cta={{
              label: "View annual report  ↓",

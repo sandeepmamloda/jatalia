@@ -28,8 +28,8 @@ const OFFICE = {
   cin: "CIN:L74110DL1987PLC350280",
 };
 
-const EMAIL = "cs.compliance@norfolk.ltd";
-const MOBILE = "[Confirm telephone]";
+const EMAIL = "info@norfolk.ltd";
+const MOBILE = "+91 84908 28229";
 
 /* Form submit yahan POST hota hai (app/api/contact/route.js banana padega) */
 const ENDPOINT = "/api/contact";

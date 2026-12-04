@@ -18,7 +18,7 @@ const COMPANY = "Jatalia Global Ventures Limited";
 const ADDRESS =
   "Registered Office: 500, 5 th Floor, ITL Twin Tower, Netaji Subhash Place, Pitampura, Delhi, North Delhi, Delhi, 110034";
 
-const EMAIL = "cs.compliance@norfolk.ltd";
+const EMAIL = "info@norfolk.ltd";
 
 /* ---------- Mask (overflow hidden) wrapper: text neeche se upar slide hota hai ---------- */
 const MASK = {

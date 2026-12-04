@@ -185,13 +185,13 @@ const MORE_LINKS = EXPLORE_LINKS.filter((item) => item.mobileMore);
 const CONNECT_LINKS = [
   // { label: "Contact us", href: "/contact-us", desktopOnly: true },
   {
-    label: "cs.compliance@norfolk.ltd",
-    href: "mailto:cs.compliance@norfolk.ltd",
+    label: "info@norfolk.ltd",
+    href: "mailto:info@norfolk.ltd",
     arrow: true,
   },
   {
-    label: "[Confirm telephone]",
-    href: "#", // jab number confirm ho jaye to "tel:+91XXXXXXXXXX" kar dena
+    label: "+91 84908 28229",
+    href: "tel:+918490828229",
   },
 ];
 

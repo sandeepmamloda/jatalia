@@ -605,6 +605,66 @@
 }
 
 /* =========================================================
+   TABLET: side panel RIGHT me
+   - 901px-1100px (iPad landscape / 1024): desktop jaisa, right me vertically centered
+   - 561px-900px (iPad portrait / 768): right me, vertically centered
+   - Phone (<=560px) aur landscape phone (kam height) pe asar nahi
+   ========================================================= */
+@media (min-width: 901px) and (max-width: 1100px) and (min-height: 601px) {
+    .bottom {
+        padding-right: calc(clamp(19rem, 30vw, 22rem) + 1.5rem);
+    }
+
+    .sideWrap {
+        position: absolute;
+        top: 0;
+        bottom: 2.5rem; /* .inner ke bottom padding ke barabar */
+        right: clamp(1.25rem, 4vw, 4rem);
+        width: clamp(19rem, 30vw, 22rem);
+        margin-top: 0;
+        display: flex;
+        align-items: center;
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    .side {
+        width: 100%;
+        max-width: none;
+        max-height: 100%;
+        padding: 1.25rem;
+        pointer-events: auto;
+    }
+}
+
+@media (min-width: 561px) and (max-width: 900px) and (min-height: 601px) {
+    .bottom {
+        padding-right: calc(clamp(17rem, 32vw, 22rem) + 1.5rem);
+    }
+
+    .sideWrap {
+        position: absolute;
+        top: 0;
+        bottom: 2rem; /* .inner ka bottom padding 768px tak 2rem hai */
+        right: clamp(1.25rem, 4vw, 4rem);
+        width: clamp(17rem, 32vw, 22rem);
+        margin-top: 0;
+        display: flex;
+        align-items: center; /* vertically center */
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    .side {
+        width: 100%;
+        max-width: none;
+        max-height: 100%;
+        padding: 1.25rem;
+        pointer-events: auto;
+    }
+}
+
+/* =========================================================
    MOBILE (iPhone 16 / 393px reference)
    Ye block hamesha file ke sabse neeche rahe, kyunki
    .ctaWrap ka base style upar animation block mein hai.

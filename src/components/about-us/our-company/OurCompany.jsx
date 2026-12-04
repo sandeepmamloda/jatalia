@@ -17,12 +17,12 @@ const badgeLines = ["Listed on BSE.", "Scrip Code 519319."];
 const badgeNote = "Under New Management";
 
 const paraLeft =
-  "Jatalia Global Ventures Limited is a BSE-listed public company. It entered the Corporate Insolvency Resolution Process under the Insolvency and Bankruptcy Code, 2016, in C.P.(IB) 263/ND/2023 before the Hon’ble NCLT, New Delhi Bench.";
+  "Jatalia Global Ventures Limited is a BSE-listed public company. It entered the Corporate Insolvency Resolution Process under the Insolvency and Bankruptcy Code, 2016, in March 2024 vide C.P.(IB) 263/ND/2023/RA-06/2024 before the Hon’ble NCLT, New Delhi Bench.";
 
 const paraRight =
   "On 09.07.2026, the Hon’ble NCLT approved the Resolution Plan submitted by Norfolk Technology Services Limited, formerly Vadodara Stock Exchange Limited. The approved plan provided a fresh start and transferred control to new management.";
 
-const paragraphs = [paraLeft];
+const paragraphs = [paraLeft,paraRight];
 
 const milestones = [
   { id: 1, year: "09.07.2026", text: "Resolution Plan approved by Hon’ble NCLT." },
