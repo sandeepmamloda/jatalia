@@ -166,7 +166,7 @@ const Navbar = function () {
           data-nb="hide"
         >
           <Wordmark className={styles.wordmark} />
-          <span className={styles.sub}>{BRAND_SUB}</span>
+          {/* <span className={styles.sub}>{BRAND_SUB}</span> */}
         </Link>
 
         {/* ---------- Links (desktop) ---------- */}
