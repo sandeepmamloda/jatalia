@@ -3,7 +3,6 @@
 import { useRef } from "react";
 import styles from "./OurFocus.module.css";
 import Image from "next/image";
-import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -24,28 +23,24 @@ const sectors = [
     id: 1,
     title: "Investments",
     text: "Building the platforms of tomorrow.",
-    href: "/portfolio/logistics-trade",
     image: "/images/home/logistics-and-trade.jpg",
   },
   {
     id: 2,
     title: "Fintech",
     text: "Making capital move smarter.",
-    href: "/portfolio/industrials",
     image: "/images/home/industrials.jpg",
   },
   {
     id: 3,
     title: "Securities",
     text: "Securing what matters.",
-    href: "/portfolio/infrastructure",
     image: "/images/home/infrastructure.jpg",
   },
   {
     id: 4,
     title: "Real Assets",
     text: "Making in India, for the world.",
-    href: "/portfolio/real-assets",
     image: "/images/home/real-assets.jpg",
   },
 ];
@@ -185,11 +180,7 @@ const OurPortfolio = function () {
           {sectors.map(function (item, index) {
             return (
               <li key={item.id} className={styles.item}>
-                <Link
-                  href={item.href}
-                  className={styles.card}
-                  data-anim="card"
-                >
+                <div className={styles.card} data-anim="card">
                   {item.image && (
                     <>
                       <span
@@ -231,13 +222,12 @@ const OurPortfolio = function () {
                     </div>
                     <p className={styles.cardText}>{item.text}</p>
                   </div>
-                </Link>
+                </div>
               </li>
             );
           })}
         </ul>
 
-        {/* NAYA: cards ke neeche footnote */}
         <p className={styles.note}>
           Future activities are subject to shareholder and applicable regulatory approvals.
         </p>

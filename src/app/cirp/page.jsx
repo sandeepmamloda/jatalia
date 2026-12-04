@@ -39,7 +39,7 @@ export default function Home() {
           ticker={{
             tagline: "PATIENT CAPITAL. ENDURING PARTNERSHIPS.",
             sectors: [
-              "Logistics & trade",
+              "Logistics & Trade",
               "Industrials",
               "Infrastructure",
               "Real assets",

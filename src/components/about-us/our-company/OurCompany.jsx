@@ -22,7 +22,7 @@ const paraLeft =
 const paraRight =
   "On 09.07.2026, the Hon’ble NCLT approved the Resolution Plan submitted by Norfolk Technology Services Limited, formerly Vadodara Stock Exchange Limited. The approved plan provided a fresh start and transferred control to new management.";
 
-const paragraphs = [paraLeft, paraRight];
+const paragraphs = [paraLeft];
 
 const milestones = [
   { id: 1, year: "09.07.2026", text: "Resolution Plan approved by Hon’ble NCLT." },

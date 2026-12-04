@@ -1,0 +1,756 @@
+.hero {
+    position: relative;
+    width: 100%;
+    min-height: 100svh;
+    overflow: hidden;
+    color: #fff;
+    isolation: isolate;
+    background: rgba(10, 30, 26, 1);
+    /* content upar, ticker sabse neeche */
+    display: flex;
+    flex-direction: column;
+}
+
+/* ---------- Background ---------- */
+.mediaWrap {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+}
+.bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+}
+.overlay {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+        linear-gradient(90deg, rgba(10, 30, 26, 0.55) 0%, rgba(10, 30, 26, 0.15) 60%, rgba(10, 30, 26, 0.1) 100%),
+        linear-gradient(180deg, rgba(10, 30, 26, 0.25) 0%, rgba(10, 30, 26, 0.45) 100%);
+}
+
+/* ---------- Layout ---------- */
+.inner {
+    position: relative; /* .sideWrap ka reference (desktop) */
+    flex: 1 0 auto; /* bacha hua height le lo, ticker neeche chipka rahe */
+    width: 100%;
+    max-width: 110rem;
+    margin-inline: auto;
+    padding: 0 clamp(1.25rem, 4vw, 4rem) 2.5rem;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ---------- Content ---------- */
+.content {
+    margin-top: clamp(6rem, 20vh, 16rem);
+    padding-left: 1.5rem;
+    position: relative;
+}
+.eyebrow {
+    position: absolute;
+    display: block;
+    padding-left: 1.4rem;
+    font-size: 0.75rem;
+    font-weight: 400;
+    line-height: 140%;
+    letter-spacing: 0.1rem;
+    text-transform: uppercase;
+    color: rgba(237, 56, 56, 1);
+    font-family: "interregular";
+    left: 0;
+    top: 0;
+}
+.eyebrow::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 0.3rem;
+    height: 1.05rem;
+    background-color: rgba(237, 56, 56, 1);
+}
+
+.title {
+    margin-top: clamp(1rem, 10vh, 10rem);
+    margin-left: -0.3rem;
+    font-weight: 500;
+    font-size: clamp(3.25rem, 8.875vw, 8.875rem);
+    line-height: 102%;
+    font-family: "intermedium";
+}
+.title span {
+    display: block;
+    letter-spacing: -0.3rem;
+}
+.white {
+    color: rgba(255, 255, 255, 1);
+}
+.lime {
+    color: rgba(237, 56, 56, 1);
+}
+
+.subtitle {
+    max-width: 53rem;
+    font-size: clamp(1rem, 0.8rem + 0.55vw, 1.4375rem);
+    font-weight: 400;
+    line-height: 145%;
+    color: rgba(255, 255, 255, 1);
+    font-family: "interregular";
+}
+
+.cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: clamp(1.5rem, 4vw, 2rem);
+    padding: 1rem 1.5rem;
+    border-radius: 1.875rem;
+    background-color: rgba(237, 56, 56, 1);
+    color: rgba(255, 255, 255, 1);
+    font-size: 0.95rem;
+    font-weight: 500;
+    line-height: 100%;
+    text-decoration: none;
+    transition: transform 0.2s;
+    font-family: "intersemibold";
+    border: none !important;
+}
+.cta:hover {
+    transform: translateY(-2px);
+}
+
+/* ---------- Bottom row ---------- */
+.bottom {
+    padding-top: 4rem;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+.left {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-left: 1.5rem;
+}
+.explore {
+    margin-top: clamp(2rem, 5vw, 5rem);
+    margin-bottom: 0.75rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 1);
+    text-decoration: none;
+    font-family: "intermedium";
+}
+.explore span {
+    letter-spacing: 0.05rem;
+}
+
+/* ---------- Stat card ---------- */
+.stat {
+    width: 33.125rem;
+    max-width: 100%;
+    min-height: 12.125rem;
+    padding: 2rem 2rem;
+    border-radius: 1rem;
+    background-color: rgba(237, 56, 56, 1);
+    color: rgba(255, 255, 255, 1);
+    display: flex;
+    align-items: flex-start;
+    gap: clamp(2rem, 5vw, 5.125rem);
+}
+.statNumber {
+    font-size: clamp(3.5rem, 2.5rem + 3vw, 5.375rem);
+    font-weight: 500;
+    line-height: 110%;
+    font-family: "intermedium";
+}
+.statText {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    font-family: "intermedium";
+}
+.statText span {
+    letter-spacing: 0.02rem;
+}
+.statLabel {
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 125%;
+    text-transform: uppercase;
+    font-family: "intermedium";
+}
+.statHeading {
+    font-size: clamp(1.2rem, 1rem + 0.5vw, 1.6875rem);
+    font-weight: 500;
+    line-height: 125%;
+    letter-spacing: 0.02rem;
+}
+
+/* Stat heading mask (descenders cut na ho isliye padding + negative margin) */
+.maskLine {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.12em;
+    margin-bottom: -0.12em;
+}
+.maskInner {
+    display: block;
+}
+
+/* =========================================================
+   RIGHT SIDE PANEL
+   - Desktop (>1100px): absolute, vertically centered, right me
+     (hero ki height nahi badhti)
+   - <=1100px: normal flow me aa jata hai (neeche media queries dekho)
+   ========================================================= */
+.sideWrap {
+    position: absolute;
+    top: 0;
+    bottom: 2.5rem; /* .inner ke bottom padding ke barabar */
+    right: clamp(1.25rem, 4vw, 4rem);
+    display: flex;
+    align-items: center;
+    pointer-events: none; /* neeche ke elements click ho sakein */
+    z-index: 1;
+}
+.side {
+    pointer-events: auto;
+    /* WIDTH = .stat ki width (33.125rem) */
+    width: 33.125rem;
+    max-width: 100%;
+    max-height: 100%;
+    overflow: hidden;
+    position: relative;
+    padding: 1.75rem;
+    border-radius: 1rem;
+    color: #fff;
+
+    /* Glass bina blur ke: tint + diagonal gradient + saturate/brightness */
+    background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.06) 45%, rgba(255, 255, 255, 0.02) 100%),
+        rgba(10, 30, 26, 0.32);
+    -webkit-backdrop-filter: blur(8px) saturate(170%) brightness(1.1) contrast(1.05);
+    backdrop-filter: blur(8px) saturate(170%) brightness(1.1) contrast(1.05);
+
+    /* glass edges: top/left highlight, bottom/right soft shade + depth */
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.45),
+        inset 1px 0 0 rgba(255, 255, 255, 0.18),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.18),
+        inset -1px 0 0 rgba(0, 0, 0, 0.1),
+        0 18px 40px -12px rgba(0, 0, 0, 0.45),
+        0 2px 6px rgba(0, 0, 0, 0.15);
+}
+/* specular sheen: upar-left se halki chamak */
+.side::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background:
+        radial-gradient(120% 70% at 0% 0%, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0) 55%),
+        linear-gradient(115deg, rgba(255, 255, 255, 0) 55%, rgba(255, 255, 255, 0.1) 70%, rgba(255, 255, 255, 0) 85%);
+}
+/* gradient glass border (diagonal: kone chamakte hain, beech me halka) */
+.side::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    pointer-events: none;
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.75) 0%,
+        rgba(255, 255, 255, 0.08) 35%,
+        rgba(255, 255, 255, 0.08) 65%,
+        rgba(255, 255, 255, 0.4) 100%
+    );
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+}
+/* text sheen ke upar rahe */
+.side > * {
+    position: relative;
+    z-index: 1;
+}
+.sideTitle {
+    font-family: "intermedium";
+    font-size: clamp(1.05rem, 0.9rem + 0.4vw, 1.25rem);
+    line-height: 125%;
+}
+.sideStatus {
+    margin-top: 0.2rem;
+    font-family: "interregular";
+    font-size: 0.8rem;
+    line-height: 140%;
+    color: rgba(237, 56, 56, 1);
+}
+.sideCin {
+    margin-top: 0.9rem;
+    padding-bottom: 0.9rem;
+    font-family: "intermedium";
+    font-size: 0.8rem;
+    line-height: 140%;
+    letter-spacing: 0.02rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+.sideText {
+    margin-top: 0.8rem;
+    font-family: "interregular";
+    font-size: clamp(0.8rem, 0.72rem + 0.2vw, 0.9rem);
+    line-height: 150%;
+    color: rgba(255, 255, 255, 0.88);
+}
+
+/* =========================================================
+   LIQUID GLASS (Chromium only, JSX me .liquid class add hoti hai)
+   - backdrop-filter me SVG filter (#liquidGlass) = refraction + RGB split
+   - baaki browsers me upar wala fallback glass hi rehta hai
+   ========================================================= */
+.side.liquid {
+    background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.03) 50%, rgba(255, 255, 255, 0.08) 100%),
+        rgba(10, 30, 26, 0.2);
+    background: rgba(0, 0, 0, 0.4);
+    /* blur pehle (soft frost), phir liquid distortion, phir colour boost.
+       Blur kam/zyada karne ke liye 5px badlo (4px = clear, 14px = heavy frost) */
+    -webkit-backdrop-filter: blur(5px) url(#liquidGlass) saturate(190%) brightness(1.12);
+    backdrop-filter: blur(5px) url(#liquidGlass) saturate(190%) brightness(1.12);
+    /* gehrai: andar ki glow + neeche ki shade + bahar ka soft depth */
+    box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.65),
+        inset 1.5px 0 0 rgba(255, 255, 255, 0.3),
+        inset 0 -2px 6px rgba(255, 255, 255, 0.14),
+        inset 0 0 30px rgba(255, 255, 255, 0.16),
+        inset 0 -18px 30px -12px rgba(0, 0, 0, 0.35),
+        0 30px 60px -16px rgba(0, 0, 0, 0.6),
+        0 4px 10px rgba(0, 0, 0, 0.22);
+}
+/* liquid: bada, tez sheen + neeche-right pe caustic chamak */
+.side.liquid::before {
+    background:
+        radial-gradient(130% 80% at 0% 0%, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 55%),
+        radial-gradient(60% 45% at 100% 100%, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0) 70%),
+        linear-gradient(115deg, rgba(255, 255, 255, 0) 45%, rgba(255, 255, 255, 0.16) 62%, rgba(255, 255, 255, 0) 80%);
+}
+.side.liquid .sideTitle,
+.side.liquid .sideText,
+.side.liquid .sideCin {
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35); /* distortion ke upar text clear rahe */
+}
+
+/* =========================================================
+   SECTOR TICKER (glass strip)
+   ========================================================= */
+.ticker {
+    width: 100%;
+    flex-shrink: 0;
+    padding-block: clamp(1.5rem, 2.2vw, 1.5rem);
+    color: rgba(255, 255, 255, 1);
+
+    background: rgba(255, 255, 255, 0.1);
+    -webkit-backdrop-filter: blur(15px);
+    backdrop-filter: blur(15px);
+
+    border-style: solid;
+    border-width: 1px 0 0 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+
+    box-shadow:
+        -1px 3px 6px 0px rgba(0, 0, 0, 0.08),
+        -3px 11px 11px 0px rgba(0, 0, 0, 0.07),
+        -7px 24px 15px 0px rgba(0, 0, 0, 0.04),
+        -13px 43px 18px 0px rgba(0, 0, 0, 0.01),
+        -20px 68px 20px 0px rgba(0, 0, 0, 0);
+}
+
+.tickerInner {
+    width: 100%;
+    max-width: 110rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 4rem);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+}
+
+.tickerTagline {
+    padding-left: 1.5rem;
+    font-family: "interregular";
+    font-weight: 500;
+    font-size: 0.75rem;
+    line-height: 145%;
+    letter-spacing: 0;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 1);
+}
+
+/* sectors: jitne items utne barabar columns (--cols JSX se aata hai) */
+.tickerList {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    flex: 1 1 0;
+    max-width: 64rem;
+    display: grid;
+    grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr));
+}
+.tickerItem {
+    font-family: "intermedium";
+    font-weight: 500;
+    font-size: 1rem;
+    line-height: 125%;
+    letter-spacing: 0;
+    color: rgba(255, 255, 255, 1);
+}
+
+/* =========================================================
+   ANIMATION ke liye CSS
+   ========================================================= */
+
+/* video ka wrapper (intro mein scale hota hai) */
+.media {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    transform-origin: center;
+}
+
+/* headline mask */
+.line {
+    overflow: hidden;
+    padding: 0.05em 0 0.14em;
+    margin: -0.05em 0 -0.14em;
+}
+.lineInner {
+    transform-origin: left bottom;
+}
+
+/* CTA wrapper */
+.ctaWrap {
+    display: inline-block;
+    padding: 1.25rem;
+    margin: -1.25rem;
+}
+
+.exploreArrow {
+    display: inline-flex;
+}
+
+/* Initial hidden states: SIRF jab motion allowed ho */
+@media (prefers-reduced-motion: no-preference) {
+    .eyebrow,
+    .lineInner,
+    .subtitle,
+    .ctaWrap,
+    .stat,
+    .explore,
+    .side,
+    .ticker {
+        opacity: 0;
+    }
+}
+
+/* =========================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================= */
+
+/* ---------- Small laptop: 1280px tak ---------- */
+@media (max-width: 1280px) {
+    .stat {
+        width: clamp(26rem, 34vw, 33.125rem);
+        min-height: 11rem;
+        padding: 1.75rem;
+    }
+    .subtitle {
+        max-width: 44rem;
+    }
+    .side {
+        /* WIDTH = .stat ki width (same clamp) */
+        width: clamp(26rem, 34vw, 33.125rem);
+        padding: 1.5rem;
+    }
+}
+
+/* ---------- Tablet landscape: 1100px tak ---------- */
+@media (max-width: 1100px) {
+    .content {
+        margin-top: clamp(5rem, 14svh, 9rem);
+    }
+    .title {
+        font-size: calc(2.85rem + 4.75vw);
+    }
+    .bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 3rem;
+        padding-top: 3rem;
+    }
+    .stat {
+        width: 100%;
+        max-width: 33.125rem;
+    }
+
+    /* Side panel ab hide nahi hota: normal flow me, .bottom ke neeche */
+    .sideWrap {
+        position: static;
+        display: block;
+        width: 100%;
+        margin-top: 2rem;
+        pointer-events: auto;
+    }
+    .side {
+        /* WIDTH = .stat ki width (100%, max 33.125rem) */
+        width: 100%;
+        max-width: 33.125rem;
+        max-height: none;
+        padding: 1.5rem;
+    }
+}
+
+/* ---------- Ticker: tagline upar, sectors neeche ---------- */
+@media (max-width: 1024px) {
+    .tickerInner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.25rem;
+    }
+    .tickerList {
+        flex: none;
+        width: 100%;
+        max-width: none;
+    }
+}
+
+/* ---------- Tablet portrait: 900px tak ---------- */
+@media (max-width: 900px) {
+    .content,
+    .left,
+    .tickerTagline {
+        padding-left: 0;
+    }
+}
+
+/* ---------- Tablet portrait chhota: 768px tak ---------- */
+@media (max-width: 768px) {
+    .inner {
+        padding-bottom: 2rem;
+    }
+    .subtitle {
+        max-width: 38rem;
+    }
+    .explore {
+        margin-top: 3rem;
+    }
+}
+
+/* ---------- Landscape phone / kam height ---------- */
+@media (max-height: 600px) and (orientation: landscape) {
+    .content {
+        margin-top: 4rem;
+    }
+    .title {
+        margin-top: 2rem;
+        font-size: clamp(2.5rem, 20svh, 5rem);
+    }
+    .bottom {
+        flex-direction: row;
+        align-items: flex-end;
+        padding-top: 2rem;
+    }
+    .cta {
+        margin-top: 1.5rem;
+    }
+    .explore {
+        margin-top: 2rem;
+    }
+    .stat {
+        width: 28rem;
+        min-height: auto;
+    }
+
+    /* Panel hide nahi hota, flow me neeche aa jata hai
+       (absolute rehta to kam height me clip/overlap hota) */
+    .sideWrap {
+        position: static;
+        display: block;
+        width: 100%;
+        margin-top: 2rem;
+        pointer-events: auto;
+    }
+    .side {
+        /* WIDTH = .stat ki width (28rem) */
+        width: 28rem;
+        max-width: 100%;
+        max-height: none;
+    }
+}
+
+/* =========================================================
+   MOBILE (iPhone 16 / 393px reference)
+   Ye block hamesha file ke sabse neeche rahe, kyunki
+   .ctaWrap ka base style upar animation block mein hai.
+   ========================================================= */
+@media (max-width: 560px) {
+    .inner {
+        padding: 0 1.25rem 1.5rem;
+    }
+
+    .content {
+        margin-top: clamp(8rem, 21svh, 10.5rem); /* navbar ke neeche jagah */
+        padding-left: 0;
+    }
+    .eyebrow {
+        font-size: 0.7rem;
+        line-height: 150%;
+        letter-spacing: 0.08rem;
+    }
+    .title {
+        margin-top: 2.25rem;
+        margin-left: -0.1rem;
+        font-size: clamp(2.5rem, 13vw, 3.5rem);
+        line-height: 105%;
+    }
+    .title span {
+        letter-spacing: -0.03em;
+    }
+
+    /* Bottom: single column, sabse neeche pinned */
+    .bottom {
+        margin-top: auto;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        flex-wrap: nowrap;
+        gap: 1.5rem;
+        padding-top: 1.75rem;
+    }
+
+    /* .left ka wrapper hata do, taaki children ko order mil sake */
+    .left {
+        display: contents;
+    }
+
+    /* 1. subtitle */
+    .subtitle {
+        order: 1;
+        max-width: none;
+        font-size: 1.0625rem;
+        line-height: 150%;
+    }
+    .subtitle br {
+        display: none; /* text apne aap wrap hoga */
+    }
+
+    /* 2. CTA */
+    .ctaWrap {
+        order: 2;
+        align-self: flex-start;
+        padding: 0;
+        margin: 0;
+    }
+    .cta {
+        margin-top: 0;
+        padding: 1.1rem 1.5rem;
+        font-size: 1rem;
+    }
+
+    /* 3. stat card: full width, number left + text right */
+    .stat {
+        order: 3;
+        width: 100%;
+        max-width: none;
+        min-height: auto;
+        padding: 1.4rem;
+        flex-direction: row;
+        align-items: center;
+        gap: 2rem;
+    }
+    .statNumber {
+        font-size: 3.5rem;
+        line-height: 100%;
+        flex-shrink: 0;
+    }
+    .statText {
+        gap: 0.9rem;
+    }
+    .statLabel {
+        font-size: 0.65rem;
+    }
+    .statHeading {
+        font-size: 1.375rem;
+        line-height: 130%;
+    }
+
+    /* 4. explore: stat ke baad */
+    .explore {
+        order: 4;
+        margin: 0.5rem 0 0;
+        font-size: 0.65rem;
+    }
+
+    /* 5. Disclaimer panel: full width, sabse neeche (.bottom ke baad) */
+    .sideWrap {
+        margin-top: 1.5rem;
+    }
+    .side {
+        width: 100%;
+        max-width: none;
+        padding: 1.25rem;
+    }
+    .sideTitle {
+        font-size: 1.1rem;
+    }
+    .sideStatus,
+    .sideCin {
+        font-size: 0.8rem;
+    }
+    .sideText {
+        font-size: 0.85rem;
+        line-height: 155%;
+    }
+
+    /* Ticker: phone pe 2 x 2 grid */
+    .tickerList {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.25rem 1rem;
+    }
+}
+
+/* ---------- Bahut chhote phones (iPhone SE etc.) ---------- */
+@media (max-width: 360px) {
+    .title {
+        font-size: 2.4rem;
+    }
+    .stat {
+        gap: 1rem;
+        padding: 1.1rem;
+    }
+    .statNumber {
+        font-size: 3rem;
+    }
+    .statHeading {
+        font-size: 1.15rem;
+    }
+    .side {
+        padding: 1rem;
+    }
+}

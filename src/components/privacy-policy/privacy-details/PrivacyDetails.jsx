@@ -48,7 +48,7 @@ const DEFAULT_SECTIONS = [
   {
     id: "links-and-policy-updates",
     title: "Links & policy updates",
-    text: "This website may contain links to external websites or documents. Their privacy practices are governed by the relevant organisations, so please review their notices separately. This policy may be revised to reflect changes in the website, data-handling practices or legal requirements. Once approved, the current version and its effective date should be displayed on this page.",
+    text: "This website may contain links to external websites or documents. Their privacy practices are governed by the relevant organisations, so please review their notices separately. This policy may be revised to reflect changes in the website, data-handling practices or legal requirements.",
   },
 ];
 
@@ -247,11 +247,11 @@ const PolicyDetails = function ({
                 })}
               </ol>
 
-              {status && (
+              {/* {status && (
                 <p className={styles.status} data-anim="atext">
                   {status}
                 </p>
-              )}
+              )} */}
             </nav>
 
             {help && (
@@ -260,7 +260,7 @@ const PolicyDetails = function ({
                   {help.label}
                 </p>
 
-                <a
+                {/* <a
                   href={help.href}
                   className={styles.helpValue}
                   data-anim="atext"
@@ -275,7 +275,7 @@ const PolicyDetails = function ({
                       <ArrowUpRight />
                     </span>
                   </span>
-                </a>
+                </a> */}
 
                 {help.text && (
                   <p className={styles.helpText} data-anim="atext">

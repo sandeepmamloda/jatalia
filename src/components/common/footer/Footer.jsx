@@ -341,7 +341,7 @@ const Footer = function () {
           ref={bottomRef}
           className={`${styles.bottom} ${bottomIn ? styles.visible : ""}`}
         >
-          <p className={styles.copy}>© 2026 Jatalia Global Ventures Limited</p>
+          <p className={styles.copy}>© 2026-27 Jatalia Global Ventures Limited</p>
 
           <div className={styles.legal}>
             <Link href="/privacy-policy" className={styles.legalLink}>

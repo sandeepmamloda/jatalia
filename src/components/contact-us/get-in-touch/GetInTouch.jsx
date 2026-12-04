@@ -25,7 +25,7 @@ const OFFICE = {
   addressLines: [
     "Registered Office: 500, 5 th Floor, ITL Twin Tower, Netaji Subhash Place, Pitampura, North Delhi, Delhi, 110034",
   ],
-  cin: "CIN: [Confirm CIN]",
+  cin: "CIN:L74110DL1987PLC350280",
 };
 
 const EMAIL = "cs.compliance@norfolk.ltd";

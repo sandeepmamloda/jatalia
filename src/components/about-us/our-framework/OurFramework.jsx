@@ -14,7 +14,7 @@ const EYEBROW = "03 / OUR FRAMEWORK";
 const titleLines = ["Our approach is ", "centered on:"];
 
 const intro =
-  "Norfolk Technology Services Limited is the Indian arm of Northvale Capital Partners Pte. Ltd., Singapore.";
+  "Jatalia Global Ventures Limited is a publicly listed holding company, with its equity shares listed on BSE Limited. The Company is focused on managing its corporate interests and pursuing opportunities that support its long-term growth and objectives.";
 
 const activities = [
   {

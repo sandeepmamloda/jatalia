@@ -24,7 +24,7 @@ const CARDS = [
     title: ["Financial results"],
     linkLabel: "View results", // <- har card ka apna label
     image: "/images/home/ownership.jpg",
-    href: "/perspectives/why-the-long-view-changes-everything",
+    href: "/investor-relations",
   },
   {
     id: 2,
@@ -32,7 +32,7 @@ const CARDS = [
     title: ["Shareholding pattern"],
     linkLabel: "View filings",
     image: "/images/home/partnership.jpg",
-    href: "/perspectives/building-stronger-businesses-together",
+    href: "/investor-relations",
   },
   {
     id: 3,
@@ -40,7 +40,7 @@ const CARDS = [
     title: ["Stock exchange disclosures"],
     linkLabel: "View disclosures",
     image: "/images/home/opportunity.jpg",
-    href: "/perspectives/finding-potential-in-a-connected-world",
+    href: "/investor-relations",
   },
 ];
 
