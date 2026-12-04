@@ -1,0 +1,147 @@
+/* =========================================================
+   New Beginning (02 / A New Beginning — The NCLT Order)
+   Design: 1728px canvas, side padding 112px, content 1504px
+   Fluid values: clamp(min, intercept + slope*vw, max) -> 1728px pe design ki exact value
+   ========================================================= */
+
+.section {
+    width: 100%;
+    /* design screenshot me white tha; alag background ho toh yahin badlo */
+    background-color: rgba(245, 241, 235, 1);
+    color: rgba(0, 0, 0, 1);
+}
+
+.inner {
+    width: 100%;
+    max-width: 108rem; /* 1728px */
+    margin-inline: auto;
+    padding-block: clamp(3.5rem, 7.64vw, 8.25rem); /* 56 -> 132px */
+    padding-inline: clamp(1.25rem, 6.48vw, 7rem); /* 20 -> 112px */
+}
+
+/* ---------- Header ---------- */
+.eyebrow {
+    font-family: "intersemibold";
+    font-weight: 600;
+    font-size: clamp(0.875rem, 0.8rem + 0.3vw, 1.125rem); /* 14 -> 18px */
+    line-height: 133%; /* 24px */
+    letter-spacing: 0.00625rem; /* 0.1px */
+    color: rgba(0, 0, 0, 1);
+}
+
+.title {
+    margin-top: clamp(0.75rem, 0.5rem + 0.7vw, 1.25rem); /* 12 -> 20px */
+    margin-left: -0.04em; /* optical alignment */
+    font-family: "intermedium";
+    font-weight: 500;
+    font-size: clamp(2.375rem, 0.9rem + 3.8vw, 5rem); /* 38 -> 80px */
+    line-height: 110%; /* 88px */
+    letter-spacing: -0.055em; /* 80px pe -4.4px, font size ke saath scale */
+    color: rgba(0, 0, 0, 1);
+}
+
+/* title mask: descenders cut na ho isliye padding + negative margin */
+.line {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.1em;
+    margin-bottom: -0.1em;
+}
+.lineInner {
+    display: block;
+}
+
+.intro {
+    margin-top: clamp(1rem, 0.75rem + 0.5vw, 1.5rem); /* 16 -> 24px */
+    max-width: 51.0625rem; /* 817px */
+    font-family: "interregular";
+    font-weight: 400;
+    font-size: clamp(1.0625rem, 0.8rem + 0.65vw, 1.5rem); /* 17 -> 24px */
+    line-height: 142%; /* 34px */
+    letter-spacing: -0.0075em; /* 24px pe -0.18px */
+    color: rgba(0, 0, 0, 1);
+}
+
+/* ---------- Points (2 columns) ---------- */
+.list {
+    list-style: none;
+    margin: clamp(2.5rem, 1.5rem + 2.6vw, 4rem) 0 0; /* 40 -> 64px */
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(1.5rem, 2.78vw, 3rem); /* 48px */
+    row-gap: 2.5rem;
+}
+
+.point {
+    min-width: 0;
+}
+
+/* gray line (poori column width) + upar red accent (32px) */
+.rule {
+    position: relative;
+    display: block;
+    height: 2px;
+    background-color: rgba(206, 206, 206, 1);
+}
+.accent {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 2rem; /* 32px */
+    height: 2px;
+    background-color: rgba(237, 56, 56, 1);
+}
+
+.body {
+    margin-top: 1.5rem; /* 24px: line -> heading */
+}
+
+.pointTitle {
+    font-family: "intermedium";
+    font-weight: 500;
+    font-size: clamp(1.5rem, 1rem + 0.93vw, 2rem); /* 24 -> 32px */
+    line-height: 125%; /* 40px */
+    letter-spacing: -0.0265em; /* 32px pe -0.85px */
+    color: rgba(237, 56, 56, 1);
+}
+
+.pointText {
+    margin-top: 0.75rem; /* 12px: heading -> text */
+    max-width: 38.75rem; /* 620px */
+    font-family: "interregular";
+    font-weight: 400;
+    font-size: clamp(1.0625rem, 0.8rem + 0.65vw, 1.5rem); /* 17 -> 24px */
+    line-height: 142%; /* 34px */
+    letter-spacing: -0.0075em; /* 24px pe -0.18px */
+    color: rgba(0, 0, 0, 1);
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+/* ---------- Tablet portrait / Mobile: 768px tak -> ek ke neeche ek ---------- */
+@media (max-width: 768px) {
+    .list {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 2.5rem;
+    }
+    .body {
+        margin-top: 1.25rem;
+    }
+    .pointText {
+        max-width: none;
+        line-height: 150%;
+    }
+    .intro {
+        line-height: 150%;
+    }
+}
+
+/* ---------- Bahut chhote phones (iPhone SE etc.) ---------- */
+@media (max-width: 360px) {
+    .title {
+        font-size: 2.125rem;
+    }
+}

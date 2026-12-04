@@ -21,7 +21,13 @@ const ArrowDown = () => (
   </svg>
 );
 
-const SECTORS = ["Investing", "Industrials", "Securities", "Real assets"];
+/* ---------- Ticker: yahin se edit karo ----------
+   tagline : left side ka chhota text (khaali "" chhodoge to render nahi hoga)
+   sectors : right side ke naam (phone pe 2 x 2 grid, isliye even number best) */
+const TICKER = {
+  tagline: "Patient capital. Enduring partnerships.",
+  sectors: ["Deep Tech", "Global Trading", "Exhibitions & Promotions", "Distribution & Logistics"],
+};
 
 const CARD_HIDDEN = "inset(100% 0% 0% 0% round 1rem)";
 const CARD_SHOWN = "inset(0% 0% 0% 0% round 1rem)";
@@ -382,10 +388,10 @@ const Hero = function () {
       {/* Sector ticker (glass strip) */}
       <div className={styles.ticker} data-anim="ticker">
         <div className={styles.tickerInner}>
-          <p className={styles.tickerTagline}>PATIENT CAPITAL. ENDURING PARTNERSHIPS.</p>
+          {TICKER.tagline ? <p className={styles.tickerTagline}>{TICKER.tagline}</p> : null}
 
-          <ul className={styles.tickerList} style={{ "--cols": SECTORS.length }}>
-            {SECTORS.map(function (name) {
+          <ul className={styles.tickerList} aria-label="Our sectors">
+            {TICKER.sectors.map(function (name) {
               return (
                 <li key={name} className={styles.tickerItem}>
                   {name}

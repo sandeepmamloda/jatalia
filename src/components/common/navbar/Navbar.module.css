@@ -305,25 +305,13 @@
     }
 }
 
-/* ---------- Chhota laptop / tablet landscape: 1100px tak ---------- */
+/* ---------- Chhota laptop / tablet: 1100px tak, links dropdown me ----------
+   7 links + logo + CTA ek line me ~950px se kam jagah me fit nahi hote,
+   isliye 1100px se hi hamburger (1024 / 1034px jaise screens pe layout nahi tootega) */
 @media (max-width: 1100px) {
     .sub {
-        display: none; /* "HOLDING" hide, taaki links ko jagah mile */
+        display: none; /* "HOLDING" hide */
     }
-    .links {
-        gap: 0.875rem;
-    }
-    .link {
-        font-size: 0.875rem; /* 14px */
-    }
-    .cta {
-        padding: 0.8rem 1.1rem;
-        font-size: 0.875rem;
-    }
-}
-
-/* ---------- Tablet: 900px tak, links dropdown me ---------- */
-@media (max-width: 900px) {
     .bar {
         min-height: 4.5rem;
         padding-block: 0.5rem;
@@ -400,7 +388,6 @@
         outline: none;
     }
 }
-
 /* ---------- Mobile: 560px tak ---------- */
 @media (max-width: 560px) {
     .sub {

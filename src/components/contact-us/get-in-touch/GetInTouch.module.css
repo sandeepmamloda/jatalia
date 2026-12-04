@@ -86,7 +86,7 @@
 .fields {
     display: flex;
     flex-direction: column;
-    gap: clamp(1.5rem, 4.2vw, 4.5rem); /* fields ke beech 72px */
+    gap: clamp(1rem, 1.16vw, 1.25rem); /* fields ke beech 20px (pehle 72px tha) */
 }
 
 .field {
@@ -414,7 +414,7 @@
         line-height: 105%;
     }
     .fields {
-        gap: 1.5rem;
+        gap: 1rem;
     }
 }
 

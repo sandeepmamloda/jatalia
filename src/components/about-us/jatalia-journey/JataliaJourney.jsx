@@ -11,52 +11,54 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 /* ---------- Content: yahin se edit karo ---------- */
 const EYEBROW = "02 / Jatalia Journey";
 
-const titleLines = ["Milestones that", "shaped our business."];
+// har item ek line (mask animation ke liye)
+const titleLines = ["From resolution", "to renewal."];
 
-const subtitleLines = [
-  "From manufacturing to technology,",
-  "and onwards to diversified trading.",
-];
+// ek hi line: subtitle column me apne aap wrap hogi (design jaisa)
+const subtitleLines = ["Upcoming steps and milestones under the Resolution Plan."];
 
+// year: card ke upar wali date
 const milestones = [
   {
     id: 1,
-    year: "1987",
-    title: "Venture start",
-    text: "Incorporated as S.R. Oils and Fats Limited, with a focus on edible oil manufacturing.",
+    year: "29.10.2026",
+    title: "Working capital",
+    text: "INR 3,00,00,000 working capital contribution received from Norfolk Technology Services Limited",
   },
   {
     id: 2,
-    year: "1994",
-    title: "Public issue",
-    text: "The company issued shares to the public. Its shares are listed on the Bombay Stock Exchange.",
+    year: "06.10.2026",
+    title: "Bank Account",
+    text: "New bank account opened, operated by the new Board",
   },
   {
     id: 3,
-    year: "2007",
-    title: "A new identity",
-    text: "Renamed Aashee Infotech Limited, with objects covering computer hardware and software.",
+    year: "24.09.2026",
+    title: "Appointment and Cessation",
+    text: "Ms. Manshi Gandhi appointed Company Secretary and Compliance Officer Cessation of erstwhile directors recorded with MCA.",
   },
   {
     id: 4,
-    year: "2013",
-    title: "Merger proposed",
-    text: "Management decided to merge JGVL, JIPPL, LUSA and SURYA with the company.",
+    year: "08.09.2026",
+    title: "Appointment",
+    text: "Appointment of the new directors intimated to BSE under Regulation 30",
   },
   {
     id: 5,
-    year: "2018",
-    title: "One merged entity",
-    text: "NCLT approval dated 08.06.2018 brought the four companies into Aashee Infotech Limited, renamed Jatalia Global Ventures Limited.",
+    year: "July 2026",
+    title: "Settlement",
+    text: "All payments to financial and operational creditors and CIRP costs under the plan completed",
+  },
+  {
+    id: 6,
+    year: "09.07.2026",
+    title: "Order Received",
+    text: "Resolution Plan approved by the Hon'ble NCLT; nominees of Norfolk appointed directors",
   },
 ];
 
-const footnotes = [
-  "JGVL: Jatalia Global Ventures Limited",
-  "JIPPL: Jatalia Industrial Park Pvt. Ltd.",
-  "LUSA: Lusa Private Limited",
-  "SURYA: Surya Soft-Tech Limited",
-];
+// Cards ke neeche chhote notes. Khaali ([]) chhodoge to render nahi honge.
+const footnotes = [];
 
 const CLIP_HIDDEN = "inset(100% 0% 0% 0% round 2rem)";
 const CLIP_FULL = "inset(0% 0% 0% 0% round 2rem)";
@@ -175,11 +177,13 @@ const JataliaJourney = function () {
           cards.forEach(function (card, i) {
             addCard(tl, card, i * 0.13);
           });
-          tl.to(
-            q('[data-anim="notes"]'),
-            { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" },
-            0.9
-          );
+          if (q('[data-anim="notes"]').length) {
+            tl.to(
+              q('[data-anim="notes"]'),
+              { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" },
+              0.9
+            );
+          }
         }
       );
 
@@ -195,19 +199,21 @@ const JataliaJourney = function () {
             });
             addCard(tl, card, 0);
           });
-          gsap.to(q('[data-anim="notes"]'), {
-            opacity: 1,
-            y: 0,
-            duration: 0.8,
-            ease: "power3.out",
-            scrollTrigger: { trigger: pick('[data-anim="notes"]'), start: "top 95%", once: true },
-          });
+          if (pick('[data-anim="notes"]')) {
+            gsap.to(q('[data-anim="notes"]'), {
+              opacity: 1,
+              y: 0,
+              duration: 0.8,
+              ease: "power3.out",
+              scrollTrigger: { trigger: pick('[data-anim="notes"]'), start: "top 95%", once: true },
+            });
+          }
         }
       );
 
       // notes ki starting state (motion allowed hone par)
       mm.add("(prefers-reduced-motion: no-preference)", function () {
-        gsap.set(q('[data-anim="notes"]'), { y: 12 });
+        if (q('[data-anim="notes"]').length) gsap.set(q('[data-anim="notes"]'), { y: 12 });
       });
 
       /* =====================================================
@@ -353,16 +359,18 @@ const JataliaJourney = function () {
           })}
         </ul>
 
-        {/* ---------- Footnotes ---------- */}
-        <ul className={styles.notes} data-anim="notes" data-jj="hide">
-          {footnotes.map(function (note) {
-            return (
-              <li key={note} className={styles.note}>
-                {note}
-              </li>
-            );
-          })}
-        </ul>
+        {/* ---------- Footnotes (khaali ho toh render nahi) ---------- */}
+        {footnotes.length > 0 ? (
+          <ul className={styles.notes} data-anim="notes" data-jj="hide">
+            {footnotes.map(function (note) {
+              return (
+                <li key={note} className={styles.note}>
+                  {note}
+                </li>
+              );
+            })}
+          </ul>
+        ) : null}
       </div>
     </section>
   );

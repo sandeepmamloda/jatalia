@@ -362,15 +362,14 @@
 .ticker {
     width: 100%;
     flex-shrink: 0;
-    padding-block: clamp(1.5rem, 2.2vw, 1.5rem);
+    padding-block: clamp(1.125rem, 1rem + 0.5vw, 1.5rem); /* 18 -> 24px */
     color: rgba(255, 255, 255, 1);
 
     background: rgba(255, 255, 255, 0.1);
     -webkit-backdrop-filter: blur(15px);
     backdrop-filter: blur(15px);
 
-    border-style: solid;
-    border-width: 1px 0 0 0;
+    /* strip hero ke bottom pe hai, isliye sirf upar ki border */
     border-top: 1px solid rgba(255, 255, 255, 0.2);
 
     box-shadow:
@@ -381,6 +380,14 @@
         -20px 68px 20px 0px rgba(0, 0, 0, 0);
 }
 
+/* Jo browser blur support nahi karte: solid dark strip, taaki text padhne me aaye */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .ticker {
+        background: rgba(10, 30, 26, 0.75);
+    }
+}
+
+/* .inner jaisa hi container -> left/right edges baaki content ke saath align */
 .tickerInner {
     width: 100%;
     max-width: 110rem;
@@ -393,7 +400,9 @@
 }
 
 .tickerTagline {
-    padding-left: 1.5rem;
+    flex-shrink: 0; /* sectors isse dabaa na payein */
+    padding-left: 1.5rem; /* .content / .left ke padding ke saath align */
+    white-space: nowrap;
     font-family: "interregular";
     font-weight: 500;
     font-size: 0.75rem;
@@ -403,15 +412,18 @@
     color: rgba(255, 255, 255, 1);
 }
 
-/* sectors: jitne items utne barabar columns (--cols JSX se aata hai) */
+/* sectors: naam chhote-bade hain, isliye barabar columns ki jagah
+   flex + space-between -> items ke beech gap barabar, koi naam tootta nahi */
 .tickerList {
     list-style: none;
     margin: 0;
     padding: 0;
-    flex: 1 1 0;
-    max-width: 64rem;
-    display: grid;
-    grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr));
+    flex: 0 1 64rem;
+    min-width: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
 }
 .tickerItem {
     font-family: "intermedium";
@@ -419,6 +431,7 @@
     font-size: 1rem;
     line-height: 125%;
     letter-spacing: 0;
+    white-space: nowrap;
     color: rgba(255, 255, 255, 1);
 }
 
@@ -526,25 +539,10 @@
     }
 }
 
-/* ---------- Ticker: tagline upar, sectors neeche ---------- */
-@media (max-width: 1024px) {
-    .tickerInner {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 1.25rem;
-    }
-    .tickerList {
-        flex: none;
-        width: 100%;
-        max-width: none;
-    }
-}
-
 /* ---------- Tablet portrait: 900px tak ---------- */
 @media (max-width: 900px) {
     .content,
-    .left,
-    .tickerTagline {
+    .left {
         padding-left: 0;
     }
 }
@@ -607,8 +605,8 @@
 /* =========================================================
    TABLET: side panel RIGHT me
    - 901px-1100px (iPad landscape / 1024): desktop jaisa, right me vertically centered
-   - 561px-900px (iPad portrait / 768): right me, vertically centered
-   - Phone (<=560px) aur landscape phone (kam height) pe asar nahi
+   - 769px-900px: right me, vertically centered
+   - Phone + chhota tablet (<=768px) aur landscape phone (kam height) pe asar nahi
    ========================================================= */
 @media (min-width: 901px) and (max-width: 1100px) and (min-height: 601px) {
     .bottom {
@@ -637,7 +635,7 @@
     }
 }
 
-@media (min-width: 561px) and (max-width: 900px) and (min-height: 601px) {
+@media (min-width: 769px) and (max-width: 900px) and (min-height: 601px) {
     .bottom {
         padding-right: calc(clamp(17rem, 32vw, 22rem) + 1.5rem);
     }
@@ -669,7 +667,7 @@
    Ye block hamesha file ke sabse neeche rahe, kyunki
    .ctaWrap ka base style upar animation block mein hai.
    ========================================================= */
-@media (max-width: 560px) {
+@media (max-width: 768px) {
     .inner {
         padding: 0 1.25rem 1.5rem;
     }
@@ -787,12 +785,6 @@
         font-size: 0.85rem;
         line-height: 155%;
     }
-
-    /* Ticker: phone pe 2 x 2 grid */
-    .tickerList {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 1.25rem 1rem;
-    }
 }
 
 /* ---------- Bahut chhote phones (iPhone SE etc.) ---------- */
@@ -812,5 +804,96 @@
     }
     .side {
         padding: 1rem;
+    }
+}
+/* =========================================================
+   SECTOR TICKER: RESPONSIVE
+   Ye block file ke sabse neeche hai, taaki upar ke saare rules ko override kare.
+   Steps:
+   - 1201px+   : tagline left, sectors right (ek row)
+   - <=1200px  : tagline upar, sectors neeche ek row me (full width)
+   - <=900px   : left padding hata do (baaki content ke saath align)
+   - <=720px   : sectors 2 x 2 grid (lambe naam 2 lines me wrap ho sakte hain)
+   - <=768px   : tagline bhi wrap ho sakti hai (bahut chhote phones)
+   - Landscape phone / kam height: tagline hide, sectors ek patli row me
+   ========================================================= */
+
+/* ---------- Laptop/Tablet: 1200px tak -> tagline upar, sectors neeche ---------- */
+@media (max-width: 1200px) {
+    .tickerInner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+    .tickerList {
+        flex: none;
+        width: 100%;
+        padding-left: 1.5rem; /* tagline ke saath align */
+    }
+}
+
+/* ---------- Tablet portrait: 900px tak -> left padding nahi ---------- */
+@media (max-width: 900px) {
+    .tickerTagline,
+    .tickerList {
+        padding-left: 0;
+    }
+}
+
+/* ---------- Tablet portrait: 768px tak -> halka blur (zoom animation smooth rahe) ---------- */
+@media (max-width: 768px) {
+    .ticker {
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
+    }
+}
+
+/* ---------- Phone / chhota tablet: 720px tak -> sectors 2 x 2 grid ---------- */
+@media (max-width: 720px) {
+    .tickerList {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+        gap: 0.875rem 1rem;
+    }
+    .tickerItem {
+        white-space: normal;
+    }
+}
+
+/* ---------- Mobile: 768px tak ---------- */
+@media (max-width: 768px) {
+    .tickerInner {
+        gap: 0.875rem;
+    }
+    .tickerTagline {
+        white-space: normal; /* 320px jaise phones pe bahar na nikle */
+    }
+}
+
+/* ---------- Landscape phone / kam height ---------- */
+/* kam height me ticker patla aur ek hi row me, zaroorat ho to wrap */
+@media (max-height: 600px) and (orientation: landscape) {
+    .ticker {
+        padding-block: 0.875rem;
+    }
+    .tickerInner {
+        flex-direction: row;
+        align-items: center;
+    }
+    .tickerTagline {
+        display: none;
+    }
+    .tickerList {
+        display: flex;
+        flex-wrap: wrap;
+        flex: 1 1 auto;
+        width: auto;
+        padding-left: 0;
+        justify-content: space-between;
+        gap: 0.5rem 1.5rem;
+    }
+    .tickerItem {
+        white-space: nowrap;
     }
 }

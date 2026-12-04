@@ -1,6 +1,6 @@
 import Hero from "@/components/common/hero/Hero";
 import SectorTicker from "@/components/common/sector-ticker/SectorTicker";
-import BoardOfDirectors from "@/components/about-us/board-of-directors/BoardOfDirectors";
+import BoardOfDirectors from "@/components/teams/board-of-directors/BoardOfDirectores";
 import CommitteeMembers from "@/components/teams/committee-members/CommitteeMembers";
 import KeyManagerialPersonnel from "@/components/teams/key-managerial-personnel/KeyManagerialPersonnel";
 
@@ -43,10 +43,10 @@ export default function Home() {
         ticker={{
           tagline: "PATIENT CAPITAL. ENDURING PARTNERSHIPS.",
           sectors: [
-            "Logistics & Trade",
-            "Industrials",
-            "Infrastructure",
-            "Real assets",
+            "Deep Tech",
+            "Global Trading",
+            "Exhibitions & Promotions",
+            "Distribution & Logistics",
           ],
           speed: 40,
         }}

@@ -15,8 +15,6 @@ const titleLines = ["The team behind", "our governance."];
 
 const introLines = ["The Key Managerial Personnel of Jatalia Global Ventures Limited."];
 
-const FEATURED_LABEL = "Key Managerial Personnel";
-
 /* pdf: apni PDF ka path ya link yahan daalo.
    Local PDF ke liye file ko `public/pdfs/` folder me rakho aur path "/pdfs/file-name.pdf" likho. */
 const kmp = [
@@ -94,7 +92,7 @@ const KeyManagerialPersonnel = function () {
           );
       });
 
-      /* B. Cards: clip reveal -> number mask -> label/name/role fade */
+      /* B. Cards: clip reveal -> number mask -> name/role fade */
       function addCard(tl, card, pos) {
         const cq = gsap.utils.selector(card);
         tl.to(
@@ -103,7 +101,6 @@ const KeyManagerialPersonnel = function () {
           pos
         )
           .from(cq('[data-anim="cnum"]'), { yPercent: 110, duration: 0.9, ease: "power4.out" }, pos + 0.45)
-          .from(cq('[data-anim="clabel"]'), { opacity: 0, y: 12, duration: 0.8, ease: "power3.out" }, pos + 0.55)
           .from(cq('[data-anim="cname"]'), { opacity: 0, y: 16, duration: 0.8, ease: "power3.out" }, pos + 0.62)
           .from(cq('[data-anim="crole"]'), { opacity: 0, y: 14, duration: 0.8, ease: "power3.out" }, pos + 0.74);
       }
@@ -178,7 +175,7 @@ const KeyManagerialPersonnel = function () {
           </p>
         </div>
 
-        {/* ---------- KMP cards ---------- */}
+        {/* ---------- KMP cards: Board of Directors jaise, 3 columns ka grid ---------- */}
         <ul
           className={styles.list}
           data-anim="list"
@@ -187,13 +184,10 @@ const KeyManagerialPersonnel = function () {
           }}
         >
           {kmp.map(function (item, index) {
-            const isFeatured = index === 0;
             return (
               <li
                 key={item.id}
-                className={`${styles.card} ${isFeatured ? styles.featured : ""} ${
-                  active === index ? styles.cardActive : ""
-                }`}
+                className={`${styles.card} ${active === index ? styles.cardActive : ""}`}
                 data-anim="card"
                 data-kmp="hide"
                 onMouseEnter={function () {
@@ -222,34 +216,15 @@ const KeyManagerialPersonnel = function () {
                   </span>
                 </span>
 
-                {isFeatured ? (
-                  <div className={styles.featuredBody}>
-                    <span className={styles.label} data-anim="clabel">
-                      {FEATURED_LABEL}
-                    </span>
-                    <h3 className={styles.featuredName} data-anim="cname">
-                      {item.nameLines.map(function (line) {
-                        return (
-                          <span key={line} className={styles.nameLine}>
-                            {line}
-                          </span>
-                        );
-                      })}
-                    </h3>
-                    <p className={styles.featuredRole} data-anim="crole">
-                      {item.role}
-                    </p>
-                  </div>
-                ) : (
-                  <>
-                    <h3 className={styles.name} data-anim="cname">
-                      {item.nameLines.join(" ")}
-                    </h3>
-                    <p className={styles.role} data-anim="crole">
-                      {item.role}
-                    </p>
-                  </>
-                )}
+                {/* name: saare cards me ek hi height se shuru */}
+                <h3 className={styles.name} data-anim="cname">
+                  {item.nameLines.join(" ")}
+                </h3>
+
+                {/* role: card ke bilkul neeche */}
+                <p className={styles.role} data-anim="crole">
+                  {item.role}
+                </p>
               </li>
             );
           })}

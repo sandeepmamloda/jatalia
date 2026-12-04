@@ -170,11 +170,11 @@ const EXPLORE_LINKS = [
   { label: "CIRP", href: "/cirp", mobileMore: true },
   { label: "Investor Relations", href: "/investor-relations", mobileMore: true },
   { label: "Privacy Policy", href: "/privacy-policy", mobileMore: true },
-  {
-    label: "Terms and Conditions",
-    href: "/terms-and-conditions",
-    mobileMore: true,
-  },
+  // {
+  //   label: "Terms and Conditions",
+  //   href: "/terms-and-content",
+  //   mobileMore: true,
+  // },
 ];
 
 /* SIRF MOBILE (≤560px) pe dikhta hai. Desktop/tablet pe ye column hidden rehta hai */
@@ -341,7 +341,7 @@ const Footer = function () {
           ref={bottomRef}
           className={`${styles.bottom} ${bottomIn ? styles.visible : ""}`}
         >
-          <p className={styles.copy}>© 2026-27 Jatalia Global Ventures Limited</p>
+          <p className={styles.copy}>© 2026-2027 Jatalia Global Ventures Limited</p>
 
           <div className={styles.legal}>
             <Link href="/privacy-policy" className={styles.legalLink}>

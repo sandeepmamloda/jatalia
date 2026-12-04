@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import styles from "./BoardOfDirectors.module.css";
+import styles from "./BoardOfDirectores.module.css";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -11,18 +11,31 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 /* ---------- Content: yahin se edit karo ---------- */
 const EYEBROW = "01 / Board of Directors";
 
-const titleLines = ["People behind", "the business."];
+const titleLines = ["People guiding", "the next chapter."];
 
-const introLines = ["The Board of Directors of", "Jatalia Global Ventures Limited."];
+const introLines = ["The Board of Directors of Jatalia Global", "Ventures Limited."];
 
-const FEATURED_LABEL = "Board of Directors";
-
+/* pdf: apni PDF ka path ya link yahan daalo.
+   Local PDF ke liye file ko `public/pdfs/` folder me rakho aur path "/pdfs/file-name.pdf" likho. */
 const directors = [
-  { id: 1, nameLines: ["Mr. Anil", "Kumar Jain"], role: "Managing Director" },
-  { id: 2, nameLines: ["Mr. Ravi Sharma"], role: "Non-Executive Director" },
-  { id: 3, nameLines: ["Mr. Ajay"], role: "Non-Executive Director" },
-  { id: 4, nameLines: ["Ms. Anshu Jain"], role: "Non-Executive Director" },
-  { id: 5, nameLines: ["Mr. Yogender"], role: "Independent Director" },
+  {
+    id: 1,
+    nameLines: ["Mr. Baljit Singh"],
+    role: "Chairman; Non-Executive, Non-Independent Director",
+    pdf: "/files/intro/Mr.Baljit Singh.pdf",
+  },
+  {
+    id: 2,
+    nameLines: ["Ms. Honey Baljit Singh"],
+    role: "Non-Executive, Non-Independent Director",
+    pdf: "/files/intro/Ms.Honey Baljit Singh.pdf",
+  },
+  {
+    id: 3,
+    nameLines: ["Ms. Upveen Harpal"],
+    role: "Non-Executive, Non-Independent Director",
+    pdf: "/files/intro/Ms.Honey Baljit Singh.pdf",
+  },
 ];
 
 const CLIP_HIDDEN = "inset(100% 0% 0% 0% round 2rem)";
@@ -38,6 +51,15 @@ const MASK = {
   margin: "-0.05em 0 -0.16em",
 };
 const MASK_INNER = { display: "block", transformOrigin: "left bottom" };
+
+/* Poore card ke upar transparent link (UI me koi change nahi) */
+const CARD_LINK = {
+  position: "absolute",
+  inset: 0,
+  zIndex: 2,
+  borderRadius: "inherit",
+  cursor: "pointer",
+};
 
 /* Initial hidden states: SIRF jab motion allowed ho.
    Ye <style> tag isi component ke andar render hota hai, taaki pehle paint pe flash na aaye. */
@@ -85,7 +107,7 @@ const BoardOfDirectors = function () {
       });
 
       /* =====================================================
-         B. Cards: clip reveal -> number mask -> label/name/role fade
+         B. Cards: clip reveal -> number mask -> name/role fade
          ===================================================== */
       function addCard(tl, card, pos) {
         const cq = gsap.utils.selector(card);
@@ -98,11 +120,6 @@ const BoardOfDirectors = function () {
             cq('[data-anim="cnum"]'),
             { yPercent: 110, duration: 0.9, ease: "power4.out" },
             pos + 0.45
-          )
-          .from(
-            cq('[data-anim="clabel"]'),
-            { opacity: 0, y: 12, duration: 0.8, ease: "power3.out" },
-            pos + 0.55
           )
           .from(
             cq('[data-anim="cname"]'),
@@ -192,7 +209,7 @@ const BoardOfDirectors = function () {
           </p>
         </div>
 
-        {/* ---------- Director cards ---------- */}
+        {/* ---------- Director cards: teeno ek row me ---------- */}
         <ul
           className={styles.list}
           data-anim="list"
@@ -201,14 +218,10 @@ const BoardOfDirectors = function () {
           }}
         >
           {directors.map(function (item, index) {
-            const isFeatured = index === 0;
             return (
               <li
                 key={item.id}
-                className={`${styles.card} ${isFeatured ? styles.featured : ""} ${
-                  active === index ? styles.cardActive : ""
-                }`}
-                tabIndex={0}
+                className={`${styles.card} ${active === index ? styles.cardActive : ""}`}
                 data-anim="card"
                 data-bd="hide"
                 onMouseEnter={function () {
@@ -218,6 +231,15 @@ const BoardOfDirectors = function () {
                   setActive(index);
                 }}
               >
+                {/* Poora card clickable: click par PDF naye tab me khulti hai */}
+                <a
+                  href={item.pdf}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={CARD_LINK}
+                  aria-label={`${item.nameLines.join(" ")} - open PDF`}
+                />
+
                 <span className={styles.fill} aria-hidden="true" />
 
                 <span className={styles.number}>
@@ -228,34 +250,15 @@ const BoardOfDirectors = function () {
                   </span>
                 </span>
 
-                {isFeatured ? (
-                  <div className={styles.featuredBody}>
-                    <span className={styles.label} data-anim="clabel">
-                      {FEATURED_LABEL}
-                    </span>
-                    <h3 className={styles.featuredName} data-anim="cname">
-                      {item.nameLines.map(function (line) {
-                        return (
-                          <span key={line} className={styles.nameLine}>
-                            {line}
-                          </span>
-                        );
-                      })}
-                    </h3>
-                    <p className={styles.featuredRole} data-anim="crole">
-                      {item.role}
-                    </p>
-                  </div>
-                ) : (
-                  <>
-                    <h3 className={styles.name} data-anim="cname">
-                      {item.nameLines.join(" ")}
-                    </h3>
-                    <p className={styles.role} data-anim="crole">
-                      {item.role}
-                    </p>
-                  </>
-                )}
+                {/* name: teeno cards me ek hi height se shuru */}
+                <h3 className={styles.name} data-anim="cname">
+                  {item.nameLines.join(" ")}
+                </h3>
+
+                {/* role: card ke bilkul neeche */}
+                <p className={styles.role} data-anim="crole">
+                  {item.role}
+                </p>
               </li>
             );
           })}

@@ -42,6 +42,14 @@ const CARDS = [
     image: "/images/home/opportunity.jpg",
     href: "/investor-relations",
   },
+  {
+    id: 4,
+    badge: "Disclosures",
+    title: ["Investor Grievances"],
+    linkLabel: "View disclosures",
+    image: "/images/home/opportunity.jpg", // design me card 3 wali image hai; apni image ho toh path badal do
+    href: "/investor-relations",
+  },
 ];
 
 const Perspectives = function () {
@@ -62,7 +70,7 @@ const Perspectives = function () {
                   src={card.image}
                   alt=""
                   fill
-                  sizes="(max-width: 768px) 100vw, (max-width: 1100px) 50vw, 33vw"
+                  sizes="(max-width: 768px) 100vw, (max-width: 1100px) 50vw, 25vw"
                   className={styles.image}
                 />
               </div>

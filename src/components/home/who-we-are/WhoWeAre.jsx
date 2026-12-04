@@ -42,7 +42,7 @@ const values = [
 const titleLines = ["More than a turnaround.", "A shared ambition."];
 const quoteLines = ["We invest in potential.", "Then help it flourish."];
 const description =
-  "Jatalia Global Ventures Limited is a public company whose equity shares are listed on BSE Limited (Scrip Code 519319). The Company was admitted into the Corporate Insolvency Resolution Process (CIRP) under the Insolvency and Bankruptcy Code, 2016, in C.P.(IB) 263/ND/2023 before the Hon'ble National Company Law Tribunal, New Delhi Bench.";
+  "Jatalia Global Ventures Limited is a public company whose equity shares are listed on BSE Limited (Scrip Code 519319). The Company was admitted into the Corporate Insolvency Resolution Process (CIRP) under the Insolvency and Bankruptcy Code, 2016, in March 2024 vide C.P.(IB) 263/ND/2023/RA-06/2024 before the Hon'ble National Company Law Tribunal, New Delhi Bench.";
 const words = description.split(" ");
 
 const CLIP_HIDDEN = "inset(100% 0% 0% 0% round 1rem)";

@@ -1,6 +1,6 @@
 .section {
     width: 100%;
-    background-color: rgba(255, 255, 255, 1);
+    /* background-color: rgba(255, 255, 255, 1); */
     /* banner ke charo taraf ~48px ka gap (1728px canvas pe) */
     padding: clamp(1.5rem, 2.9vw, 3.125rem) clamp(1rem, 2.8vw, 3rem);
 }

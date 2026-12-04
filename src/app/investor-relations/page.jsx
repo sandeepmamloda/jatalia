@@ -4,44 +4,12 @@ import ReportLibrary from "@/components/annual-reports/ReportsLibrary/ReportsLib
 import ContactBanner from "@/components/common/contact-banner/ContactBanner";
 import Tabs from "@/components/annual-reports/tabs/Tabs";
 import GetInTouch from "@/components/annual-reports/get-in-touch/GetInTouch";
+import NoticeToShareholders from "@/components/annual-reports/notice-to-shareholders/NoticeToShareholders";
 
 export default function Home() {
   return (
     <>
       <main>
-
-        {/* <Hero
-          video={{
-            src: "/videos/hero.mp4",
-            poster: "/images/home/hero-poster.jpg",
-          }}
-          eyebrow="Jatalia Global Ventures Limited"
-          title={{ white: "Annual reports.", lime: "A clear perspective." }}
-          description={[
-            "Access the company’s published annual report.",
-            "Company information, in one place.",
-          ]}
-          cta={{ label: "View annual report", href: "/approach" }}
-          explore={{ label: "Explore Annual Reports", href: "#share" }}
-          stat={{
-            number: "2024",
-            label: "Annual Report",
-            heading: ["Explore the", "published report."],
-          }}
-        />
-
-        <SectorTicker
-          tagline="Jatalia Global Ventures Limited"
-          sectors={[
-            "Company",
-            "People",
-            "CIRP",
-            "Annual reports",
-          ]}
-          speed={40}
-        /> */}
-
-
          <Hero
            image={{
              src: "/images/hero.jpg",
@@ -72,26 +40,17 @@ export default function Home() {
            ticker={{
              tagline: "PATIENT CAPITAL. ENDURING PARTNERSHIPS.",
              sectors: [
-               "Logistics & Trade",
-               "Industrials",
-               "Infrastructure",
-               "Real assets",
+               "Deep Tech",
+               "Global Trading",
+               "Exhibitions & Promotions",
+               "Distribution & Logistics",
              ],
              speed: 40,
            }}
          />
 
-        <ReportLibrary/>
-        {/* <ContactBanner
-          id="careers-contact"
-          eyebrow="02 / Get in Touch"
-          title={["Looking for", "more information?"]}
-          description="Contact Jatalia Global Ventures Limited for company-related enquiries."
-          items={[
-            { label: "Email", value: "hr@jatalia.in", href: "mailto:hr@jatalia.in", arrow: true },
-            { label: "Mobile", value: "9911149069", href: "tel:9911149069" },
-          ]}
-        /> */}
+        {/* <ReportLibrary/> */}
+        <NoticeToShareholders/>
         <Tabs/>
         <GetInTouch/>
       </main>

@@ -21,25 +21,25 @@ const ArrowUpRight = () => (
 const sectors = [
   {
     id: 1,
-    title: "Investments",
+    title: "Deep tech",
     text: "Building the platforms of tomorrow.",
     image: "/images/home/logistics-and-trade.jpg",
   },
   {
     id: 2,
-    title: "Fintech",
+    title: "Global Trading",
     text: "Making capital move smarter.",
     image: "/images/home/industrials.jpg",
   },
   {
     id: 3,
-    title: "Securities",
+    title: "Exhibitions & Promotions",
     text: "Securing what matters.",
     image: "/images/home/infrastructure.jpg",
   },
   {
     id: 4,
-    title: "Real Assets",
+    title: "Distribution & Logistics",
     text: "Making in India, for the world.",
     image: "/images/home/real-assets.jpg",
   },
@@ -172,7 +172,7 @@ const OurPortfolio = function () {
           </h2>
 
           <p className={styles.intro} data-anim="intro">
-            We intend to back businesses building the technology, finance and industry of the next decade.
+            We will back businesses that build the technology, finance and industry of the next decade.
           </p>
         </div>
 

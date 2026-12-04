@@ -1,0 +1,270 @@
+/* =========================================================
+   4.1 Our Focus Sectors
+   Figma canvas: 1728px. Fluid values 375px -> 1728px ke beech smoothly scale hote hain:
+   clamp(min, intercept + slope*vw, max)
+   Tokens: space/20 = 80px, space/8 = 32px, radius/2xl = 32px
+
+   Layout:
+   >= 1201px  : 4 cards ek row
+   641-1200px : 2 columns
+   <= 640px   : 1 column
+   (JS breakpoints bhi yahi hain)
+   ========================================================= */
+
+.section {
+    --ink: rgba(16, 47, 40, 1);
+    --accent: rgba(237, 56, 56, 1);
+    --num: rgba(180, 22, 22, 1); /* card number: dono pinks pe AA contrast */
+    --card: rgba(255, 240, 240, 1); /* idle card (pale pink) */
+    --card-active: rgba(255, 201, 201, 1); /* active card */
+    --font-regular: "interregular", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-medium: "intermedium", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+    width: 100%;
+    background-color: rgba(255, 251, 237, 1);
+    color: var(--ink);
+}
+
+/* JS chalne se pehle hidden (sirf jab motion allowed ho) -> first paint pe flash nahi */
+@media (prefers-reduced-motion: no-preference) {
+    .section [data-hide] {
+        opacity: 0;
+    }
+}
+
+/* padding 48->80 / 20->84, header -> cards -> note gap 32->48 */
+.inner {
+    width: 100%;
+    max-width: 110rem;
+    margin-inline: auto;
+    padding-block: clamp(3rem, 2.446rem + 2.365vw, 5rem);
+    padding-inline: clamp(1.25rem, 0.141rem + 4.73vw, 5.25rem);
+    display: flex;
+    flex-direction: column;
+    gap: clamp(2rem, 1.723rem + 1.183vw, 3rem);
+}
+
+/* ---------- Header (gap 16) ---------- */
+.head {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(0.75rem, 0.681rem + 0.296vw, 1rem);
+}
+
+.eyebrow {
+    font-family: var(--font-medium);
+    font-weight: 500;
+    font-size: clamp(0.875rem, 0.84rem + 0.148vw, 1rem); /* 14 -> 16px */
+    line-height: 1.5;
+    letter-spacing: 0.0075em; /* 0.12px */
+    color: var(--ink);
+}
+
+.title {
+    font-family: var(--font-regular);
+    font-weight: 400;
+    font-size: clamp(2.25rem, 1.523rem + 3.104vw, 4.875rem); /* 36 -> 78px */
+    line-height: 1.09; /* 85px */
+    letter-spacing: -0.055em; /* -4.3px */
+    color: var(--ink);
+    overflow-wrap: break-word;
+}
+
+/* Mask: har sentence neeche se slide hota hai; descenders ke liye thoda extra jagah */
+.mask {
+    display: inline-block;
+    max-width: 100%;
+    overflow: hidden;
+    vertical-align: top;
+    padding: 0.04em 0.06em 0.14em 0;
+    margin: -0.04em -0.06em -0.14em 0;
+}
+.maskInner {
+    display: block;
+    transform-origin: left bottom;
+}
+
+.subtitle {
+    max-width: 61.25rem; /* 980px */
+    font-family: var(--font-regular);
+    font-weight: 400;
+    font-size: clamp(1.0625rem, 0.924rem + 0.591vw, 1.5625rem); /* 17 -> 25px */
+    line-height: 1.44; /* 36px */
+    letter-spacing: -0.006em; /* -0.15px */
+    color: var(--ink);
+}
+
+/* ---------- Cards ---------- */
+.cards {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(1rem, 0.861rem + 0.591vw, 1.5rem); /* 16 -> 24px */
+}
+
+/*
+  Card khud ek container hai: andar ke fonts card ki width (cqi) se scale hote hain,
+  viewport se nahi. Isliye 4-col me narrow card ho ya 1-col me wide, text hamesha fit hota hai.
+*/
+.card {
+    container-type: inline-size;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1.25rem, 1.18rem + 0.296vw, 1.5rem); /* 20 -> 24px */
+    min-height: clamp(20rem, 21.3vw, 23rem); /* 368px */
+    padding: clamp(1.5rem, 1.361rem + 0.591vw, 2rem); /* 24 -> 32px */
+    border-radius: clamp(1.5rem, 1.361rem + 0.591vw, 2rem); /* 24 -> 32px */
+    background-color: var(--card);
+    color: var(--ink);
+}
+
+/* Active pink fill: card 01 default, hover pe JS control karta hai */
+.fill {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-color: var(--card-active);
+    transform: scaleY(0);
+    transform-origin: bottom;
+    pointer-events: none;
+}
+.card:first-child .fill {
+    transform: scaleY(1);
+}
+
+.numMask,
+.body {
+    position: relative;
+    z-index: 1;
+}
+
+.numMask {
+    display: block;
+    overflow: hidden;
+}
+.num {
+    display: block;
+    font-family: var(--font-regular);
+    font-weight: 400;
+    font-size: clamp(1.125rem, 1.09rem + 0.148vw, 1.25rem); /* 18 -> 20px */
+    line-height: 1.4; /* 28px */
+    font-variant-numeric: tabular-nums;
+    color: var(--num);
+}
+
+/* title -> tagline -> text: 12px gap */
+.body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+/* Font sizes: pehli line purane browsers ka fallback, doosri card width (cqi) pe based.
+   Design card content width = 308px -> 39px = 12.66cqi, 23px = 7.47cqi, 21px = 6.82cqi */
+.cardTitle {
+    font-family: var(--font-medium);
+    font-weight: 500;
+    font-size: clamp(1.5rem, 1.3rem + 0.7vw, 2.4375rem);
+    font-size: clamp(1.5rem, 12.66cqi, 2.4375rem); /* 24 -> 39px */
+    line-height: 1.154; /* 45px */
+    letter-spacing: -0.0385em; /* -1.5px */
+    color: var(--ink);
+    overflow-wrap: break-word;
+}
+
+/* min 2 lines -> ek row ke sab cards me description ek hi height se shuru */
+.tagline {
+    min-height: 2.608em; /* 60px */
+    font-family: var(--font-medium);
+    font-weight: 500;
+    font-size: clamp(1.0625rem, 0.97rem + 0.4vw, 1.4375rem);
+    font-size: clamp(1.0625rem, 7.47cqi, 1.4375rem); /* 17 -> 23px */
+    line-height: 1.304; /* 30px */
+    letter-spacing: -0.013em; /* -0.3px */
+    color: var(--ink);
+}
+
+.cardText {
+    font-family: var(--font-regular);
+    font-weight: 400;
+    font-size: clamp(1rem, 0.92rem + 0.35vw, 1.3125rem);
+    font-size: clamp(1rem, 6.82cqi, 1.3125rem); /* 16 -> 21px */
+    line-height: 1.4286; /* 30px */
+    letter-spacing: -0.004em; /* -0.08px */
+    color: var(--ink);
+}
+
+/* ---------- Footnote with red bar ---------- */
+.note {
+    display: flex;
+    align-items: stretch;
+    gap: 0.75rem;
+    font-family: var(--font-regular);
+    font-weight: 400;
+    font-size: clamp(0.9375rem, 0.886rem + 0.222vw, 1.125rem); /* 15 -> 18px */
+    line-height: 1.444; /* 26px */
+    letter-spacing: 0;
+    color: var(--ink);
+}
+.bar {
+    flex: none;
+    width: 0.25rem; /* 4px */
+    border-radius: 1px;
+    background-color: var(--accent);
+    transform-origin: top;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+/* ---------- Tablet / small laptop: 1200px tak -> 2 columns ---------- */
+@media (max-width: 1200px) {
+    .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .card {
+        min-height: auto;
+    }
+}
+
+/* ---------- Phone: 640px tak -> 1 column ---------- */
+@media (max-width: 640px) {
+    .cards {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    /* single column me alignment ki zarurat nahi */
+    .tagline {
+        min-height: 0;
+    }
+    .note {
+        gap: 0.625rem;
+    }
+}
+
+/* ---------- Small phone: 560px tak ---------- */
+@media (max-width: 560px) {
+    .title {
+        letter-spacing: -0.045em;
+    }
+    /* har sentence apni line pe; lamba ho to andar hi wrap ho jaye (clip nahi) */
+    .mask {
+        display: block;
+    }
+}
+
+/* ---------- Very small phone: 360px tak ---------- */
+@media (max-width: 360px) {
+    .title {
+        font-size: 2rem;
+    }
+    .card {
+        padding: 1.25rem;
+        border-radius: 1.25rem;
+    }
+}

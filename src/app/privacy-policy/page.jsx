@@ -38,8 +38,6 @@ export default function Home() {
           ]}
           speed={40}
         /> */}
-
-
         <Hero
           video={{
             src: "/videos/hero.mp4",
@@ -70,16 +68,14 @@ export default function Home() {
           ticker={{
             tagline: "PATIENT CAPITAL. ENDURING PARTNERSHIPS.",
             sectors: [
-              "Logistics & Trade",
-              "Industrials",
-              "Infrastructure",
-              "Real assets",
+              "Deep Tech",
+              "Global Trading",
+              "Exhibitions & Promotions",
+              "Distribution & Logistics",
             ],
             speed: 40,
           }}
         />
-
-        
         <PolicyOverview/>
         <PolicyDetails/>
         <ContentCompany/>

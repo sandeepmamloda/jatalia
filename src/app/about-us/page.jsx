@@ -3,6 +3,8 @@ import SectorTicker from "@/components/common/sector-ticker/SectorTicker";
 import OurCompany from "@/components/about-us/our-company/OurCompany";
 import JataliaJourney from "@/components/about-us/jatalia-journey/JataliaJourney";
 import OurFramework from "@/components/about-us/our-framework/OurFramework";
+import NewBeginning from "@/components/about-us/new-beginning/NewBeginning";
+import CorporateInfo from "@/components/about-us/corporate-info/CorporateInfo";
 
 export default function Home() {
   return (
@@ -53,14 +55,14 @@ export default function Home() {
            ]}
            cta={{ label: "Discover our journey ↓"}}
            explore={{ label: "Explore About Us" }}
-           stat={{
-             number: "1987",
-             label: "Where It Began",
-             heading: ["A business shaped", "by change."],
-           }}
+          //  stat={{
+          //    number: "1987",
+          //    label: "Where It Began",
+          //    heading: ["A business shaped", "by change."],
+          //  }}
            ticker={{
              tagline: "PATIENT CAPITAL. ENDURING PARTNERSHIPS.",
-             sectors: ["Logistics & Trade", "Industrials", "Infrastructure", "Real assets"],
+             sectors: ["Deep Tech", "Global Trading", "Exhibitions & Promotions", "Distribution & Logistics"],
              speed: 40,
            }}
          />
@@ -68,6 +70,8 @@ export default function Home() {
         <OurCompany/>
         <JataliaJourney/>
         <OurFramework/>
+        <NewBeginning/>
+        <CorporateInfo/>
       </main>
     </>
   );

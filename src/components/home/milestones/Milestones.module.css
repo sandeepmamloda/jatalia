@@ -1,0 +1,167 @@
+/* =========================================================
+   Milestones (04 / Milestones since the NCLT Order)
+   Design: 1728px canvas, side padding 112px, content 1504px
+   Fluid values: clamp(min, intercept + slope*vw, max) -> 1728px pe design ki exact value
+   ========================================================= */
+
+.section {
+    width: 100%;
+    background-color: rgba(255, 252, 237, 1);
+    color: rgba(0, 0, 0, 1);
+}
+
+.inner {
+    width: 100%;
+    max-width: 108rem; /* 1728px */
+    margin-inline: auto;
+    padding-block: clamp(3.5rem, 7vw, 7.625rem); /* 56 -> 122px */
+    padding-inline: clamp(1.25rem, 6.48vw, 7rem); /* 20 -> 112px */
+}
+
+/* ---------- Header ---------- */
+.eyebrow {
+    font-family: "intersemibold";
+    font-weight: 600;
+    font-size: clamp(0.875rem, 0.8rem + 0.3vw, 1.125rem); /* 14 -> 18px */
+    line-height: 133%; /* 24px */
+    letter-spacing: 0.00625rem; /* 0.1px */
+    color: rgba(26, 53, 182, 1);
+}
+
+.title {
+    margin-top: clamp(0.75rem, 0.5rem + 0.8vw, 1.375rem); /* 12 -> 22px */
+    margin-left: -0.04em; /* optical alignment */
+    font-family: "intermedium";
+    font-weight: 500;
+    font-size: clamp(2.375rem, 0.9rem + 3.8vw, 5rem); /* 38 -> 80px */
+    line-height: 110%; /* 88px */
+    letter-spacing: -0.055em; /* 80px pe -4.4px, font size ke saath scale */
+    color: rgba(0, 0, 0, 1);
+}
+
+/* title mask: descenders (g, p) cut na ho isliye padding + negative margin */
+.line {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.1em;
+    margin-bottom: -0.1em;
+}
+.lineInner {
+    display: block;
+}
+
+/* ---------- Timeline ---------- */
+.list {
+    --col-gap: 2rem; /* 32px */
+    --dot: 0.75rem; /* 12px */
+
+    list-style: none;
+    margin: clamp(2rem, 1rem + 1.75vw, 2.875rem) 0 0; /* 32 -> 46px */
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: var(--col-gap);
+    row-gap: 3rem;
+    /* har item ki line gap tak jaati hai; row ke aakhri item ki extra line yahan cut ho jaati hai */
+    overflow-x: clip;
+}
+
+.item {
+    min-width: 0;
+}
+
+/* dot + line wali row */
+.marker {
+    position: relative;
+    display: block;
+    height: var(--dot);
+}
+/* line: dot ke center se agle column ke dot tak (column gap bhi cover) */
+.track {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: calc(-1 * var(--col-gap));
+    height: 1px;
+    transform-origin: left center;
+    background-color: rgba(206, 206, 206, 1);
+    margin-top: -0.5px;
+}
+.dot {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: var(--dot);
+    height: var(--dot);
+    border-radius: 50%;
+    background-color: rgba(237, 56, 56, 1);
+}
+
+.body {
+    margin-top: 1.3125rem; /* 21px: dot -> date */
+}
+
+.date {
+    display: block;
+    font-family: "intersemibold";
+    font-weight: 600;
+    font-size: clamp(1.125rem, 1rem + 0.35vw, 1.375rem); /* 18 -> 22px */
+    line-height: 127%; /* 28px */
+    letter-spacing: -0.02em; /* 22px pe -0.45px */
+    color: rgba(0, 0, 0, 1);
+}
+
+.text {
+    margin-top: 0.75rem; /* 12px: date -> text */
+    max-width: 22rem; /* 352px */
+    font-family: "interregular";
+    font-weight: 400;
+    font-size: clamp(1rem, 0.85rem + 0.37vw, 1.25rem); /* 16 -> 20px */
+    line-height: 145%; /* 29px */
+    letter-spacing: -0.005em; /* 20px pe -0.1px */
+    color: rgba(30, 30, 30, 1);
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+/* ---------- Tablet: 1100px tak -> 2 x 2 grid ---------- */
+@media (max-width: 1100px) {
+    .list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        row-gap: 3rem;
+    }
+    .text {
+        max-width: 26rem;
+    }
+}
+
+/* ---------- Mobile: 640px tak -> ek ke neeche ek, sirf dot (line nahi) ---------- */
+@media (max-width: 640px) {
+    .list {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 2.25rem;
+    }
+    .track {
+        display: none;
+    }
+    .body {
+        margin-top: 1rem;
+    }
+    .date {
+        line-height: 130%;
+    }
+    .text {
+        max-width: none;
+        margin-top: 0.5rem;
+        line-height: 150%;
+    }
+}
+
+/* ---------- Bahut chhote phones (iPhone SE etc.) ---------- */
+@media (max-width: 360px) {
+    .title {
+        font-size: 2.125rem;
+    }
+}

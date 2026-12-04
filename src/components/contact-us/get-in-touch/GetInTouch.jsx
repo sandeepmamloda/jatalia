@@ -34,8 +34,62 @@ const MOBILE = "+91 84908 28229";
 /* Form submit yahan POST hota hai (app/api/contact/route.js banana padega) */
 const ENDPOINT = "/api/contact";
 
-const EMPTY = { name: "", email: "", message: "" };
+/* ---------- Form fields: yahin se add / edit karo ----------
+   name        : form data me key (API ko isi naam se jaata hai)
+   required    : true ho toh khaali chhodne pe error aayega
+   errorText   : khaali hone pe error message */
+const FIELDS = [
+  {
+    name: "name",
+    label: "Your name",
+    type: "text",
+    autoComplete: "name",
+    placeholder: "Enter your name",
+    required: true,
+    errorText: "Please enter your name.",
+  },
+  {
+    name: "email",
+    label: "Your email",
+    type: "email",
+    autoComplete: "email",
+    placeholder: "Enter your email address",
+    required: true,
+    errorText: "Please enter your email address.",
+  },
+  {
+    name: "phone",
+    label: "Your Phone",
+    type: "tel",
+    autoComplete: "tel",
+    inputMode: "tel",
+    placeholder: "Enter your Number",
+    required: true,
+    errorText: "Please enter your phone number.",
+  },
+  {
+    name: "folio",
+    label: "Folio/DP-Client ID (Optional)",
+    type: "text",
+    autoComplete: "off",
+    placeholder: "Enter your ID",
+    required: false,
+  },
+  {
+    name: "subject",
+    label: "Subject",
+    type: "text",
+    autoComplete: "off",
+    placeholder: "Investment Query",
+    required: true,
+    errorText: "Please enter a subject.",
+  },
+];
+
+const EMPTY = { name: "", email: "", phone: "", folio: "", subject: "", message: "" };
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+// phone: sirf digits, +, space, -, ( ) ; kam se kam 7 digits
+const PHONE_RE = /^\+?[\d\s()-]+$/;
 
 const CLIP_HIDDEN = "inset(100% 0% 0% 0% round 2rem)";
 const CLIP_FULL = "inset(0% 0% 0% 0% round 2rem)";
@@ -169,9 +223,20 @@ const GetInTouch = function () {
 
   const validate = function () {
     const next = {};
-    if (!values.name.trim()) next.name = "Please enter your name.";
-    if (!values.email.trim()) next.email = "Please enter your email address.";
-    else if (!EMAIL_RE.test(values.email.trim())) next.email = "Please enter a valid email address.";
+
+    // required fields khaali na hon
+    FIELDS.forEach(function (field) {
+      if (field.required && !values[field.name].trim()) next[field.name] = field.errorText;
+    });
+
+    const email = values.email.trim();
+    if (email && !EMAIL_RE.test(email)) next.email = "Please enter a valid email address.";
+
+    const phone = values.phone.trim();
+    if (phone && (!PHONE_RE.test(phone) || phone.replace(/\D/g, "").length < 7)) {
+      next.phone = "Please enter a valid phone number.";
+    }
+
     return next;
   };
 
@@ -191,6 +256,9 @@ const GetInTouch = function () {
         body: JSON.stringify({
           name: values.name.trim(),
           email: values.email.trim(),
+          phone: values.phone.trim(),
+          folio: values.folio.trim(),
+          subject: values.subject.trim(),
           message: values.message.trim(),
         }),
       });
@@ -254,53 +322,37 @@ const GetInTouch = function () {
             </h2>
 
             <div className={styles.fields}>
-              {/* Name */}
-              <div className={styles.field} data-anim="fitem" data-gt="hide">
-                <label className={styles.label} htmlFor="contact-name">
-                  Your name
-                </label>
-                <input
-                  id="contact-name"
-                  name="name"
-                  type="text"
-                  autoComplete="name"
-                  className={`${styles.input} ${errors.name ? styles.invalid : ""}`}
-                  placeholder="Enter your name"
-                  value={values.name}
-                  onChange={onChange}
-                  aria-invalid={errors.name ? "true" : "false"}
-                  aria-describedby={errors.name ? "contact-name-error" : undefined}
-                />
-                {errors.name && (
-                  <p id="contact-name-error" className={styles.error} role="alert">
-                    {errors.name}
-                  </p>
-                )}
-              </div>
-
-              {/* Email */}
-              <div className={styles.field} data-anim="fitem" data-gt="hide">
-                <label className={styles.label} htmlFor="contact-email">
-                  Your email
-                </label>
-                <input
-                  id="contact-email"
-                  name="email"
-                  type="email"
-                  autoComplete="email"
-                  className={`${styles.input} ${errors.email ? styles.invalid : ""}`}
-                  placeholder="Enter your email address"
-                  value={values.email}
-                  onChange={onChange}
-                  aria-invalid={errors.email ? "true" : "false"}
-                  aria-describedby={errors.email ? "contact-email-error" : undefined}
-                />
-                {errors.email && (
-                  <p id="contact-email-error" className={styles.error} role="alert">
-                    {errors.email}
-                  </p>
-                )}
-              </div>
+              {/* Name, Email, Phone, Folio, Subject (FIELDS list se) */}
+              {FIELDS.map(function (field) {
+                const id = "contact-" + field.name;
+                const error = errors[field.name];
+                return (
+                  <div key={field.name} className={styles.field} data-anim="fitem" data-gt="hide">
+                    <label className={styles.label} htmlFor={id}>
+                      {field.label}
+                    </label>
+                    <input
+                      id={id}
+                      name={field.name}
+                      type={field.type}
+                      autoComplete={field.autoComplete}
+                      inputMode={field.inputMode}
+                      className={`${styles.input} ${error ? styles.invalid : ""}`}
+                      placeholder={field.placeholder}
+                      value={values[field.name]}
+                      onChange={onChange}
+                      required={field.required}
+                      aria-invalid={error ? "true" : "false"}
+                      aria-describedby={error ? id + "-error" : undefined}
+                    />
+                    {error && (
+                      <p id={id + "-error"} className={styles.error} role="alert">
+                        {error}
+                      </p>
+                    )}
+                  </div>
+                );
+              })}
 
               {/* Message */}
               <div

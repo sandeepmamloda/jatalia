@@ -9,8 +9,9 @@
     width: 100%;
     max-width: 110rem;
     margin-inline: auto;
+    /* bottom: cards ke neeche 130px (design), footnotes nahi hain isliye yahin se */
     padding: clamp(3rem, 4.63vw, 5rem) clamp(1.25rem, 5vw, 5.25rem)
-        clamp(2.5rem, 2.9vw, 3.125rem);
+        clamp(3rem, 7.5vw, 8.125rem);
 }
 
 /* ---------- Eyebrow ---------- */
@@ -65,7 +66,8 @@
     margin: clamp(2.5rem, 5.9vw, 6.375rem) 0 0; /* title bottom 323 -> cards top 425 */
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    /* 6 cards ek row me (1728px pe har card 235px) */
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: clamp(0.75rem, 1.74vw, 1.875rem); /* 30px */
 }
 
@@ -91,14 +93,18 @@
 .year {
     font-family: "intermedium";
     font-weight: 500;
-    font-size: clamp(2.5rem, 3.009vw, 3.25rem); /* 52px */
+    /* date ("29.10.2026") patle card me fit rahe: 1728px pe 32px */
+    font-size: clamp(1.5rem, 1.85vw, 2rem); /* 24 -> 32px */
     line-height: 145%;
     letter-spacing: 0;
+    white-space: nowrap;
     color: inherit;
 }
 
 .cardTitle {
-    margin-top: clamp(1.5rem, 2.3vw, 2.5rem); /* year bottom 103 -> title top 143 */
+    margin-top: clamp(1.5rem, 3.94vw, 4.25rem); /* 68px: date -> title */
+    /* title hamesha 2 lines ki jagah le, taaki saare cards me text ek hi height se shuru ho */
+    min-height: 2.9em;
     font-family: "interregular";
     font-weight: 400;
     font-size: clamp(1.25rem, 1.5625vw, 1.6875rem); /* 27px */
@@ -108,7 +114,7 @@
 }
 
 .cardText {
-    margin-top: clamp(1rem, 1.9vw, 2.0625rem); /* title bottom 182 -> text top 215 */
+    margin-top: 1.25rem; /* 20px: title (2 lines) -> text */
     font-family: "interregular";
     font-weight: 400;
     font-size: clamp(1rem, 1.157vw, 1.25rem); /* 20px */
@@ -159,12 +165,20 @@
    ========================================================= */
 
 /* ---------- Small laptop: 1280px tak ---------- */
+/* 6 columns yahan bahut patle ho jaate (date + title fit nahi hote), isliye 3 x 2 */
 @media (max-width: 1280px) {
     .top {
         grid-template-columns: minmax(0, 1fr) minmax(0, 24rem);
     }
+    .cards {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
     .card {
+        min-height: 22rem;
         border-radius: 1.5rem;
+    }
+    .year {
+        font-size: 2rem; /* card chaude hain, date wapas 32px */
     }
 }
 
@@ -179,7 +193,7 @@
         margin-top: 0;
         max-width: 31.25rem;
     }
-    /* 5 cards ki jagah 2 columns, aakhri card poori width */
+    /* 3 x 2 ki jagah 2 x 3 */
     .cards {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 1.25rem;
@@ -187,9 +201,6 @@
     .card {
         min-height: 22rem;
         border-radius: 2rem;
-    }
-    .card:last-child {
-        grid-column: 1 / -1;
     }
 }
 
@@ -203,6 +214,14 @@
         min-height: auto;
         padding-bottom: 2rem;
     }
+    /* ek column me 2 lines ki khaali jagah ki zaroorat nahi */
+    .cardTitle {
+        min-height: 0;
+        margin-top: 1.5rem;
+    }
+    .cardText {
+        margin-top: 1rem;
+    }
 }
 
 /* ---------- Mobile: 560px tak ---------- */
@@ -212,7 +231,7 @@
         line-height: 105%;
     }
     .year {
-        font-size: 2.75rem;
+        font-size: 2rem; /* 32px: desktop jaisa, 320px phone pe bhi fit */
     }
     .cardTitle {
         font-size: 1.375rem;

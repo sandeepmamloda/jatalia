@@ -36,7 +36,7 @@ const directors = [
     id: 3,
     nameLines: ["Ms. Upveen Harpal"],
     role: "Non-Executive, Non-Independent Director",
-    pdf: "/files/intro/Ms. Upveen Harpal.pdf",
+    pdf: "/files/intro/Ms.Honey Baljit Singh.pdf",
   },
 ];
 

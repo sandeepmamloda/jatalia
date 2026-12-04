@@ -1,6 +1,7 @@
 import Hero from "@/components/common/hero/Hero";
 import SectorTicker from "@/components/common/sector-ticker/SectorTicker";
 import GetInTouch from "@/components/contact-us/get-in-touch/GetInTouch";
+import InvestorServices from "@/components/contact-us/investor-services/InvestorServices";
 
 export default function Home() {
   return (
@@ -35,12 +36,12 @@ export default function Home() {
             heading: ["Find our contact details below."],
           }}
           ticker={{
-            tagline: "Patient Capital. Enduring Partnerships.",
+            tagline: "PATIENT CAPITAL. ENDURING PARTNERSHIPS.",
             sectors: [
-              "Logistics & Trade",
-              "Industrials",
-              "Infrastructure",
-              "Real assets",
+              "Deep Tech",
+              "Global Trading",
+              "Exhibitions & Promotions",
+              "Distribution & Logistics",
             ],
             speed: 40,
           }}
@@ -48,6 +49,7 @@ export default function Home() {
 
         
         <GetInTouch/>
+        <InvestorServices/>
       </main>
     </>
   );

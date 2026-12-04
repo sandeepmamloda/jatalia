@@ -1,0 +1,320 @@
+/* =========================================================
+   Hero
+   Fluid values: clamp(min, intercept + slope*vw, max)
+   Side padding baaki sections (4.1 / 4.2) ke saath same -> sab ek line me align
+   Structure: .inner (content, bacha hua height) + .ticker (sabse neeche, full width)
+   ========================================================= */
+
+.hero {
+    /* Navbar ki height: agar global --nav-h define hai to wahi, warna 5rem */
+    --hero-nav: var(--nav-h, 5rem);
+    --gutter: clamp(1.25rem, 0.141rem + 4.73vw, 5.25rem); /* 20 -> 84px, inner + ticker dono */
+    --accent: rgba(237, 56, 56, 1);
+
+    position: relative;
+    width: 100%;
+    min-height: 100vh; /* purane browsers ka fallback */
+    min-height: 100svh;
+    overflow: hidden;
+    color: #fff;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    background: rgba(10, 30, 26, 1);
+}
+
+/* ---------- Background ---------- */
+.bgWrap {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+}
+.media {
+    position: absolute;
+    inset: 0;
+    transform-origin: center;
+}
+.bg {
+    object-fit: cover;
+    object-position: center;
+}
+.overlay {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(90deg, rgba(10, 30, 26, 0.55) 0%, rgba(10, 30, 26, 0.15) 60%, rgba(10, 30, 26, 0.1) 100%),
+        linear-gradient(180deg, rgba(10, 30, 26, 0.25) 0%, rgba(10, 30, 26, 0.45) 100%);
+}
+
+/* ---------- Layout ---------- */
+/* bacha hua saara height le lo -> ticker hamesha neeche chipka rahe */
+.inner {
+    flex: 1 0 auto;
+    width: 100%;
+    max-width: 110rem;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+    padding-bottom: clamp(1.75rem, 1.4rem + 1.2vw, 2.5rem);
+    display: flex;
+    flex-direction: column;
+}
+
+/* ---------- Content ---------- */
+/* navbar ke neeche + thodi breathing space (screen height ke hisaab se) */
+.content {
+    margin-top: calc(var(--hero-nav) + clamp(2rem, 10svh, 9rem));
+}
+
+/* eyebrow: white text, aage wali vertical line hata di */
+.eyebrow {
+    position: relative;
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 400;
+    line-height: 140%;
+    letter-spacing: 0.1rem;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 1);
+    font-family: "interregular";
+}
+
+.title {
+    margin-top: clamp(1rem, 4svh, 2.5rem);
+    margin-left: -0.035em; /* optical alignment, font size ke saath scale */
+    font-weight: 500;
+    font-size: clamp(3.25rem, 8.875vw, 8.875rem);
+    line-height: 102%;
+    font-family: "intermedium";
+}
+.title span {
+    letter-spacing: -0.3rem;
+}
+
+.white {
+    color: #fff;
+}
+.accent {
+    color: var(--accent);
+}
+
+/* headline mask: g, p, y jaise descenders cut na ho isliye padding + negative margin */
+.line {
+    display: block;
+    overflow: hidden;
+    padding: 0.05em 0 0.14em;
+    margin: -0.05em 0 -0.14em;
+}
+.lineInner {
+    display: block;
+    transform-origin: left bottom;
+    text-wrap: balance; /* bahut chhoti screen pe wrap ho to bhi lines balanced */
+}
+
+/* ---------- Bottom ---------- */
+.bottom {
+    padding-top: clamp(2rem, 1.6rem + 1.6vw, 3rem);
+}
+.subtitle {
+    max-width: 38rem;
+    font-size: clamp(1rem, 0.8rem + 0.55vw, 1.4375rem);
+    font-weight: 400;
+    line-height: 145%;
+    color: #fff;
+    font-family: "interregular";
+}
+
+/* =========================================================
+   SECTOR TICKER (hero ke bottom ki glass strip)
+   ========================================================= */
+.ticker {
+    flex-shrink: 0;
+    width: 100%;
+    padding-block: clamp(1.125rem, 1rem + 0.5vw, 1.5rem);
+    color: #fff;
+
+    /* ---------- Glass effect ---------- */
+    background: rgba(255, 255, 255, 0.1);
+    -webkit-backdrop-filter: blur(15px);
+    backdrop-filter: blur(15px);
+
+    /* strip hero ke bottom pe hai, isliye sirf upar ki border */
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Jo browser blur support nahi karte: solid dark strip, taaki text padhne me aaye */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .ticker {
+        background: rgba(10, 30, 26, 0.75);
+    }
+}
+
+/* .inner jaisa hi container -> left/right edges baaki content ke saath align */
+.tickerInner {
+    width: 100%;
+    max-width: 110rem;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+}
+
+.tickerTagline {
+    flex-shrink: 0;
+    font-family: "interregular";
+    font-weight: 500;
+    font-size: 0.75rem;
+    line-height: 145%;
+    letter-spacing: 0;
+    text-transform: uppercase;
+    color: #fff;
+}
+
+/* Design me items ke beech gap barabar hai (columns nahi), isliye flex + space-between */
+.tickerList {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    flex: 0 1 64rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+}
+.tickerItem {
+    font-family: "intermedium";
+    font-weight: 500;
+    font-size: 1rem;
+    line-height: 125%;
+    letter-spacing: 0;
+    white-space: nowrap;
+    color: #fff;
+}
+
+/* ---------- Initial states: SIRF jab motion allowed ho ---------- */
+/* scale yahin se -> first paint pe hi zoomed, JS aane pe jump nahi */
+@media (prefers-reduced-motion: no-preference) {
+    .media {
+        transform: scale(1.12);
+    }
+    .eyebrow,
+    .lineInner,
+    .subtitle,
+    .ticker {
+        opacity: 0;
+    }
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+/* ---------- Tablet landscape: 1100px tak -> title smooth scale ---------- */
+@media (max-width: 1100px) {
+    .title {
+        font-size: calc(2.85rem + 4.75vw);
+    }
+}
+
+/* ---------- Tablet: 1024px tak -> ticker me tagline upar, sectors neeche ---------- */
+@media (max-width: 1024px) {
+    .tickerInner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+    .tickerList {
+        flex: none;
+        width: 100%;
+    }
+}
+
+/* ---------- Tablet portrait: 768px tak -> halka blur (zoom animation smooth rahe) ---------- */
+@media (max-width: 768px) {
+    .ticker {
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
+    }
+}
+
+/* ---------- Phone: 640px tak -> sectors 2 x 2 grid ---------- */
+@media (max-width: 640px) {
+    .tickerList {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.875rem 1rem;
+    }
+    .tickerItem {
+        white-space: normal;
+    }
+}
+
+/* ---------- Mobile: 560px tak ---------- */
+@media (max-width: 560px) {
+    .content {
+        margin-top: calc(var(--hero-nav) + clamp(2.5rem, 8svh, 4rem));
+    }
+    .eyebrow {
+        font-size: 0.7rem;
+        line-height: 150%;
+        letter-spacing: 0.08rem;
+    }
+    .title {
+        margin-top: 1.5rem;
+        font-size: clamp(2.5rem, 13vw, 3.5rem);
+        line-height: 105%;
+    }
+    .title span {
+        letter-spacing: -0.03em;
+    }
+    .bottom {
+        margin-top: auto; /* mobile pe description neeche (ticker ke just upar) pinned */
+    }
+    .subtitle {
+        max-width: none;
+        font-size: 1.0625rem;
+        line-height: 150%;
+    }
+}
+
+/* ---------- Very small phone: 360px tak ---------- */
+@media (max-width: 360px) {
+    .title {
+        font-size: 2.4rem;
+    }
+}
+
+/* ---------- Landscape phone / kam height ---------- */
+/* Sabse aakhir me, taaki width wale rules ko override kare */
+@media (max-height: 600px) and (orientation: landscape) {
+    .content {
+        margin-top: calc(var(--hero-nav) + 1rem);
+    }
+    .title {
+        margin-top: 1rem;
+        font-size: clamp(2.5rem, 20svh, 5rem);
+    }
+    .bottom {
+        margin-top: 0;
+        padding-top: 1.5rem;
+    }
+    /* kam height me ticker patla aur ek hi row me */
+    .ticker {
+        padding-block: 0.875rem;
+    }
+    .tickerInner {
+        flex-direction: row;
+        align-items: center;
+    }
+    .tickerTagline {
+        display: none;
+    }
+    .tickerList {
+        display: flex;
+        flex: 1 1 auto;
+    }
+    .tickerItem {
+        white-space: nowrap;
+    }
+}
