@@ -27,7 +27,7 @@ const paragraphs = [paraLeft];
 const milestones = [
   { id: 1, year: "09.07.2026", text: "Resolution Plan approved by Hon’ble NCLT." },
   { id: 2, year: "July 2026", text: "Creditor payments under the plan completed." },
-  { id: 3, year: "29.10.2026", text: "₹3 crore working capital received from Norfolk." },
+  { id: 3, year: "29.10.2026", text: "₹3 crore working capital received from Jatalia." },
 ];
 
 const CLIP_HIDDEN = "inset(100% 0% 0% 0% round 2rem)";
