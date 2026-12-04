@@ -17,13 +17,16 @@ const introLines = ["The Key Managerial Personnel of Jatalia Global Ventures Lim
 
 const FEATURED_LABEL = "Key Managerial Personnel";
 
+/* pdf: apni PDF ka path ya link yahan daalo.
+   Local PDF ke liye file ko `public/pdfs/` folder me rakho aur path "/pdfs/file-name.pdf" likho. */
 const kmp = [
   {
     id: 1,
     nameLines: ["Ms. Manshi Gandhi"],
     role: "Company Secretary & Compliance Officer (since 24.09.2026)",
+    pdf: "/files/intro/CS Manshi Gandhi.pdf",
   },
-  // { id: 2, nameLines: ["Mr. Example Name"], role: "Chief Financial Officer" },
+  // { id: 2, nameLines: ["Mr. Example Name"], role: "Chief Financial Officer", pdf: "/pdfs/example-name.pdf" },
 ];
 
 const CLIP_HIDDEN = "inset(100% 0% 0% 0% round 2rem)";
@@ -39,6 +42,15 @@ const MASK = {
   margin: "-0.05em 0 -0.16em",
 };
 const MASK_INNER = { display: "block", transformOrigin: "left bottom" };
+
+/* Poore card ke upar transparent link (UI me koi change nahi) */
+const CARD_LINK = {
+  position: "absolute",
+  inset: 0,
+  zIndex: 2,
+  borderRadius: "inherit",
+  cursor: "pointer",
+};
 
 /* Initial hidden states: SIRF jab motion allowed ho. */
 const PRE_CSS =
@@ -182,7 +194,6 @@ const KeyManagerialPersonnel = function () {
                 className={`${styles.card} ${isFeatured ? styles.featured : ""} ${
                   active === index ? styles.cardActive : ""
                 }`}
-                tabIndex={0}
                 data-anim="card"
                 data-kmp="hide"
                 onMouseEnter={function () {
@@ -192,6 +203,15 @@ const KeyManagerialPersonnel = function () {
                   setActive(index);
                 }}
               >
+                {/* Poora card clickable: click par PDF naye tab me khulti hai */}
+                <a
+                  href={item.pdf}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={CARD_LINK}
+                  aria-label={`${item.nameLines.join(" ")} - open PDF`}
+                />
+
                 <span className={styles.fill} aria-hidden="true" />
 
                 <span className={styles.number}>
