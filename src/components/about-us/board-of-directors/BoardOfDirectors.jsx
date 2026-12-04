@@ -17,12 +17,27 @@ const introLines = ["The Board of Directors of Jatalia Global", "Ventures Limite
 
 const FEATURED_LABEL = "Board of Directors";
 
+/* pdf: apni PDF ka path ya link yahan daalo.
+   Local PDF ke liye file ko `public/pdfs/` folder me rakho aur path "/pdfs/file-name.pdf" likho. */
 const directors = [
-  { id: 1, nameLines: ["Mr. Baljit Singh"], role: "Chairman; Non-Executive, Non-Independent Director" },
-  { id: 2, nameLines: ["Ms. Honey Baljit Singh"], role: "Non-Executive, Non-Independent Director" },
-  { id: 3, nameLines: ["Ms. Upveen Harpal"], role: "Non-Executive, Non-Independent Director" },
-  // { id: 4, nameLines: ["Mr. Ross William Brierty"], role: "Independent Director" },
-  // { id: 5, nameLines: ["Ms. Prerana S. Bokil"], role: "Independent Director" },
+  {
+    id: 1,
+    nameLines: ["Mr. Baljit Singh"],
+    role: "Chairman; Non-Executive, Non-Independent Director",
+    pdf: "/files/intro/Mr.Baljit Singh.pdf",
+  },
+  {
+    id: 2,
+    nameLines: ["Ms. Honey Baljit Singh"],
+    role: "Non-Executive, Non-Independent Director",
+    pdf: "/files/intro/Ms.Honey Baljit Singh.pdf",
+  },
+  {
+    id: 3,
+    nameLines: ["Ms. Upveen Harpal"],
+    role: "Non-Executive, Non-Independent Director",
+    pdf: "/files/intro/Ms. Upveen Harpal.pdf",
+  },
 ];
 
 const CLIP_HIDDEN = "inset(100% 0% 0% 0% round 2rem)";
@@ -38,6 +53,15 @@ const MASK = {
   margin: "-0.05em 0 -0.16em",
 };
 const MASK_INNER = { display: "block", transformOrigin: "left bottom" };
+
+/* Poore card ke upar transparent link (UI me koi change nahi) */
+const CARD_LINK = {
+  position: "absolute",
+  inset: 0,
+  zIndex: 2,
+  borderRadius: "inherit",
+  cursor: "pointer",
+};
 
 /* Initial hidden states: SIRF jab motion allowed ho.
    Ye <style> tag isi component ke andar render hota hai, taaki pehle paint pe flash na aaye. */
@@ -208,7 +232,6 @@ const BoardOfDirectors = function () {
                 className={`${styles.card} ${isFeatured ? styles.featured : ""} ${
                   active === index ? styles.cardActive : ""
                 }`}
-                tabIndex={0}
                 data-anim="card"
                 data-bd="hide"
                 onMouseEnter={function () {
@@ -218,6 +241,15 @@ const BoardOfDirectors = function () {
                   setActive(index);
                 }}
               >
+                {/* Poora card clickable: click par PDF naye tab me khulti hai */}
+                <a
+                  href={item.pdf}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={CARD_LINK}
+                  aria-label={`${item.nameLines.join(" ")} - open PDF`}
+                />
+
                 <span className={styles.fill} aria-hidden="true" />
 
                 <span className={styles.number}>
