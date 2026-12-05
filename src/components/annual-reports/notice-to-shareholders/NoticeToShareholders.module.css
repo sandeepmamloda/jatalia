@@ -5,8 +5,20 @@
    Fluid values: clamp(min, intercept + slope*vw, max) -> 1728px pe design ki exact value
    ========================================================= */
 
+/* box-sizing: border-box -> padding width ke ANDAR gine.
+   Iske bina "width: 100% + padding" screen se chauda ho jata tha
+   aur right side ka text kuch screen sizes pe cut ho jata tha. */
+.section,
+.section *,
+.section *::before,
+.section *::after {
+    box-sizing: border-box;
+}
+
 .section {
     width: 100%;
+    max-width: 100%;
+    overflow-x: clip; /* safety: kuch bhi bahar nikle to page side-scroll na kare */
     background-color: rgba(255, 252, 237, 1);
     color: rgba(0, 0, 0, 1);
     padding: clamp(4rem, 9.5vw, 10.25rem) clamp(1.25rem, 4.86vw, 5.25rem); /* 164px / 84px */
@@ -23,7 +35,7 @@
 }
 
 /* ---------- Left: red line + title ---------- */
-/* title ka size is column ki width se bhi limit hota hai (neeche 17cqi) */
+/* title ka size is column ki width se bhi limit hota hai (neeche cqi) */
 .head {
     min-width: 0;
     container-type: inline-size;
@@ -40,23 +52,28 @@
     margin: 1.25rem 0 0 -0.05em; /* 20px: line -> title, left optical alignment */
     font-family: "interregular";
     font-weight: 400;
-    font-size: clamp(2.5rem, 4.63vw, 5rem); /* 40 -> 80px */
-    /* "Shareholders" ~5.6em chauda: column patla ho toh font bhi chhota, word bahar na nikle */
-    font-size: min(clamp(2.5rem, 4.63vw, 5rem), 17cqi);
+    font-size: clamp(2.5rem, 4.63vw, 5rem); /* 40 -> 80px (fallback) */
+    /* "Shareholders" ~5.6em chauda (+ custom font me thoda zyada).
+       15.5cqi -> word column ki ~87% width me hi rahe, kabhi bahar na nikle */
+    font-size: min(clamp(2.5rem, 4.63vw, 5rem), 15.5cqi);
     line-height: 110%; /* 88px */
     letter-spacing: -0.055em;
     color: rgba(0, 0, 0, 1);
 }
 
-/* title mask: descenders cut na ho isliye padding + negative margin */
+/* title mask: SIRF upar-neeche clip karta hai (animation ke liye).
+   Pehle overflow: hidden tha -> wo left/right bhi kaat-ta tha,
+   isliye "Shareholders" ka last "s" cut ho raha tha.
+   clip-path me left/right -1em = side me koi clipping nahi. */
 .line {
     display: block;
-    overflow: hidden;
-    padding-bottom: 0.12em;
+    clip-path: inset(0 -1em 0 -1em);
+    padding-bottom: 0.12em; /* descenders (g, y) cut na ho */
     margin-bottom: -0.12em;
 }
 .lineInner {
     display: block;
+    white-space: nowrap; /* ek line = ek word-group, beech me na toote */
 }
 
 /* ---------- Right: paragraphs ---------- */
@@ -71,6 +88,7 @@
     font-weight: 400;
     letter-spacing: 0;
     color: rgba(0, 0, 0, 1);
+    overflow-wrap: break-word; /* lamba word/URL aaye to bhi bahar na nikle */
 }
 .text + .text {
     margin-top: 2rem; /* 32px: paragraph -> paragraph */
