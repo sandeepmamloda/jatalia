@@ -21,7 +21,7 @@ const directors = [
   {
     id: 1,
     nameLines: ["Mr. Baljit Singh"],
-    role: "Chairman; Non-Executive, Non-Independent Director",
+    role: "Non-Executive, Non-Independent Director",
     pdf: "/files/intro/Mr.Baljit Singh.pdf",
   },
   {
