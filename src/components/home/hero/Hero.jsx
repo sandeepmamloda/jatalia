@@ -32,6 +32,12 @@ const TICKER = {
 const CARD_HIDDEN = "inset(100% 0% 0% 0% round 1rem)";
 const CARD_SHOWN = "inset(0% 0% 0% 0% round 1rem)";
 
+/* Breakpoints (CSS ke saath match):
+   - >= 769px : 2 column layout (liquid panel + stat card RIGHT me) -> intro ke saath animate
+   - <= 768px : single column (mobile) -> apne scroll pe animate */
+const MQ_WIDE = "(prefers-reduced-motion: no-preference) and (min-width: 769px)";
+const MQ_NARROW = "(prefers-reduced-motion: no-preference) and (max-width: 768px)";
+
 const Hero = function () {
   const root = useRef(null);
   const sideRef = useRef(null);
@@ -52,7 +58,7 @@ const Hero = function () {
       const q = gsap.utils.selector(root);
 
       /* =====================================================
-         A. INTRO (side panel ko chhod ke, wo neeche alag hai)
+         A. INTRO (side panel + stat ko chhod ke, wo neeche alag hain)
          ===================================================== */
       mm.add("(prefers-reduced-motion: no-preference)", function () {
         const lines = q('[data-anim="line"], [data-anim="linelime"]');
@@ -133,40 +139,34 @@ const Hero = function () {
          B. SIDE PANEL
          ===================================================== */
 
-      /* Desktop: right se slide-in (intro ke saath) */
-      mm.add(
-        "(prefers-reduced-motion: no-preference) and (min-width: 1101px)",
-        function () {
-          const sideEl = q('[data-anim="side"]');
-          gsap.set(sideEl, { x: 40 });
-          gsap.to(sideEl, {
-            opacity: 1,
-            x: 0,
-            duration: 1.1,
-            delay: 1.0,
-            ease: "power3.out",
-            clearProps: "transform",
-          });
-        }
-      );
+      /* Desktop + Tablet (>= 769px): right se slide-in (intro ke saath) */
+      mm.add(MQ_WIDE, function () {
+        const sideEl = q('[data-anim="side"]');
+        gsap.set(sideEl, { x: 40 });
+        gsap.to(sideEl, {
+          opacity: 1,
+          x: 0,
+          duration: 1.1,
+          delay: 1.0,
+          ease: "power3.out",
+          clearProps: "transform",
+        });
+      });
 
-      /* Tablet/Mobile: neeche se fade-up, apne scroll pe */
-      mm.add(
-        "(prefers-reduced-motion: no-preference) and (max-width: 1100px)",
-        function () {
-          const sideEl = root.current.querySelector('[data-anim="side"]');
-          gsap.set(sideEl, { y: 30 });
+      /* Mobile (<= 768px): neeche se fade-up, apne scroll pe */
+      mm.add(MQ_NARROW, function () {
+        const sideEl = root.current.querySelector('[data-anim="side"]');
+        gsap.set(sideEl, { y: 30 });
 
-          gsap.to(sideEl, {
-            opacity: 1,
-            y: 0,
-            duration: 1,
-            ease: "power3.out",
-            clearProps: "transform",
-            scrollTrigger: { trigger: sideEl, start: "top 92%", once: true },
-          });
-        }
-      );
+        gsap.to(sideEl, {
+          opacity: 1,
+          y: 0,
+          duration: 1,
+          ease: "power3.out",
+          clearProps: "transform",
+          scrollTrigger: { trigger: sideEl, start: "top 92%", once: true },
+        });
+      });
 
       /* =====================================================
          C. STAT CARD
@@ -196,31 +196,25 @@ const Hero = function () {
           );
       }
 
-      /* Desktop: intro ke saath */
-      mm.add(
-        "(prefers-reduced-motion: no-preference) and (min-width: 1101px)",
-        function () {
-          const statEl = root.current.querySelector('[data-anim="stat"]');
-          gsap.set(statEl, { clipPath: CARD_HIDDEN });
-          const tl = gsap.timeline({ delay: 1.2 });
-          addStat(tl, statEl, 0);
-        }
-      );
+      /* Desktop + Tablet: intro ke saath */
+      mm.add(MQ_WIDE, function () {
+        const statEl = root.current.querySelector('[data-anim="stat"]');
+        gsap.set(statEl, { clipPath: CARD_HIDDEN });
+        const tl = gsap.timeline({ delay: 1.2 });
+        addStat(tl, statEl, 0);
+      });
 
-      /* Tablet/Mobile: apne scroll pe reveal */
-      mm.add(
-        "(prefers-reduced-motion: no-preference) and (max-width: 1100px)",
-        function () {
-          const statEl = root.current.querySelector('[data-anim="stat"]');
-          gsap.set(statEl, { clipPath: CARD_HIDDEN });
+      /* Mobile: apne scroll pe reveal */
+      mm.add(MQ_NARROW, function () {
+        const statEl = root.current.querySelector('[data-anim="stat"]');
+        gsap.set(statEl, { clipPath: CARD_HIDDEN });
 
-          const inView = statEl.getBoundingClientRect().top < window.innerHeight * 0.9;
-          const tl = gsap.timeline({
-            scrollTrigger: { trigger: statEl, start: "top 90%", once: true },
-          });
-          addStat(tl, statEl, inView ? 1.2 : 0.2);
-        }
-      );
+        const inView = statEl.getBoundingClientRect().top < window.innerHeight * 0.9;
+        const tl = gsap.timeline({
+          scrollTrigger: { trigger: statEl, start: "top 90%", once: true },
+        });
+        addStat(tl, statEl, inView ? 1.2 : 0.2);
+      });
 
       return function () {
         mm.revert();
@@ -292,27 +286,32 @@ const Hero = function () {
         <div className={styles.overlay} />
       </div>
 
+      {/* Layout:
+          - >= 769px : 2 columns -> .main (LEFT: heading + subtitle/CTA/explore)
+                                    .rightCol (RIGHT: liquid panel upar, stat card neeche)
+          - <= 768px : wrappers "display: contents" ho jate hain, aur order se
+                       subtitle -> CTA -> stat -> explore -> panel ban jata hai */}
       <div className={styles.inner}>
-        <div className={styles.content}>
-          <p className={styles.eyebrow} data-anim="eyebrow">
-            The Future Starts Here
-          </p>
+        <div className={styles.main}>
+          <div className={styles.content}>
+            <p className={styles.eyebrow} data-anim="eyebrow">
+              The Future Starts Here
+            </p>
 
-          <h1 className={styles.title}>
-            <span className={styles.line}>
-              <span className={`${styles.lineInner} ${styles.white}`} data-anim="line">
-                A new vision.
+            <h1 className={styles.title}>
+              <span className={styles.line}>
+                <span className={`${styles.lineInner} ${styles.white}`} data-anim="line">
+                  A new vision.
+                </span>
               </span>
-            </span>
-            <span className={styles.line}>
-              <span className={`${styles.lineInner} ${styles.lime}`} data-anim="linelime">
-                Lasting value.
+              <span className={styles.line}>
+                <span className={`${styles.lineInner} ${styles.lime}`} data-anim="linelime">
+                  Lasting value.
+                </span>
               </span>
-            </span>
-          </h1>
-        </div>
+            </h1>
+          </div>
 
-        <div className={styles.bottom}>
           <div className={styles.left}>
             <p className={styles.subtitle} data-anim="sub">
               Restructured under an NCLT-approved Resolution Plan, Jatalia Global{" "}
@@ -335,6 +334,29 @@ const Hero = function () {
               </span>
             </a>
           </div>
+        </div>
+
+        <div className={styles.rightCol}>
+          {/* Side panel / disclaimer (liquid glass) */}
+          <aside className={styles.sideWrap}>
+            <div ref={sideRef} className={styles.side} data-anim="side">
+              <p className={styles.sideTitle}>Jatalia Global Ventures Limited</p>
+              <p className={styles.sideStatus}>(Under Plan Implementation)</p>
+              <p className={styles.sideCin}>CIN: L74110DL1987PLC350280</p>
+
+              <p className={styles.sideText}>
+                Resolution Plan approved vide order dated 09.07.2026 passed by NCLT New
+                Delhi Bench (Court-II) in CP No. IB-263/ND/2023.
+              </p>
+              <p className={styles.sideText}>
+                Acquisition Date under the Approved Resolution Plan: 29.10.2026.
+              </p>
+              <p className={styles.sideText}>
+                The Company is under the control and management of its new Board of
+                Directors. Implementation of the Approved Resolution Plan is in progress.
+              </p>
+            </div>
+          </aside>
 
           <div className={styles.stat} data-anim="stat">
             <span className={styles.statNumber} data-anim="snum">
@@ -359,30 +381,6 @@ const Hero = function () {
             </div>
           </div>
         </div>
-
-        {/* Side panel / disclaimer
-            - Desktop (>1100px): position absolute, right me vertically centered
-            - Tablet/Mobile (<=1100px): normal flow me, .bottom ke neeche full width
-            DOM me .bottom ke baad rakha hai taaki mobile pe natural order mile. */}
-        <aside className={styles.sideWrap}>
-          <div ref={sideRef} className={styles.side} data-anim="side">
-            <p className={styles.sideTitle}>Jatalia Global Ventures Limited</p>
-            <p className={styles.sideStatus}>(Under Plan Implementation)</p>
-            <p className={styles.sideCin}>CIN: L74110DL1987PLC350280</p>
-
-            <p className={styles.sideText}>
-              Resolution Plan approved vide order dated 09.07.2026 passed by NCLT New
-              Delhi Bench (Court-II) in CP No. IB-263/ND/2023.
-            </p>
-            <p className={styles.sideText}>
-              Acquisition Date under the Approved Resolution Plan: 29.10.2026.
-            </p>
-            <p className={styles.sideText}>
-              The Company is under the control and management of its new Board of
-              Directors. Implementation of the Approved Resolution Plan is in progress.
-            </p>
-          </div>
-        </aside>
       </div>
 
       {/* Sector ticker (glass strip) */}
