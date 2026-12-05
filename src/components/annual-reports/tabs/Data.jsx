@@ -15,7 +15,7 @@ function pdfHref(folderPath, fileName) {
 }
 
 export const tabs = [
-  { id: "annual", label: "Annual reports & returns" },
+  { id: "annual", label: "Annual reports & Annual returns" },
   { id: "financial", label: "Financial results" },
   { id: "filings", label: "Exchange & disclosures" },
   { id: "cirp", label: "CIRP" },
@@ -24,7 +24,7 @@ export const tabs = [
 
 export const panels = {
   annual: {
-    title: "Annual reports & returns",
+    title: " Annual Report, Annual Return and Secretarial Compliance Report",
     subtitle:
       "Annual reports, annual returns, and secretarial compliance reports.",
     notice:
