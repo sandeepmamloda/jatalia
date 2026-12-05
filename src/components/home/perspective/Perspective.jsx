@@ -21,25 +21,25 @@ const CARDS = [
   {
     id: 1,
     badge: "Financial Reporting",
-    title: ["Financial results"],
+    title: ["Financial Results"],
     linkLabel: "View results", // <- har card ka apna label
-    image: "/images/home/ownership.jpg",
+    image: "/images/home/Financial-Results.png",
     href: "/investor-relations",
   },
   {
     id: 2,
     badge: "Ownership",
-    title: ["Shareholding pattern"],
+    title: ["Shareholding Pattern"],
     linkLabel: "View filings",
-    image: "/images/home/partnership.jpg",
+    image: "/images/home/Shareholding-Pattern.png",
     href: "/investor-relations",
   },
   {
     id: 3,
     badge: "Disclosures",
-    title: ["Stock exchange disclosures"],
+    title: ["Stock Exchange Disclosures"],
     linkLabel: "View disclosures",
-    image: "/images/home/opportunity.jpg",
+    image: "/images/home/Stock-Exchange-Disclosures.png",
     href: "/investor-relations",
   },
   {
@@ -47,7 +47,7 @@ const CARDS = [
     badge: "Disclosures",
     title: ["Investor Grievances"],
     linkLabel: "View disclosures",
-    image: "/images/home/opportunity.jpg", // design me card 3 wali image hai; apni image ho toh path badal do
+    image: "/images/home/Investor-Grievances.png", // design me card 3 wali image hai; apni image ho toh path badal do
     href: "/investor-relations",
   },
 ];

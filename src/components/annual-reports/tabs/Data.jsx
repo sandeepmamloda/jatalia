@@ -168,10 +168,10 @@ export const panels = {
                 files: [
                   {
                     id: "od26-4",
-                    title: "3 december 2026",
+                    title: "Updation of Corporate Information December 2026",
                     meta: "Oct - Dec 2026 · PDF",
                     status: "Published",
-                    href: pdfHref("STOCK EXCHANGE INFOMATION/FY 2026-27/OCTOBER TO DECEMBER 2026", "3 december 2026.pdf"),
+                    href: pdfHref("STOCK EXCHANGE INFOMATION/FY 2026-27/OCTOBER TO DECEMBER 2026", "Updation of Corporate Information December 2026.pdf"),
                   },
                   {
                     id: "od26-2",

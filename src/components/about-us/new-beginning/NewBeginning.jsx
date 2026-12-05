@@ -11,7 +11,7 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 /* ---------- Content: yahin se edit karo ---------- */
 const EYEBROW = "02/ A New Beginning — The NCLT Order dated 09.07.2026";
 const TITLE = "One order. A fresh start.";
-const INTRO = "The approval of the Resolution Plan under Section 31 of the Code means:";
+const INTRO = "The approval of the Resolution Plan under Section 31 of the Code";
 
 const POINTS = [
   {
