@@ -53,7 +53,7 @@ const milestones = [
     id: 6,
     year: "09.07.2026",
     title: "Order Received",
-    text: "Resolution Plan approved by the Hon'ble NCLT; nominees of Norfolk appointed directors",
+    text: "Resolution Plan approved by the Hon'ble NCLT; new directors appointed",
   },
 ];
 
