@@ -23,25 +23,25 @@ const sectors = [
     id: 1,
     title: "Deep tech",
     text: "Building the platforms of tomorrow.",
-    image: "/images/home/logistics-and-trade.jpg",
+    image: "/images/home/deep-tech.png",
   },
   {
     id: 2,
     title: "Global Trading",
     text: "Making capital move smarter.",
-    image: "/images/home/industrials.jpg",
+    image: "/images/home/global-trading.png",
   },
   {
     id: 3,
     title: "Exhibitions & Promotions",
     text: "Securing what matters.",
-    image: "/images/home/infrastructure.jpg",
+    image: "/images/home/exhibitions-promotions.png",
   },
   {
     id: 4,
     title: "Distribution & Logistics",
     text: "Making in India, for the world.",
-    image: "/images/home/real-assets.jpg",
+    image: "/images/home/distribution-and-logistics.png",
   },
 ];
 
