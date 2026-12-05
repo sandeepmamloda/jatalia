@@ -17,7 +17,7 @@ const GRIEVANCE = {
   title: "Investor Grievances",
   label: "Compliance Officer",
   name: "Ms. Manshi Gandhi, Company Secretary & Compliance Officer",
-  email: "info@norfolk.ltd",
+  email: "cs.compliance@norfolk.ltd",
   // note me "link.text" wala hissa clickable link ban jata hai
   note: "Shareholders may write to the Compliance Officer for any query or grievance. If a complaint is not resolved, it may be lodged on SEBI's SCORES portal (scores.sebi.gov.in).",
   link: { text: "scores.sebi.gov.in", href: "https://scores.sebi.gov.in" },
@@ -40,7 +40,7 @@ const KMP_CONTACTS = {
     {
       name: "Ms. Manshi Gandhi",
       designation: "Company Secretary & Compliance Officer",
-      email: "info@norfolk.ltd",
+      email: "cs.compliance@norfolk.ltd",
     },
     // { name: "Mr. Example", designation: "Chief Financial Officer", email: "cfo@norfolk.ltd" },
   ],
