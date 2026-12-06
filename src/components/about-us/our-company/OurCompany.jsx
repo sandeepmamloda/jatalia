@@ -26,8 +26,8 @@ const paragraphs = [paraLeft,paraRight];
 
 const milestones = [
   { id: 1, year: "09.07.2026", text: "Resolution Plan approved by Hon’ble NCLT." },
-  { id: 2, year: "July 2026", text: "Creditor payments under the plan completed." },
-  { id: 3, year: "29.10.2026", text: "₹3 crore working capital received from Jatalia." },
+  // { id: 2, year: "July 2026", text: "Creditor payments under the plan completed." },
+  { id: 3, year: "29.10.2026", text: "Acquisition Date under the Approved Resolution Plan: 29.10.2026." },
 ];
 
 const CLIP_HIDDEN = "inset(100% 0% 0% 0% round 2rem)";
@@ -318,7 +318,7 @@ const WhoWeAre = function () {
 
         {/* ---------- Two paragraphs (word-by-word reveal) ---------- */}
         <div className={styles.paras} data-anim="paras">
-          {paragraphs.map(function (text, pi) {
+          {/* {paragraphs.map(function (text, pi) {
             return (
               <p key={pi} className={styles.para}>
                 {text.split(" ").map(function (word, index) {
@@ -332,7 +332,7 @@ const WhoWeAre = function () {
                 })}
               </p>
             );
-          })}
+          })} */}
         </div>
 
         {/* ---------- Milestone cards ---------- */}

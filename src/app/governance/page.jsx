@@ -1,5 +1,4 @@
-// app/governance/page.jsx
-// Server component: sections khud "use client" hain, page ko client banane ki zarurat nahi.
+
 
 import HeroSection from "@/components/governance/hero/Hero";
 import ConstitutionalDocuments from "@/components/governance/constitutional-documents/ConstitutionalDocuments";

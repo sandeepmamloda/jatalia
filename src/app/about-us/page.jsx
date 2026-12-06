@@ -5,6 +5,7 @@ import JataliaJourney from "@/components/about-us/jatalia-journey/JataliaJourney
 import OurFramework from "@/components/about-us/our-framework/OurFramework";
 import NewBeginning from "@/components/about-us/new-beginning/NewBeginning";
 import CorporateInfo from "@/components/about-us/corporate-info/CorporateInfo";
+import BoardOfDirectors from "@/components/teams/board-of-directors/BoardOfDirectores";
 
 export default function Home() {
   return (
@@ -68,7 +69,8 @@ export default function Home() {
          />
         
         <OurCompany/>
-        <JataliaJourney/>
+        <BoardOfDirectors/>
+        {/* <JataliaJourney/> */}
         <OurFramework/>
         <NewBeginning/>
         <CorporateInfo/>

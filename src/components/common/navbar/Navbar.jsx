@@ -14,26 +14,12 @@ const BRAND_SUB = "Holding";
 const LINKS = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about-us" },
-  { label: "Leadership", href: "/teams" },
+  // { label: "Leadership", href: "/teams" },
   { label: "Contact Us", href: "/contact-us" },
-  { label: "CIRP", href: "/cirp" },
-  { label: "Governance", href: "/governance" },
-  { label: "Our Approach", href: "/our-approach" },
+  // { label: "CIRP", href: "/cirp" },
+  { label: "Investor Relations", href: "/investor-relations" },
+  // { label: "Our Approach", href: "/our-approach" },
 ];
-
-const CTA = { label: "Investor Desk", href: "/contact-us" };
-
-const ArrowUpRight = () => (
-  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-    <path
-      d="M2.5 9.5L9.5 2.5M9.5 2.5H3.5M9.5 2.5V8.5"
-      stroke="currentColor"
-      strokeWidth="1.2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-  </svg>
-);
 
 /* Wordmark: uploaded Jatalia_Logo.svg (viewBox 2016.5 x 681.6) */
 const Wordmark = ({ className }) => (
@@ -184,24 +170,6 @@ const Navbar = function () {
           </ul>
         </nav>
 
-        {/* ---------- CTA (desktop) ---------- */}
-        <Link
-          href={CTA.href}
-          className={`${styles.cta} ${styles.ctaDesktop}`}
-          data-anim="item"
-          data-nb="hide"
-        >
-          <span>{CTA.label}</span>
-          <span className={styles.arrow} aria-hidden="true">
-            <span className={styles.arrowOut}>
-              <ArrowUpRight />
-            </span>
-            <span className={styles.arrowIn}>
-              <ArrowUpRight />
-            </span>
-          </span>
-        </Link>
-
         {/* ---------- Hamburger (mobile) ---------- */}
         <button
           type="button"
@@ -243,22 +211,6 @@ const Navbar = function () {
               );
             })}
           </ul>
-          <Link
-            href={CTA.href}
-            className={styles.cta}
-            onClick={close}
-            tabIndex={open ? 0 : -1}
-          >
-            <span>{CTA.label}</span>
-            <span className={styles.arrow} aria-hidden="true">
-              <span className={styles.arrowOut}>
-                <ArrowUpRight />
-              </span>
-              <span className={styles.arrowIn}>
-                <ArrowUpRight />
-              </span>
-            </span>
-          </Link>
         </div>
       </div>
     </header>

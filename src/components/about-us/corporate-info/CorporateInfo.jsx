@@ -23,11 +23,11 @@ const HEAD = { label: "Item", value: "Details" };
 const ROWS = [
   { label: "Name", value: "Jatalia Global Ventures Limited", tone: "dark" },
   { label: "CIN", value: "L74110DL1987PLC350280", tone: "muted" },
-  {
-    label: "Registered Office",
-    value: "500, 5 th Floor, ITL Twin Tower, Netaji Subhash Place, Pitampura, Delhi, North Delhi, Delhi, 110034",
-    tone: "muted",
-  },
+  // {
+  //   label: "Registered Office",
+  //   value: "500, 5 th Floor, ITL Twin Tower, Netaji Subhash Place, Pitampura, Delhi, North Delhi, Delhi, 110034",
+  //   tone: "muted",
+  // },
   { label: "Listed on", value: "BSE Limited — Scrip Code 519319", tone: "dark" },
   { label: "ISIN", value: "INE847M01011", tone: "muted" },
   {

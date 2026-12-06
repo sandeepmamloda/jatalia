@@ -355,7 +355,7 @@ const WhoWeAre = function () {
               })}
             </h2>
 
-            <p className={styles.description} data-anim="desc">
+            {/* <p className={styles.description} data-anim="desc">
               {words.map(function (word, index) {
                 return (
                   <Fragment key={index}>
@@ -365,9 +365,9 @@ const WhoWeAre = function () {
                   </Fragment>
                 );
               })}
-            </p>
+            </p> */}
 
-            <div style={CTA_WRAP} data-anim="cta" data-wwa="hide">
+            {/* <div style={CTA_WRAP} data-anim="cta" data-wwa="hide">
               <Link href="/about-us" className={styles.cta} data-anim="ctabtn">
                 <span>Get to know us</span>
                 <span aria-hidden="true" style={ARROW_BOX}>
@@ -379,7 +379,7 @@ const WhoWeAre = function () {
                   </span>
                 </span>
               </Link>
-            </div>
+            </div> */}
           </div>
 
           <div className={styles.quote} data-anim="quote" data-wwa="hide">

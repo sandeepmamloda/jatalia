@@ -146,6 +146,7 @@
     color: rgba(255, 255, 255, 1);
     text-decoration: none;
     font-family: "intermedium";
+    display:none;
 }
 
 .explore span {
@@ -220,6 +221,9 @@
         -7px 24px 15px 0px rgba(0, 0, 0, 0.04),
         -13px 43px 18px 0px rgba(0, 0, 0, 0.01),
         -20px 68px 20px 0px rgba(0, 0, 0, 0);
+
+
+    display:none;
 }
 
 /* hero ke .inner jaisa hi container, taaki left/right edges align rahein */
@@ -399,7 +403,7 @@
 
 /* CTA wrapper: magnetic area bada, layout wahi */
 .ctaWrap {
-    display: inline-block;
+    display: none;
     padding: 1.25rem;
     margin: -1.25rem;
 }

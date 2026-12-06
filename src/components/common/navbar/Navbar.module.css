@@ -23,7 +23,7 @@
     color: rgba(255, 255, 255, 1);
     display: flex;
     align-items: center;
-    gap: 1rem; /* brand, nav, CTA ke beech minimum gap */
+    gap: 1rem; /* brand aur nav ke beech minimum gap */
     pointer-events: auto;
 
     /* ---------- Glass effect ---------- */
@@ -106,9 +106,10 @@
 
 /* ---------- Links ---------- */
 .nav {
-    /* auto margin: links brand aur CTA ke beech center rehte hain,
-       jagah kam ho to gap apne aap kam ho jata hai */
-    margin-inline: auto;
+    /* logo left, links right: CTA hatne ke baad yahi balanced lagta hai.
+       padding-right se last link pill ke curve se chipka nahi rehta */
+    margin-left: auto;
+    padding-right: clamp(0.5rem, 1.6vw, 1.75rem);
     flex-shrink: 0;
 }
 .links {
@@ -152,83 +153,6 @@
 }
 .link:focus-visible {
     outline: none;
-}
-
-/* ---------- CTA (red badge) ---------- */
-.cta {
-    position: relative;
-    overflow: hidden;
-    isolation: isolate;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem; /* 8px */
-    padding: 1rem 1.5rem; /* space/4, space/6 */
-    border-radius: 1.875rem; /* 30px */
-    background-color: rgba(237, 56, 56, 1);
-    color: rgba(255, 255, 255, 1);
-    font-family: "intersemibold";
-    font-weight: 600;
-    font-size: 1rem;
-    line-height: 100%;
-    letter-spacing: 0;
-    text-decoration: none;
-    white-space: nowrap;
-    flex-shrink: 0;
-    transition: color 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-}
-/* hover pe white fill neeche se uthta hai (curved top) */
-.cta::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background-color: rgba(255, 255, 255, 1);
-    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
-    transform: translateY(101%);
-    transition:
-        transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-        border-radius 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.cta:hover::before,
-.cta:focus-visible::before {
-    transform: translateY(0);
-    border-radius: 0;
-}
-/* white fill aane par text red ho jata hai, taaki dikhe */
-.cta:hover,
-.cta:focus-visible {
-    color: rgba(237, 56, 56, 1);
-}
-.cta:focus-visible {
-    outline: 2px solid rgba(255, 255, 255, 1);
-    outline-offset: 3px;
-}
-
-/* arrow swap: purana bahar, naya andar */
-.arrow {
-    position: relative;
-    width: 0.75rem;
-    height: 0.75rem;
-    display: grid;
-    overflow: hidden;
-}
-.arrowOut,
-.arrowIn {
-    grid-area: 1 / 1;
-    display: flex;
-    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.arrowIn {
-    transform: translate(-130%, 130%);
-}
-.cta:hover .arrowOut,
-.cta:focus-visible .arrowOut {
-    transform: translate(130%, -130%);
-}
-.cta:hover .arrowIn,
-.cta:focus-visible .arrowIn {
-    transform: translate(0, 0);
 }
 
 /* =========================================================
@@ -292,9 +216,8 @@
     .link {
         font-size: 0.9375rem; /* 15px */
     }
-    .cta {
-        padding: 0.95rem 1.35rem;
-        font-size: 0.95rem;
+    .nav {
+        padding-right: clamp(0.5rem, 1.2vw, 1.25rem);
     }
 }
 
@@ -306,7 +229,7 @@
 }
 
 /* ---------- Chhota laptop / tablet: 1100px tak, links dropdown me ----------
-   7 links + logo + CTA ek line me ~950px se kam jagah me fit nahi hote,
+   7 links + logo ek line me tight ho jate hain,
    isliye 1100px se hi hamburger (1024 / 1034px jaise screens pe layout nahi tootega) */
 @media (max-width: 1100px) {
     .sub {
@@ -317,18 +240,11 @@
         padding-block: 0.5rem;
         border-radius: 2.25rem;
     }
-    .nav,
-    .ctaDesktop {
+    .nav {
         display: none;
     }
     .burger {
         display: block;
-    }
-
-    /* mobile panel ke andar wala CTA wapas normal size */
-    .panel .cta {
-        padding: 1rem 1.5rem;
-        font-size: 1rem;
     }
 
     .panel {
@@ -401,10 +317,6 @@
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
     .link::after,
-    .cta,
-    .cta::before,
-    .arrowOut,
-    .arrowIn,
     .burgerLine,
     .panel,
     .panelOpen {

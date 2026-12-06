@@ -5,6 +5,7 @@ import ContactBanner from "@/components/common/contact-banner/ContactBanner";
 import Tabs from "@/components/annual-reports/tabs/Tabs";
 import GetInTouch from "@/components/annual-reports/get-in-touch/GetInTouch";
 import NoticeToShareholders from "@/components/annual-reports/notice-to-shareholders/NoticeToShareholders";
+import ConstitutionalDocuments from "@/components/governance/constitutional-documents/ConstitutionalDocuments";
 
 export default function Home() {
   return (
@@ -53,6 +54,7 @@ export default function Home() {
         <NoticeToShareholders/>
         <Tabs/>
         <GetInTouch/>
+        <ConstitutionalDocuments/>
       </main>
     </>
   );

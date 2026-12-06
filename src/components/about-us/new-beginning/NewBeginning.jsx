@@ -14,10 +14,10 @@ const TITLE = "One order. A fresh start.";
 const INTRO = "The approval of the Resolution Plan under Section 31 of the Code";
 
 const POINTS = [
-  {
-    title: "Claims settled",
-    text: "All claims of financial creditors, operational creditors and other stakeholders are dealt with as provided in the approved plan.",
-  },
+  // {
+  //   title: "Claims settled",
+  //   text: "All claims of financial creditors, operational creditors and other stakeholders are dealt with as provided in the approved plan.",
+  // },
   {
     title: "New management",
     text: "The Board was reconstituted with the nominees of the Successful Resolution Applicant from 09.07.2026.",

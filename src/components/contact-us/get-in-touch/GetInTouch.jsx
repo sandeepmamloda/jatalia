@@ -405,7 +405,7 @@ const GetInTouch = function () {
 
           <div className={styles.cards}>
             {/* Registered office (lime) */}
-            <div className={`${styles.card} ${styles.office}`} data-anim="card" data-gt="hide">
+            {/* <div className={`${styles.card} ${styles.office}`} data-anim="card" data-gt="hide">
               <p className={styles.cardLabel} data-anim="clabel">
                 {OFFICE.label}
               </p>
@@ -421,7 +421,7 @@ const GetInTouch = function () {
               <p className={styles.cin} data-anim="ctext">
                 {OFFICE.cin}
               </p>
-            </div>
+            </div> */}
 
             {/* Email + mobile (dark) */}
             <div className={`${styles.card} ${styles.contact}`} data-anim="card" data-gt="hide">

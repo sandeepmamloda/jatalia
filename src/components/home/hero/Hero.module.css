@@ -154,6 +154,7 @@
     transition: transform 0.2s;
     font-family: "intersemibold";
     border: none !important;
+    display:none;
 }
 .cta:hover {
     transform: translateY(-2px);
@@ -179,6 +180,7 @@
     color: rgba(255, 255, 255, 1);
     text-decoration: none;
     font-family: "intermedium";
+    display:none;
 }
 .explore span {
     letter-spacing: 0.05rem;
@@ -196,6 +198,7 @@
     display: flex;
     align-items: flex-start;
     gap: clamp(2rem, 5vw, 5.125rem);
+    display:none;
 }
 .statNumber {
     font-size: clamp(3.5rem, 2.5rem + 3vw, 5.375rem);
@@ -393,6 +396,8 @@
         -7px 24px 15px 0px rgba(0, 0, 0, 0.04),
         -13px 43px 18px 0px rgba(0, 0, 0, 0.01),
         -20px 68px 20px 0px rgba(0, 0, 0, 0);
+
+    display:none;
 }
 
 /* Jo browser blur support nahi karte: solid dark strip, taaki text padhne me aaye */
