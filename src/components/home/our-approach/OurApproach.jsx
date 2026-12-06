@@ -225,7 +225,7 @@ const OurApproach = function () {
 
             <div className={styles.ctaWrap} data-anim="cta">
               <Link
-                href="/ownership-philosophy"
+                href="/about-us"
                 className={styles.cta}
                 data-anim="ctabtn"
               >
