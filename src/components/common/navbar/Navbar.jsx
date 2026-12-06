@@ -15,9 +15,9 @@ const LINKS = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about-us" },
   // { label: "Leadership", href: "/teams" },
-  { label: "Contact Us", href: "/contact-us" },
   // { label: "CIRP", href: "/cirp" },
   { label: "Investor Relations", href: "/investor-relations" },
+  { label: "Contact Us", href: "/contact-us" },
   // { label: "Our Approach", href: "/our-approach" },
 ];
 

@@ -166,10 +166,10 @@ const EXPLORE_LINKS = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about-us" },
   // { label: "Leadership", href: "/teams" },
-  { label: "Contact Us", href: "/contact-us" },
   // { label: "CIRP", href: "/cirp", mobileMore: true },
   { label: "Investor Relations", href: "/investor-relations", mobileMore: true },
   { label: "Privacy Policy", href: "/privacy-policy", mobileMore: true },
+  { label: "Contact Us", href: "/contact-us" },
   // {
   //   label: "Terms and Conditions",
   //   href: "/terms-and-content",
