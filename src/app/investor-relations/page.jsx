@@ -33,11 +33,11 @@ export default function Home() {
              label: "Explore Investor Resources",
             //  href: "#share",
            }}
-           stat={{
-             number: "2024",
-             label: "Annual Report",
-             heading: ["Explore the", "published report."],
-           }}
+          //  stat={{
+          //    number: "2024",
+          //    label: "Annual Report",
+          //    heading: ["Explore the", "published report."],
+          //  }}
            ticker={{
              tagline: "PATIENT CAPITAL. ENDURING PARTNERSHIPS.",
              sectors: [

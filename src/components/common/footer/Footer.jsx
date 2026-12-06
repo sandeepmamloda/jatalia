@@ -165,7 +165,7 @@ const TITLE_WORDS = ["Let’s", "build", "what’s", "next."];
 const EXPLORE_LINKS = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about-us" },
-  { label: "Leadership", href: "/teams" },
+  // { label: "Leadership", href: "/teams" },
   { label: "Contact Us", href: "/contact-us" },
   // { label: "CIRP", href: "/cirp", mobileMore: true },
   { label: "Investor Relations", href: "/investor-relations", mobileMore: true },

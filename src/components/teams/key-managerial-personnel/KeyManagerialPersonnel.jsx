@@ -1,6 +1,7 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import styles from "./KeyManagerialPersonnel.module.css";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -15,8 +16,8 @@ const titleLines = ["The team behind", "our governance."];
 
 const introLines = ["The Key Managerial Personnel of Jatalia Global Ventures Limited."];
 
-/* pdf: apni PDF ka path ya link yahan daalo.
-   Local PDF ke liye file ko `public/pdfs/` folder me rakho aur path "/pdfs/file-name.pdf" likho. */
+/* pdf: PDF ka path. File `public/` folder ke andar honi chahiye
+   (e.g. public/files/intro/CS Manshi Gandhi.pdf -> "/files/intro/CS Manshi Gandhi.pdf") */
 const kmp = [
   {
     id: 1,
@@ -24,15 +25,13 @@ const kmp = [
     role: "Company Secretary & Compliance Officer (since 24.09.2026)",
     pdf: "/files/intro/CS Manshi Gandhi.pdf",
   },
-  // { id: 2, nameLines: ["Mr. Example Name"], role: "Chief Financial Officer", pdf: "/pdfs/example-name.pdf" },
+  // { id: 2, nameLines: ["Mr. Example Name"], role: "Chief Financial Officer", pdf: "/files/intro/Example Name.pdf" },
 ];
 
 const CLIP_HIDDEN = "inset(100% 0% 0% 0% round 2rem)";
 const CLIP_FULL = "inset(0% 0% 0% 0% round 2rem)";
 
-/* ---------- Sab kuch JSX ke andar: koi CSS file change nahi ---------- */
-
-// Mask (overflow hidden) wrapper: text neeche se upar slide hota hai
+/* Mask (overflow hidden) wrapper: text neeche se upar slide hota hai */
 const MASK = {
   display: "block",
   overflow: "hidden",
@@ -41,24 +40,169 @@ const MASK = {
 };
 const MASK_INNER = { display: "block", transformOrigin: "left bottom" };
 
-/* Poore card ke upar transparent link (UI me koi change nahi) */
-const CARD_LINK = {
-  position: "absolute",
-  inset: 0,
-  zIndex: 2,
-  borderRadius: "inherit",
-  cursor: "pointer",
-};
-
 /* Initial hidden states: SIRF jab motion allowed ho. */
 const PRE_CSS =
   "@media (prefers-reduced-motion: no-preference){" +
   "[data-kmp=hide]{opacity:0}" +
   "}";
 
+function reducedMotion() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+function isMobile() {
+  return window.matchMedia("(max-width: 700px)").matches;
+}
+
+/* =====================================================================
+   PROFILE PANEL: sirf PDF profile + close button
+   ===================================================================== */
+function ProfilePanel({ person, onClose }) {
+  const overlayRef = useRef(null);
+  const panelRef = useRef(null);
+  const closeBtnRef = useRef(null);
+  const closingRef = useRef(false);
+  const [loaded, setLoaded] = useState(false);
+
+  const name = person.nameLines.join(" ");
+  const src = encodeURI(person.pdf);
+
+  /* Open: scroll lock + focus + slide-in */
+  useEffect(function () {
+    const body = document.body;
+    const prevOverflow = body.style.overflow;
+    const prevPadding = body.style.paddingRight;
+    const scrollbar = window.innerWidth - document.documentElement.clientWidth;
+    body.style.overflow = "hidden";
+    if (scrollbar > 0) body.style.paddingRight = scrollbar + "px";
+
+    if (closeBtnRef.current) closeBtnRef.current.focus({ preventScroll: true });
+
+    let tl = null;
+    if (!reducedMotion()) {
+      tl = gsap
+        .timeline()
+        .fromTo(overlayRef.current, { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power2.out" }, 0)
+        .fromTo(
+          panelRef.current,
+          isMobile() ? { yPercent: 100 } : { xPercent: 100 },
+          { xPercent: 0, yPercent: 0, duration: 0.9, ease: "expo.out", clearProps: "transform" },
+          0
+        );
+    }
+
+    return function () {
+      if (tl) tl.kill();
+      body.style.overflow = prevOverflow;
+      body.style.paddingRight = prevPadding;
+    };
+  }, []);
+
+  /* Close: slide-out, phir unmount */
+  const requestClose = useCallback(
+    function () {
+      if (closingRef.current) return;
+      closingRef.current = true;
+      if (reducedMotion()) {
+        onClose();
+        return;
+      }
+      gsap
+        .timeline({ onComplete: onClose })
+        .to(
+          panelRef.current,
+          isMobile()
+            ? { yPercent: 100, duration: 0.5, ease: "power3.in", overwrite: "auto" }
+            : { xPercent: 100, duration: 0.55, ease: "power3.in", overwrite: "auto" },
+          0
+        )
+        .to(overlayRef.current, { opacity: 0, duration: 0.4, ease: "power2.in", overwrite: "auto" }, 0.1);
+    },
+    [onClose]
+  );
+
+  /* Esc se band */
+  useEffect(
+    function () {
+      function onKey(e) {
+        if (e.key === "Escape") requestClose();
+      }
+      document.addEventListener("keydown", onKey);
+      return function () {
+        document.removeEventListener("keydown", onKey);
+      };
+    },
+    [requestClose]
+  );
+
+  return (
+    <div className={styles.modalRoot}>
+      <div ref={overlayRef} className={styles.overlay} onClick={requestClose} aria-hidden="true" />
+
+      <div
+        ref={panelRef}
+        className={styles.panel}
+        role="dialog"
+        aria-modal="true"
+        aria-label={name + " profile"}
+      >
+        <div className={styles.panelBar}>
+          <p className={styles.panelTitle}>{name}</p>
+          <button
+            ref={closeBtnRef}
+            type="button"
+            className={styles.closeBtn}
+            onClick={requestClose}
+            aria-label="Close profile"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
+        </div>
+
+        <div className={styles.pdfFrame} data-lenis-prevent>
+          {!loaded ? (
+            <div className={styles.pdfLoading}>
+              <span className={styles.spinner} aria-hidden="true" />
+            </div>
+          ) : null}
+          <iframe
+            src={src + "#view=FitH"}
+            title={name + " profile"}
+            onLoad={function () {
+              setLoaded(true);
+            }}
+          />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* =====================================================================
+   SECTION
+   ===================================================================== */
 const KeyManagerialPersonnel = function () {
   const root = useRef(null);
   const [active, setActive] = useState(0);
+  const [openIndex, setOpenIndex] = useState(null);
+  const [mounted, setMounted] = useState(false);
+  const triggerRefs = useRef([]);
+  const lastOpened = useRef(0);
+
+  useEffect(function () {
+    setMounted(true);
+  }, []);
+
+  const closeProfile = useCallback(function () {
+    setOpenIndex(null);
+    const el = triggerRefs.current[lastOpened.current];
+    if (el) {
+      requestAnimationFrame(function () {
+        el.focus({ preventScroll: true });
+      });
+    }
+  }, []);
 
   useGSAP(
     function () {
@@ -175,15 +319,16 @@ const KeyManagerialPersonnel = function () {
           </p>
         </div>
 
-        {/* ---------- KMP cards: Board of Directors jaise, 3 columns ka grid ---------- */}
+        {/* ---------- KMP cards ---------- */}
         <ul
           className={styles.list}
           data-anim="list"
           onMouseLeave={function () {
-            setActive(0);
+            if (openIndex === null) setActive(0);
           }}
         >
           {kmp.map(function (item, index) {
+            const name = item.nameLines.join(" ");
             return (
               <li
                 key={item.id}
@@ -197,13 +342,19 @@ const KeyManagerialPersonnel = function () {
                   setActive(index);
                 }}
               >
-                {/* Poora card clickable: click par PDF naye tab me khulti hai */}
-                <a
-                  href={item.pdf}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={CARD_LINK}
-                  aria-label={`${item.nameLines.join(" ")} - open PDF`}
+                {/* Poora card clickable: click par profile khulti hai */}
+                <button
+                  type="button"
+                  ref={function (el) {
+                    triggerRefs.current[index] = el;
+                  }}
+                  className={styles.cardTrigger}
+                  onClick={function () {
+                    lastOpened.current = index;
+                    setOpenIndex(index);
+                  }}
+                  aria-haspopup="dialog"
+                  aria-label={name + " - view profile"}
                 />
 
                 <span className={styles.fill} aria-hidden="true" />
@@ -216,12 +367,10 @@ const KeyManagerialPersonnel = function () {
                   </span>
                 </span>
 
-                {/* name: saare cards me ek hi height se shuru */}
                 <h3 className={styles.name} data-anim="cname">
-                  {item.nameLines.join(" ")}
+                  {name}
                 </h3>
 
-                {/* role: card ke bilkul neeche */}
                 <p className={styles.role} data-anim="crole">
                   {item.role}
                 </p>
@@ -230,6 +379,13 @@ const KeyManagerialPersonnel = function () {
           })}
         </ul>
       </div>
+
+      {mounted && openIndex !== null
+        ? createPortal(
+            <ProfilePanel person={kmp[openIndex]} onClose={closeProfile} />,
+            document.body
+          )
+        : null}
     </section>
   );
 };
