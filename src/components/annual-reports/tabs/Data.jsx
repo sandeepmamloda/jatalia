@@ -650,9 +650,7 @@
 
 
 
-/* ---------- Investor Documents Data: full updated folder & file structure ---------- */
-
-export const DEFAULT_TAB = "annual";
+export const DEFAULT_TAB = "financial";
 export const ITEM_META = "Investor Relations · PDF";
 export const ITEM_STATUS = "Published";
 export const FILE_TYPE = "PDF";
@@ -667,92 +665,12 @@ function pdfHref(folderPath, fileName) {
 }
 
 export const tabs = [
-  { id: "annual", label: "Annual Reports & Annual Returns" },
   { id: "financial", label: "Financial Results" },
   { id: "filings", label: "Exchange & Disclosures" },
-  { id: "cirp", label: "CIRP" },
   { id: "resources", label: "Investor Resources" },
 ];
 
 export const panels = {
-  annual: {
-    // Heading chhota rakha hai: folders ke naam (Annual Report / Annual Return /
-    // Secretarial Compliance Report) neeche already dikh rahe hain, wo yahan repeat nahi
-    title: "Annual filings",
-    subtitle: "Yearly reports and statutory filings published for shareholders.",
-    notice:
-      "Click a folder to browse its documents or click any PDF to open it.",
-    folders: [
-      {
-        id: "annual-report",
-        slug: "annual-report",
-        title: "ANNUAL REPORT",
-        subtitle: "Published for shareholders every financial year.",
-        files: [],
-        folders: [],
-      },
-      {
-        id: "annual-return",
-        slug: "annual-return",
-        title: "ANNUAL RETURN",
-        subtitle: "Year-wise filings with the Registrar of Companies.",
-        files: [],
-        folders: [],
-      },
-      {
-        id: "annual-secretarial-compliance-report",
-        slug: "annual-secretarial-compliance-report",
-        title: "ANNUAL SECRETARIAL COMPLIANCE REPORT",
-        subtitle: "Filed under Regulation 24A, FY 2020-21 onwards.",
-        files: [
-          {
-            id: "ascr-25-26",
-            title: "FY 2025-26",
-            meta: "Reg. 24A · PDF",
-            status: "Published",
-            href: pdfHref("ANNUAL SECRETARIAL COMPALINCE REPORT", "ANNUAL SECRETARIAL COMPLIANCE REPORT REG 24A FY 2025-26.pdf"),
-          },
-          {
-            id: "ascr-24-25",
-            title: "FY 2024-25",
-            meta: "Reg. 24A · PDF",
-            status: "Published",
-            href: pdfHref("ANNUAL SECRETARIAL COMPALINCE REPORT", "ANNUAL SECRETARIAL COMPLIANCE REPORT REG 24A FY 2024-25.pdf"),
-          },
-          {
-            id: "ascr-23-24",
-            title: "FY 2023-24",
-            meta: "Reg. 24A · PDF",
-            status: "Published",
-            href: pdfHref("ANNUAL SECRETARIAL COMPALINCE REPORT", "ANNUAL SECRETARIAL COMPLIANCE REPORT REG 24A FY 2023-24.pdf"),
-          },
-          {
-            id: "ascr-22-23",
-            title: "FY 2022-23",
-            meta: "Reg. 24A · PDF",
-            status: "Published",
-            href: pdfHref("ANNUAL SECRETARIAL COMPALINCE REPORT", "ANNUAL SECRETARIAL COMPLIANCE REPORT REG 24A FY 2022-23.pdf"),
-          },
-          {
-            id: "ascr-21-22",
-            title: "FY 2021-22",
-            meta: "Reg. 24A · PDF",
-            status: "Published",
-            href: pdfHref("ANNUAL SECRETARIAL COMPALINCE REPORT", "ANNUAL SECRETARIAL COMPLIANCE REPORT REG 24A FY 2021-22.pdf"),
-          },
-          {
-            id: "ascr-20-21",
-            title: "FY 2020-21",
-            meta: "Reg. 24A · PDF",
-            status: "Published",
-            href: pdfHref("ANNUAL SECRETARIAL COMPALINCE REPORT", "ANNUAL SECRETARIAL COMPLIANCE REPORT REG 24A FY 2020-21.pdf"),
-          },
-        ],
-        folders: [],
-      },
-    ],
-  },
-
   financial: {
     title: "Financial results",
     subtitle:
@@ -807,13 +725,6 @@ export const panels = {
             title: "FY 2026-27",
             files: [],
             folders: [
-              {
-                id: "jan-mar-2027",
-                slug: "january-to-march-2027",
-                title: "JANUARY TO MARCH 2027",
-                files: [],
-                folders: [],
-              },
               {
                 id: "oct-dec-2026",
                 slug: "october-to-december-2026",
@@ -949,77 +860,6 @@ export const panels = {
                 ],
                 folders: [],
               },
-              {
-                id: "apr-jun-2026",
-                slug: "april-to-june-2026",
-                title: "APRIL TO JUNE 2026",
-                files: [
-                  {
-                    id: "aj26-8",
-                    title: "REG.24(A)-ANNUAL SECRETARIAL COMPLIANCE 08.06.2026",
-                    meta: "Apr - Jun 2026 · PDF",
-                    status: "Published",
-                    href: pdfHref("STOCK EXCHANGE INFOMATION/FY 2026-27/APRIL TO JUNE 2026", "REG.24(A)-ANNUAL SECRETARIAL COMPLIANCE 08.06.2026.pdf"),
-                  },
-                  {
-                    id: "aj26-7",
-                    title: "NEWSPAPER PUBLICATION 02.06.2026",
-                    meta: "Apr - Jun 2026 · PDF",
-                    status: "Published",
-                    href: pdfHref("STOCK EXCHANGE INFOMATION/FY 2026-27/APRIL TO JUNE 2026", "NEWSPAPER PUBLICATION 02.06.2026.pdf"),
-                  },
-                  {
-                    id: "aj26-1",
-                    title: "AUDITED FINANCIAL RESULT FOR THE FINANCIAL YEAR 2025-2026 29.05.2026",
-                    meta: "Apr - Jun 2026 · PDF",
-                    status: "Published",
-                    href: pdfHref("STOCK EXCHANGE INFOMATION/FY 2026-27/APRIL TO JUNE 2026", "AUDITED FINANCIAL RESULT FOR THE FINANCIAL YEAR 2025-2026 29.05.2026.pdf"),
-                  },
-                  {
-                    id: "aj26-6",
-                    title: "CIRP OUTCOME OF MEETING OF COC 29.05.2026",
-                    meta: "Apr - Jun 2026 · PDF",
-                    status: "Published",
-                    href: pdfHref("STOCK EXCHANGE INFOMATION/FY 2026-27/APRIL TO JUNE 2026", "CIRP OUTCOME OF MEETING OF COC 29.05.2026.pdf"),
-                  },
-                  {
-                    id: "aj26-4",
-                    title: "CIRP INTIMATION OF MEETING OF COC 28.05.2026",
-                    meta: "Apr - Jun 2026 · PDF",
-                    status: "Published",
-                    href: pdfHref("STOCK EXCHANGE INFOMATION/FY 2026-27/APRIL TO JUNE 2026", "CIRP INTIMATION OF MEETING OF COC 28.05.2026.pdf"),
-                  },
-                  {
-                    id: "aj26-5",
-                    title: "CIRP OUTCOME OF MEETING OF COC 28.04.2026",
-                    meta: "Apr - Jun 2026 · PDF",
-                    status: "Published",
-                    href: pdfHref("STOCK EXCHANGE INFOMATION/FY 2026-27/APRIL TO JUNE 2026", "CIRP OUTCOME OF MEETING OF COC 28.04.2026.pdf"),
-                  },
-                  {
-                    id: "aj26-3",
-                    title: "CIRP INTIMATION OF MEETING OF COC 24.04.2026",
-                    meta: "Apr - Jun 2026 · PDF",
-                    status: "Published",
-                    href: pdfHref("STOCK EXCHANGE INFOMATION/FY 2026-27/APRIL TO JUNE 2026", "CIRP INTIMATION OF MEETING OF COC 24.04.2026.pdf"),
-                  },
-                  {
-                    id: "aj26-2",
-                    title: "CERTIFICATE UNDER REG 74(5) 15.04.2026",
-                    meta: "Apr - Jun 2026 · PDF",
-                    status: "Published",
-                    href: pdfHref("STOCK EXCHANGE INFOMATION/FY 2026-27/APRIL TO JUNE 2026", "CERTIFICATE UNDER REG 74(5) 15.04.2026.pdf"),
-                  },
-                  {
-                    id: "aj26-9",
-                    title: "TRADING WINDOW CLOSURE 01.04.2026",
-                    meta: "Apr - Jun 2026 · PDF",
-                    status: "Published",
-                    href: pdfHref("STOCK EXCHANGE INFOMATION/FY 2026-27/APRIL TO JUNE 2026", "TRADING WINDOW CLOSURE 01.04.2026.pdf"),
-                  },
-                ],
-                folders: [],
-              },
             ],
           },
         ],
@@ -1126,101 +966,6 @@ export const panels = {
             meta: "Resolution Plan · PDF",
             status: "Published",
             href: pdfHref("", "Norfolk_Jatalia_Resolution_Plan_compressed.pdf"),
-          },
-        ],
-        folders: [],
-      },
-    ],
-  },
-
-  cirp: {
-    title: "CIRP",
-    subtitle:
-      "Corporate Insolvency Resolution Process orders, forms, and lists.",
-    notice:
-      "All CIRP related orders, EOIs, forms, and creditor lists.",
-    folders: [
-      {
-        id: "cirp-folder",
-        slug: "cirp",
-        title: "CIRP",
-        files: [
-          {
-            id: "cirp-1",
-            title: "Appointment-of-RP_Order",
-            meta: "CIRP · PDF",
-            status: "Published",
-            href: pdfHref("CIRP", "Appointment-of-RP_Order.pdf"),
-          },
-          {
-            id: "cirp-2",
-            title: "Commencement-of-C.I.R.P-Order 02.04.2024",
-            meta: "CIRP · PDF",
-            status: "Published",
-            href: pdfHref("CIRP", "Commencement-of-C.I.R.P-Order 02.04.2024.pdf"),
-          },
-          {
-            id: "cirp-3",
-            title: "Detailed-Invitation-of-1st-EOI_Jatalia-Global",
-            meta: "CIRP · PDF",
-            status: "Published",
-            href: pdfHref("CIRP", "Detailed-Invitation-of-1st-EOI_Jatalia-Global.pdf"),
-          },
-          {
-            id: "cirp-4",
-            title: "Detailed-Invitation-of-2nd-EOI-_Jatalia-Global",
-            meta: "CIRP · PDF",
-            status: "Published",
-            href: pdfHref("CIRP", "Detailed-Invitation-of-2nd-EOI-_Jatalia-Global.pdf"),
-          },
-          {
-            id: "cirp-5",
-            title: "Detailed-Invitation-of-expression-of-Interest_Jatalia-Global",
-            meta: "CIRP · PDF",
-            status: "Published",
-            href: pdfHref("CIRP", "Detailed-Invitation-of-expression-of-Interest_Jatalia-Global.pdf"),
-          },
-          {
-            id: "cirp-6",
-            title: "Form-A",
-            meta: "CIRP · PDF",
-            status: "Published",
-            href: pdfHref("CIRP", "Form-A.pdf"),
-          },
-          {
-            id: "cirp-7",
-            title: "Form-G-2",
-            meta: "CIRP · PDF",
-            status: "Published",
-            href: pdfHref("CIRP", "Form-G-2.pdf"),
-          },
-          {
-            id: "cirp-8",
-            title: "Form-G",
-            meta: "CIRP · PDF",
-            status: "Published",
-            href: pdfHref("CIRP", "Form-G.pdf"),
-          },
-          {
-            id: "cirp-10",
-            title: "List-of-Creditors-and-COC-as-on-25.06.2024",
-            meta: "CIRP · PDF",
-            status: "Published",
-            href: pdfHref("CIRP", "List-of-Creditors-and-COC-as-on-25.06.2024.pdf"),
-          },
-          {
-            id: "cirp-9",
-            title: "List-of-creditors-and-COC-as-on-16.04.2024",
-            meta: "CIRP · PDF",
-            status: "Published",
-            href: pdfHref("CIRP", "List-of-creditors-and-COC-as-on-16.04.2024.pdf"),
-          },
-          {
-            id: "cirp-11",
-            title: "Updated-List-of-Creditor",
-            meta: "CIRP · PDF",
-            status: "Published",
-            href: pdfHref("CIRP", "Updated-List-of-Creditor.pdf"),
           },
         ],
         folders: [],

@@ -30,11 +30,11 @@ export default function Home() {
             label: "EXPLORE CONTACT US",
             // href: "#share",
           }}
-          stat={{
-            number: "Delhi",
-            label: "Company & Investor Enquiries",
-            heading: ["Find our contact details below."],
-          }}
+          // stat={{
+          //   number: "Delhi",
+          //   label: "Company & Investor Enquiries",
+          //   heading: ["Find our contact details below."],
+          // }}
           ticker={{
             tagline: "PATIENT CAPITAL. ENDURING PARTNERSHIPS.",
             sectors: [
